@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/select";
 import MathCaptcha, { useMathCaptcha } from "./common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "./common/PhoneInputWithCountry";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const COURSE_OPTIONS = [
   "Data Science",
@@ -47,7 +49,7 @@ export default function EnquiryForm({
   titleText = "Start Your",
   highlightText = "Journey",
   addressLink = "https://www.google.com/maps/search/B-54+Krishna+Park+Vikaspuri+New+Delhi+110018",
-  defaultBranch = "Nexxtechs Delhi",
+  defaultBranch = "Demo Delhi",
   className = "pt-16 md:pt-24 pb-6 md:pb-8 bg-transparent",
   buttonText = "Submit Enquiry",
 }: EnquiryFormProps) {
@@ -55,6 +57,7 @@ export default function EnquiryForm({
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
   const location = useLocation();
   const isNoidaContext =
@@ -92,12 +95,19 @@ export default function EnquiryForm({
 
     setError("");
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setForm({ name: "", phone: "", course_interested: "", branch: defaultBranch });
-      refreshMathProblem();
-    }, 350);
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: form.course_interested,
+      subject: `${buttonText} - ${form.branch}`,
+      extraFields: [{ label: "Preferred Branch", value: form.branch }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setLoading(false);
+    setSubmitted(true);
+    setForm({ name: "", phone: "", course_interested: "", branch: defaultBranch });
+    refreshMathProblem();
   };
 
   return (
@@ -122,19 +132,33 @@ export default function EnquiryForm({
 
             <div className="relative z-10">
               {submitted ? (
-                <div className="text-center py-12" data-testid="enquiry-success">
-                  <div className="w-20 h-20 rounded-full bg-[#84CC16]/10 flex items-center justify-center mx-auto mb-6">
-                    <CheckCircle size={40} className="text-[#84CC16]" />
+                <div className="text-center py-10 space-y-5" data-testid="enquiry-success">
+                  <div className="w-20 h-20 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                    <CheckCircle size={40} className="text-[#25D366]" />
                   </div>
-                  <h3 className="text-3xl font-extrabold text-[#111827] dark:text-white mb-3 tracking-tight">Thank You!</h3>
-                  <p className="text-[#4B5563] dark:text-gray-400 text-lg font-medium mb-8">Our team will contact you shortly.</p>
-                  <Button
-                    onClick={() => setSubmitted(false)}
-                    className="bg-[#84CC16] text-black font-bold rounded-full px-8 py-6 hover:bg-[#65A30D] transition-transform hover:-translate-y-1 shadow-[0_0_20px_rgba(132,204,22,0.3)]"
-                    data-testid="submit-another-btn"
-                  >
-                    Submit Another Enquiry
-                  </Button>
+                  <h3 className="text-3xl font-extrabold text-[#111827] dark:text-white tracking-tight">WhatsApp Message Ready</h3>
+                  <p className="text-[#4B5563] dark:text-gray-400 text-base font-medium max-w-md mx-auto">
+                    We&apos;ve prepared your enquiry for <span className="font-bold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span>. Review your message and tap Send in WhatsApp.
+                  </p>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full px-8 py-4 text-base transition-transform hover:-translate-y-1 shadow-lg shadow-[#25D366]/25"
+                    >
+                      <WhatsAppIcon className="w-5 h-5" />
+                      Open WhatsApp
+                    </a>
+                    <Button
+                      onClick={() => setSubmitted(false)}
+                      variant="outline"
+                      className="w-full sm:w-auto rounded-full px-8 py-6 font-bold"
+                      data-testid="submit-another-btn"
+                    >
+                      Submit Another Enquiry
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6" data-testid="enquiry-form">
@@ -195,7 +219,7 @@ export default function EnquiryForm({
                         <SelectValue placeholder="Select a branch" />
                       </SelectTrigger>
                       <SelectContent className="dark:bg-[#1A1A1A] dark:border-white/10 rounded-xl">
-                        {["Nexxtechs Delhi", "Nexxtechs Noida"].map((branch) => (
+                        {["Demo Delhi", "Demo Noida"].map((branch) => (
                           <SelectItem key={branch} value={branch} className="py-3 rounded-lg cursor-pointer">
                             {branch}
                           </SelectItem>
@@ -239,6 +263,27 @@ export default function EnquiryForm({
 
             <div className="space-y-5">
               <a
+                href={buildWhatsAppDirectUrl("Hello Demo! I would like to enquire about your courses and training programs.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-5 p-6 bg-white dark:bg-[#151515] border border-gray-200 dark:border-white/5 rounded-[24px] hover:border-[#25D366]/60 hover:shadow-2xl hover:shadow-[#25D366]/10 hover:-translate-y-1 transition-all duration-500 cursor-pointer group relative overflow-hidden"
+                data-testid="contact-whatsapp"
+              >
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#25D366] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="w-14 h-14 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/30 flex items-center justify-center group-hover:bg-[#25D366] transition-colors duration-500 shadow-inner">
+                  <WhatsAppIcon className="w-6 h-6 text-[#25D366] group-hover:text-white transition-colors duration-500" />
+                </div>
+                <div>
+                  <div className="font-bold text-[#111827] dark:text-white text-base group-hover:text-[#25D366] transition-colors tracking-wide">
+                    Chat on WhatsApp
+                  </div>
+                  <div className="text-[#4B5563] dark:text-gray-400 text-sm font-medium mt-1">
+                    {WHATSAPP_DISPLAY}
+                  </div>
+                </div>
+              </a>
+
+              <a
                 href={isNoidaContext ? "tel:+917987059430" : "tel:+919217179762"}
                 className="flex items-center gap-5 p-6 bg-white dark:bg-[#151515] border border-gray-200 dark:border-white/5 rounded-[24px] hover:border-[#84CC16]/50 hover:shadow-2xl hover:shadow-[#84CC16]/10 hover:-translate-y-1 transition-all duration-500 cursor-pointer group relative overflow-hidden"
                 data-testid="contact-phone"
@@ -258,7 +303,7 @@ export default function EnquiryForm({
               </a>
 
               <a
-                href="mailto:info@nexxtechs.com"
+                href="mailto:info@demo.com"
                 className="flex items-center gap-5 p-6 bg-white dark:bg-[#151515] border border-gray-200 dark:border-white/5 rounded-[24px] hover:border-[#84CC16]/50 hover:shadow-2xl hover:shadow-[#84CC16]/10 hover:-translate-y-1 transition-all duration-500 cursor-pointer group relative overflow-hidden"
                 data-testid="contact-email"
               >
@@ -270,7 +315,7 @@ export default function EnquiryForm({
                   <div className="font-bold text-[#111827] dark:text-white text-base group-hover:text-[#84CC16] transition-colors tracking-wide">
                     Email Us
                   </div>
-                  <div className="text-[#4B5563] dark:text-gray-400 text-sm font-medium mt-1">info@nexxtechs.com</div>
+                  <div className="text-[#4B5563] dark:text-gray-400 text-sm font-medium mt-1">info@demo.com</div>
                 </div>
               </a>
 

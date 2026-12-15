@@ -11,7 +11,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("nexxtechs-theme", "light");
+    localStorage.setItem("demo-theme", "light");
     document.documentElement.classList.remove("dark");
   }, []);
 

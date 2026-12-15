@@ -5,6 +5,8 @@ import PageTransition from "@/components/PageTransition";
 import SEOHead from "@/components/SEOHead";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const SERVICE_OPTIONS = [
   "AI Consulting",
@@ -32,6 +34,7 @@ const ServiceEnquiryPage = () => {
   });
   const [countryCode, setCountryCode] = useState("+91");
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -54,7 +57,7 @@ const ServiceEnquiryPage = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || !formData.email) {
       setError("Please fill all required fields");
@@ -75,23 +78,26 @@ const ServiceEnquiryPage = () => {
 
     setError("");
     setLoading(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 350));
-      const phoneNum = "917987059430";
-      const text = `Hello Nexxtechs Team,%0A%0AI have a *Service Enquiry*:%0A%0A*Name:* ${encodeURIComponent(formData.name)}%0A*Phone:* ${encodeURIComponent(phoneVal.fullPhone)}%0A*Email:* ${encodeURIComponent(formData.email)}%0A*Service Interested:* ${encodeURIComponent(formData.service)}%0A*Project Scope:* ${encodeURIComponent(formData.message || "N/A")}`;
-      window.open(`https://wa.me/${phoneNum}?text=${text}`, "_blank", "noopener,noreferrer");
-      setSubmitted(true);
-      refreshMathProblem();
-    } finally {
-      setLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: formData.name,
+      phone: phoneVal.fullPhone,
+      email: formData.email,
+      interestedIn: formData.service,
+      subject: `Service Enquiry - ${formData.service}`,
+      message: formData.message,
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    refreshMathProblem();
   };
 
   return (
     <PageTransition>
       <SEOHead
-        title="Service Enquiry & Solutions Consultation | Nexxtechs Noida"
-        description="Ready to start your next enterprise AI, web, cloud, or digital marketing project? Get in touch with Nexxtechs Noida technical experts today."
+        title="Service Enquiry & Solutions Consultation | Demo Noida"
+        description="Ready to start your next enterprise AI, web, cloud, or digital marketing project? Get in touch with Demo Noida technical experts today."
         canonical="/service-enquiry"
       />
 
@@ -141,21 +147,33 @@ const ServiceEnquiryPage = () => {
               </div>
 
               {submitted ? (
-                <div className="bg-[#84CC16]/10 border border-[#84CC16] p-8 rounded-2xl text-center space-y-4 relative z-10">
-                  <CheckCircle2 className="w-14 h-14 text-[#84CC16] mx-auto animate-bounce" />
+                <div className="bg-[#25D366]/10 border border-[#25D366]/40 p-8 rounded-2xl text-center space-y-4 relative z-10">
+                  <CheckCircle2 className="w-14 h-14 text-[#25D366] mx-auto" />
                   <h4 className="font-bold text-gray-900 dark:text-white text-xl">
-                    Enquiry Received!
+                    WhatsApp Message Ready
                   </h4>
                   <p className="text-sm text-gray-600 dark:text-slate-300 max-w-md mx-auto">
-                    We have redirected your inquiry directly to our lead technical team on WhatsApp
-                    (+91 7987059430).
+                    We&apos;ve opened WhatsApp with your project enquiry for{" "}
+                    <span className="font-semibold text-gray-900 dark:text-white">{WHATSAPP_DISPLAY}</span>.
+                    Review the details and tap Send in WhatsApp.
                   </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#84CC16] underline font-bold pt-2 block mx-auto hover:text-[#65A30D]"
-                  >
-                    Submit Another Service Request
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Open WhatsApp
+                    </a>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="text-xs text-[#84CC16] underline font-bold px-4 py-2 hover:text-[#65A30D] cursor-pointer"
+                    >
+                      Submit Another Service Request
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 relative z-10">
@@ -279,6 +297,28 @@ const ServiceEnquiryPage = () => {
                 </p>
               </div>
 
+              <div className="bg-white dark:bg-[#0B1120] border border-gray-200 dark:border-slate-800 p-6 rounded-2xl flex items-start space-x-4 shadow-sm hover:border-[#25D366] transition-colors group">
+                <div className="p-3 bg-[#25D366]/15 text-[#25D366] rounded-xl border border-[#25D366]/30 group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                  <WhatsAppIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                    WhatsApp Solutions Desk
+                  </h4>
+                  <a
+                    href={buildWhatsAppDirectUrl("Hello Demo Team, I would like to discuss an IT or AI service requirement.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-base font-bold text-[#25D366] hover:underline block mt-0.5 font-mono"
+                  >
+                    {WHATSAPP_DISPLAY}
+                  </a>
+                  <span className="text-xs text-gray-500 dark:text-slate-400 font-medium">
+                    Instant architecture &amp; scope estimation chat
+                  </span>
+                </div>
+              </div>
+
               <div className="bg-white dark:bg-[#0B1120] border border-gray-200 dark:border-slate-800 p-6 rounded-2xl flex items-start space-x-4 shadow-sm hover:border-[#84CC16] transition-colors group">
                 <div className="p-3 bg-[#84CC16]/10 text-[#84CC16] rounded-xl border border-[#84CC16]/20 group-hover:bg-[#84CC16] group-hover:text-black transition-colors">
                   <Phone className="w-6 h-6" />
@@ -308,10 +348,10 @@ const ServiceEnquiryPage = () => {
                     Email Us
                   </h4>
                   <a
-                    href="mailto:info@nexxtechs.com"
+                    href="mailto:info@demo.com"
                     className="text-base font-bold text-[#84CC16] hover:underline block mt-0.5 font-mono"
                   >
-                    info@nexxtechs.com
+                    info@demo.com
                   </a>
                   <span className="text-xs text-gray-500 dark:text-slate-400 font-medium">
                     For RFPs, proposal docs &amp; partner inquiries

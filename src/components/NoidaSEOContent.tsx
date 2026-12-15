@@ -9,8 +9,9 @@ import {
   Quote,
   Phone,
   Mail,
-  MessageCircle,
 } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { buildWhatsAppDirectUrl } from "@/lib/whatsapp";
 
 export function NoidaWhyChooseUs() {
   const [visible, setVisible] = useState(false);
@@ -36,13 +37,13 @@ export function NoidaWhyChooseUs() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="text-center mb-16 md:mb-24">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#84CC16]/10 text-[#65A30D] dark:text-[#84CC16] text-xs font-bold tracking-[0.2em] uppercase mb-4 border border-[#84CC16]/20">
-            Why Nexxtechs Noida
+            Why Demo Noida
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl tracking-tight font-extrabold text-[#111827] dark:text-white mb-6">
             Focus on <span className="text-[#84CC16]">Practical Skills</span>
           </h2>
           <p className="text-lg md:text-xl text-[#4B5563] dark:text-gray-400 max-w-2xl mx-auto font-medium">
-            Choosing the right training institute can make a significant difference. At Nexxtechs
+            Choosing the right training institute can make a significant difference. At Demo
             Noida, we focus on practical skills along with strong conceptual understanding.
           </p>
         </div>
@@ -177,7 +178,7 @@ export function NoidaWhoCanJoin() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold text-[#111827] dark:text-white mb-6">
-            Who Can <span className="text-[#84CC16]">Join Nexxtechs Noida?</span>
+            Who Can <span className="text-[#84CC16]">Join Demo Noida?</span>
           </h2>
           <p className="text-lg text-[#4B5563] dark:text-gray-400 max-w-2xl mx-auto">
             Our IT training programs can be suitable for everyone looking to build a tech career.
@@ -200,7 +201,7 @@ export function NoidaWhoCanJoin() {
             },
             {
               title: "Career Starters",
-              desc: "If you are currently unemployed and looking to develop job-oriented technical skills, Nexxtechs Noida can help you explore suitable options.",
+              desc: "If you are currently unemployed and looking to develop job-oriented technical skills, Demo Noida can help you explore suitable options.",
             },
           ].map((item, idx) => (
             <div
@@ -277,7 +278,7 @@ export function NoidaTestimonials() {
             What Our <span className="text-[#84CC16]">Students Say</span>
           </h2>
           <p className="text-lg text-[#4B5563] dark:text-gray-400 max-w-2xl mx-auto">
-            Real experiences from students can help you understand what learning at Nexxtechs Noida
+            Real experiences from students can help you understand what learning at Demo Noida
             is like.
           </p>
         </div>
@@ -289,9 +290,9 @@ export function NoidaTestimonials() {
           >
             <Quote size={40} className="text-[#84CC16]/20 absolute top-8 right-8" />
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed italic mb-8 relative z-10">
-              “I learned cyber security from Nexxtechs Noida and it is best institute in Noida for
+              “I learned cyber security from Demo Noida and it is best institute in Noida for
               cyber security. I like the ambience and trainer also. Sagar sir gives me best
-              instructions and I am learning very good. Join Nexxtechs Noida for best learning
+              instructions and I am learning very good. Join Demo Noida for best learning
               experience.”
             </p>
             <div className="font-bold text-gray-900 dark:text-white mt-auto">
@@ -305,7 +306,7 @@ export function NoidaTestimonials() {
           >
             <Quote size={40} className="text-[#84CC16]/20 absolute top-8 right-8" />
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed italic mb-8 relative z-10">
-              “NexxTechs is one of the best institutes in Noida for a Cloud Computing course. The
+              “Demo is one of the best institutes in Noida for a Cloud Computing course. The
               trainers are knowledgeable, supportive, and explain concepts clearly with practical
               examples. The ambience is professional and comfortable for learning.”
             </p>
@@ -320,7 +321,7 @@ export function NoidaTestimonials() {
           >
             <Quote size={40} className="text-[#84CC16]/20 absolute top-8 right-8" />
             <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed italic mb-8 relative z-10">
-              “I’m currently enrolled in the Data Science with AI program at NexxTechs Institute,
+              “I’m currently enrolled in the Data Science with AI program at Demo Institute,
               and it’s been an amazing experience. The curriculum is practical, the faculty is
               supportive, and the focus on real-world applications makes learning both engaging and
               valuable.”
@@ -344,7 +345,7 @@ export function NoidaStartCareerCTA() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="bg-gray-50 dark:bg-[#151515] rounded-[40px] p-8 md:p-16 border border-gray-200 dark:border-white/5 text-center shadow-xl dark:shadow-none max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-black text-[#111827] dark:text-white mb-6">
-            Start Your IT Career with <span className="text-[#84CC16]">Nexxtechs Noida</span>
+            Start Your IT Career with <span className="text-[#84CC16]">Demo Noida</span>
           </h2>
           <p className="text-lg text-[#4B5563] dark:text-gray-400 mb-8 max-w-3xl mx-auto">
             The IT industry offers opportunities across areas such as Artificial Intelligence, Data
@@ -359,12 +360,14 @@ export function NoidaStartCareerCTA() {
               <Phone size={20} /> Call 7987059430
             </a>
             <a
-              href="https://wa.me/917987059430"
+              href={buildWhatsAppDirectUrl(
+                "Hello Demo Noida! I would like to enquire about IT training courses."
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform w-full sm:w-auto justify-center"
+              className="flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-4 rounded-full font-bold hover:scale-105 transition-all w-full sm:w-auto justify-center shadow-lg shadow-[#25D366]/20"
             >
-              <MessageCircle size={20} /> WhatsApp Us
+              <WhatsAppIcon className="w-5 h-5" /> WhatsApp Us
             </a>
             <button
               onClick={() => window.dispatchEvent(new CustomEvent("openPopupEnquiry"))}

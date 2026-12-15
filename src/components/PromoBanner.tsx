@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
+import { openExternalUrl } from "@/lib/whatsapp";
 
 const DEFAULT_BANNERS = {
   noida: {
     title: "🔥 Flat 50% OFF – Limited Time!",
-    text: "🚀 Upgrade Your Skills with NexxTechs Noida! 💻 Get FLAT 50% OFF on Professional IT Courses 🎓 Limited-Time Offer ⏰ Enroll Now! 🔥",
+    text: "🚀 Upgrade Your Skills with Demo Noida! 💻 Get FLAT 50% OFF on Professional IT Courses 🎓 Limited-Time Offer ⏰ Enroll Now! 🔥",
     link_url: "/contact-noida",
     link_text: "🎁 Claim 50% OFF",
     bg_color: "#84CC16",
@@ -26,8 +27,8 @@ export default function PromoBanner() {
   const navigate = useNavigate();
   const rawPath = (location.pathname || "").toLowerCase();
   const cleanPath = rawPath.replace(/\/+$/, "") || "/";
-  const isBannerPage = cleanPath === "/" || cleanPath === "/nexxtechs-noida";
-  const page = cleanPath === "/nexxtechs-noida" ? "noida" : "home";
+  const isBannerPage = cleanPath === "/" || cleanPath === "/demo-noida";
+  const page = cleanPath === "/demo-noida" ? "noida" : "home";
   const [banner, setBanner] = useState(DEFAULT_BANNERS[page]);
 
   useEffect(() => {
@@ -38,7 +39,7 @@ export default function PromoBanner() {
 
   const handleConnectClick = () => {
     if (banner.link_url && banner.link_url.startsWith("http")) {
-      window.open(banner.link_url, "_blank", "noopener,noreferrer");
+      openExternalUrl(banner.link_url);
     } else if (banner.link_url) {
       navigate(banner.link_url);
     } else {

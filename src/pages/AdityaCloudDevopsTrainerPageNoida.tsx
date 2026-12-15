@@ -120,7 +120,7 @@ export default function AdityaCloudDevopsTrainerPageNoida() {
             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
               <p className="text-sm text-gray-500 font-medium">
                 <span className="text-gray-700 dark:text-gray-300 mr-2">Tags:</span>
-                <a href="https://www.nexxtechs.com/tag/best-cloud-devops-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud devops trainer in noida</a>,  <a href="https://www.nexxtechs.com/tag/best-cloud-computing-trainer-in-noida-ncr" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud computing trainer in noida ncr</a>,  <a href="https://www.nexxtechs.com/tag/aws-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">aws expert</a>,  <a href="https://www.nexxtechs.com/tag/kubernetes-training-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">kubernetes training noida</a>
+                <a href="https://www.demo.com/tag/best-cloud-devops-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud devops trainer in noida</a>,  <a href="https://www.demo.com/tag/best-cloud-computing-trainer-in-noida-ncr" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud computing trainer in noida ncr</a>,  <a href="https://www.demo.com/tag/aws-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">aws expert</a>,  <a href="https://www.demo.com/tag/kubernetes-training-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">kubernetes training noida</a>
               </p>
             </div>
           </div>

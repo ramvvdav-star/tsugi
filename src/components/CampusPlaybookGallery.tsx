@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, type CSSProperties } from "re
 import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 
 export const PLAYBOOK_SLIDES = [
-  { id: 7, src: "/campus/campus-7.webp", title: "Community & Mentorship Celebrations", location: "Nexxtechs Campus Hub", tag: "Campus Life", description: "Mentors, students, and young tech aspirants sharing milestone celebrations and tech awareness workshops." },
+  { id: 7, src: "/campus/campus-7.webp", title: "Community & Mentorship Celebrations", location: "Demo Campus Hub", tag: "Campus Life", description: "Mentors, students, and young tech aspirants sharing milestone celebrations and tech awareness workshops." },
   { id: 6, src: "/campus/campus-6.webp", title: "Live Instructor Tech Demonstrations", location: "Noida Campus (Sector 2)", tag: "Smart Classroom", description: "Senior faculty explaining architecture pipelines and deployment topologies on interactive displays." },
   { id: 2, src: "/campus/campus-2.webp", title: "Smart Projection Coding Theatre", location: "Noida Campus (Sector 2)", tag: "Lecture Hall", description: "Ergonomic, air-conditioned lecture hall with high-definition multi-screen coding projection." },
   { id: 1, src: "/campus/campus-1.webp", title: "High-Performance Workstation Lab", location: "Delhi Campus (Vikaspuri)", tag: "Cloud & Dev Lab", description: "Dedicated dual-monitor setups configured for high-load containerized workflows and MLOps pipelines." },

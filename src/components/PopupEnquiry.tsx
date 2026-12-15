@@ -19,6 +19,8 @@ import {
 } from "@/components/ui/dialog";
 import MathCaptcha, { useMathCaptcha } from "./common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "./common/PhoneInputWithCountry";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const COURSE_OPTIONS = [
   "Data Science",
@@ -66,10 +68,11 @@ export default function PopupEnquiry() {
     phone: "",
     email: "",
     course_interested: "",
-    branch: isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi",
+    branch: isNoida ? "Demo Noida" : "Demo Delhi",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
   const [bannerTitle, setBannerTitle] = useState("");
   const [isWhatsApp, setIsWhatsApp] = useState(false);
@@ -89,7 +92,7 @@ export default function PopupEnquiry() {
       const isCurrentNoida = location.pathname.includes("noida");
       setForm((prev) => ({
         ...prev,
-        branch: isCurrentNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi",
+        branch: isCurrentNoida ? "Demo Noida" : "Demo Delhi",
       }));
     }
   }, [location.pathname, open, submitted]);
@@ -122,7 +125,7 @@ export default function PopupEnquiry() {
         setEnquiryType(e.detail.type || "course");
         setForm((prev) => ({
           ...prev,
-          branch: prev.branch || (isCurrentNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi"),
+          branch: prev.branch || (isCurrentNoida ? "Demo Noida" : "Demo Delhi"),
           ...(e.detail.serviceName ? { course_interested: e.detail.serviceName } : {}),
         }));
       } else {
@@ -131,7 +134,7 @@ export default function PopupEnquiry() {
         setEnquiryType("course");
         setForm((prev) => ({
           ...prev,
-          branch: prev.branch || (isCurrentNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi"),
+          branch: prev.branch || (isCurrentNoida ? "Demo Noida" : "Demo Delhi"),
         }));
       }
       setOpen(true);
@@ -143,14 +146,6 @@ export default function PopupEnquiry() {
       window.removeEventListener("openPopupEnquiry", handleOpenPopup);
     };
   }, [submitted]);
-
-  const getWhatsAppTargetPhone = () => {
-    if (enquiryType === "service") return "917987059430";
-    const selectedBranch = (form.branch || "").toLowerCase();
-    if (selectedBranch.includes("noida")) return "917987059430";
-    if (selectedBranch.includes("delhi")) return "919217179762";
-    return location.pathname.includes("noida") ? "917987059430" : "919217179762";
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,28 +166,27 @@ export default function PopupEnquiry() {
       return;
     }
 
-    const waPhone = getWhatsAppTargetPhone();
     setError("");
     setLoading(true);
 
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      if (isWhatsApp || enquiryType === "service") {
-        const offerText = bannerTitle ? `%0AOffer: ${encodeURIComponent(bannerTitle)}` : "";
-        const msg =
-          enquiryType === "service"
-            ? `New Service Lead:%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(phoneVal.fullPhone)}%0AService: ${encodeURIComponent(
-                form.course_interested
-              )}${offerText}`
-            : `New Enquiry Lead (Popup):%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(phoneVal.fullPhone)}%0ACourse: ${encodeURIComponent(
-                form.course_interested
-              )}%0ABranch: ${encodeURIComponent(form.branch)}${offerText}`;
-        window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank", "noopener,noreferrer");
-      }
-      refreshMathProblem();
-      setTimeout(() => setOpen(false), 3000);
-    }, 300);
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: form.course_interested,
+      subject:
+        enquiryType === "service"
+          ? "Service Quick Enquiry"
+          : `Course Enquiry - ${form.branch}`,
+      extraFields: [
+        ...(enquiryType !== "service" ? [{ label: "Preferred Branch", value: form.branch }] : []),
+        ...(bannerTitle ? [{ label: "Offer / Banner", value: bannerTitle }] : []),
+      ],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setLoading(false);
+    setSubmitted(true);
+    refreshMathProblem();
   };
 
   const options = enquiryType === "service" ? SERVICE_OPTIONS : COURSE_OPTIONS;
@@ -232,12 +226,33 @@ export default function PopupEnquiry() {
         </DialogHeader>
 
         {submitted && !error ? (
-          <div className="text-center py-6 sm:py-8">
-            <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-              <CheckCircle size={32} className="text-[#84CC16]" />
+          <div className="text-center py-6 sm:py-8 space-y-4">
+            <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+              <CheckCircle size={32} className="text-[#25D366]" />
             </div>
-            <h4 className="text-xl font-bold text-[#111827] dark:text-white mb-2">Thank You!</h4>
-            <p className="text-sm text-[#4B5563] dark:text-gray-400">Our counseling team will contact you shortly.</p>
+            <h4 className="text-xl font-bold text-[#111827] dark:text-white">WhatsApp Message Ready</h4>
+            <p className="text-sm text-[#4B5563] dark:text-gray-400">
+              Review your pre-filled enquiry for <span className="font-semibold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
+            </p>
+            <div className="flex flex-col gap-2.5 pt-1">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full py-3.5 text-sm transition-colors shadow-md"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                Open WhatsApp
+              </a>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setSubmitted(false)}
+                className="w-full rounded-full py-2.5 text-xs"
+              >
+                Submit Another
+              </Button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
@@ -289,7 +304,7 @@ export default function PopupEnquiry() {
                     <SelectValue placeholder="Select a branch" />
                   </SelectTrigger>
                   <SelectContent>
-                    {["Nexxtechs Delhi", "Nexxtechs Noida"].map((branch) => (
+                    {["Demo Delhi", "Demo Noida"].map((branch) => (
                       <SelectItem key={branch} value={branch}>
                         {branch}
                       </SelectItem>

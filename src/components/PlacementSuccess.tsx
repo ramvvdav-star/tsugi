@@ -11,19 +11,19 @@ const FALLBACK_STATS = [
 ];
 
 const FALLBACK_REVIEWS = [
-  { name: "Lakshya Jonwal", role: "Full Stack Developer", company: "Amazon", image: "/students/lakshya.png", text: "NEXXTECHS transformed my career. The hands-on training with real projects gave me the confidence to crack interviews at top tech giants." },
+  { name: "Lakshya Jonwal", role: "Full Stack Developer", company: "Amazon", image: "/students/lakshya.png", text: "DEMO transformed my career. The hands-on training with real projects gave me the confidence to crack interviews at top tech giants." },
   { name: "Vikram Rathod", role: "UI/UX Designer", company: "Zomato", image: "/students/vikram.png", text: "The design principles I learned here helped me build a world-class portfolio. The mentorship is truly personalized." },
-  { name: "Vansh", role: "Cyber Security Analyst", company: "Deloitte", image: "/students/vansh.png", text: "Mastering ethical hacking was made easy with the advanced labs and expert guidance at NEXXTECHS." },
+  { name: "Vansh", role: "Cyber Security Analyst", company: "Deloitte", image: "/students/vansh.png", text: "Mastering ethical hacking was made easy with the advanced labs and expert guidance at DEMO." },
   { name: "Arpan Dewadi", role: "Data Scientist", company: "American Express", image: "/students/arpan.png", text: "Turning complex data into insights is a superpower I gained here. The Data Science module is incredibly practical." },
-  { name: "Sahil Maan", role: "DevOps Engineer", company: "Microsoft", image: "/students/sahil.png", text: "Cloud computing and CI/CD pipelines felt daunting until I joined NEXXTECHS. Now I handle massive enterprise architectures." },
+  { name: "Sahil Maan", role: "DevOps Engineer", company: "Microsoft", image: "/students/sahil.png", text: "Cloud computing and CI/CD pipelines felt daunting until I joined DEMO. Now I handle massive enterprise architectures." },
   { name: "Anuj", role: "Digital Marketing Lead", company: "Flipkart", image: "/students/anuj.png", text: "The growth hacking strategies and performance marketing skills I developed here have been invaluable." },
 ];
 
 const GOOGLE_REVIEWS = [
-  { name: "Aman Sharma", role: "Software Engineer", company: "via Google Reviews", text: "The trainers are highly experienced. NexxTechs is the best institute for Java Full Stack in Vikaspuri. The placement assistance is top-notch!" },
+  { name: "Aman Sharma", role: "Software Engineer", company: "via Google Reviews", text: "The trainers are highly experienced. Demo is the best institute for Java Full Stack in Vikaspuri. The placement assistance is top-notch!" },
   { name: "Priya Singh", role: "Data Analyst", company: "via Google Reviews", text: "Great place to learn Data Science. The curriculum is very industry-oriented and the hands-on projects really help in building a strong portfolio." },
   { name: "Rohit Verma", role: "Frontend Developer", company: "via Google Reviews", text: "I joined the MERN Stack course and got a job within a month of completion. Highly recommended for anyone looking to switch to IT." },
-  { name: "Sneha Gupta", role: "Digital Marketer", company: "via Google Reviews", text: "The faculty here is amazing. They explain complex concepts in a very simple way. Best decision of my life to join Nexxtechs." },
+  { name: "Sneha Gupta", role: "Digital Marketer", company: "via Google Reviews", text: "The faculty here is amazing. They explain complex concepts in a very simple way. Best decision of my life to join Demo." },
   { name: "Vikash Kumar", role: "Cloud Architect", company: "via Google Reviews", text: "Excellent environment and practical labs. The AWS and Azure modules were incredibly detailed. Got multiple offers!" },
   { name: "Neha Sharma", role: "UI/UX Designer", company: "via Google Reviews", text: "Loved the UI/UX bootcamp! The mentors provide personalized feedback which helped me refine my design skills tremendously." },
 ];

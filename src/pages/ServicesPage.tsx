@@ -11,6 +11,8 @@ import PageTransition from "@/components/PageTransition";
 import { motion, AnimatePresence } from "motion/react";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const heroImages = [
   "/servicepage/h1.webp",
@@ -256,44 +258,44 @@ const partnerCompanies = [
 
 const serviceFaqs = [
   {
-    q: "1. What technology services does Nexxtechs provide in Delhi NCR and India?",
-    a: "Nexxtechs provides end-to-end technology and digital engineering services including AI consulting, AI automation, RAG development, AI agents, web development, mobile app development, SaaS development, cloud services, DevOps & CI/CD, vulnerability assessment, social media marketing, performance marketing, and UI/UX design for startups, SMEs, and enterprises across Delhi NCR and India."
+    q: "1. What technology services does Demo provide in Delhi NCR and India?",
+    a: "Demo provides end-to-end technology and digital engineering services including AI consulting, AI automation, RAG development, AI agents, web development, mobile app development, SaaS development, cloud services, DevOps & CI/CD, vulnerability assessment, social media marketing, performance marketing, and UI/UX design for startups, SMEs, and enterprises across Delhi NCR and India."
   },
   {
-    q: "2. Is Nexxtechs a software development company in Delhi NCR?",
-    a: "Yes. Nexxtechs provides custom software and web development services in Delhi NCR, including modern frontend applications, backend systems, APIs, business dashboards, SaaS platforms, integrations, and scalable digital products designed around specific business requirements."
+    q: "2. Is Demo a software development company in Delhi NCR?",
+    a: "Yes. Demo provides custom software and web development services in Delhi NCR, including modern frontend applications, backend systems, APIs, business dashboards, SaaS platforms, integrations, and scalable digital products designed around specific business requirements."
   },
   {
-    q: "3. Does Nexxtechs provide AI consulting and AI automation services in India?",
-    a: "Yes. Nexxtechs helps businesses identify practical AI opportunities and implement solutions such as AI assistants, workflow automation, RAG applications, AI agents, intelligent search, and AI-powered business processes. The focus is on connecting AI implementation with measurable business requirements."
+    q: "3. Does Demo provide AI consulting and AI automation services in India?",
+    a: "Yes. Demo helps businesses identify practical AI opportunities and implement solutions such as AI assistants, workflow automation, RAG applications, AI agents, intelligent search, and AI-powered business processes. The focus is on connecting AI implementation with measurable business requirements."
   },
   {
     q: "4. What is RAG development and how can it help my business?",
-    a: "RAG, or Retrieval-Augmented Generation, connects AI models with your organization's trusted information sources. Nexxtechs can build RAG applications that work with documents, knowledge bases, databases, and internal information to create AI-powered search and knowledge assistants."
+    a: "RAG, or Retrieval-Augmented Generation, connects AI models with your organization's trusted information sources. Demo can build RAG applications that work with documents, knowledge bases, databases, and internal information to create AI-powered search and knowledge assistants."
   },
   {
-    q: "5. Does Nexxtechs offer cloud and DevOps services?",
-    a: "Yes. Nexxtechs provides cloud architecture, cloud migration, infrastructure optimization, Docker, CI/CD automation, Kubernetes, infrastructure as code, deployment automation, monitoring, and DevOps consulting. Solutions can be designed for AWS, Azure, Google Cloud, and other infrastructure environments according to project requirements."
+    q: "5. Does Demo offer cloud and DevOps services?",
+    a: "Yes. Demo provides cloud architecture, cloud migration, infrastructure optimization, Docker, CI/CD automation, Kubernetes, infrastructure as code, deployment automation, monitoring, and DevOps consulting. Solutions can be designed for AWS, Azure, Google Cloud, and other infrastructure environments according to project requirements."
   },
   {
-    q: "6. Can Nexxtechs develop custom SaaS applications?",
-    a: "Yes. Nexxtechs develops custom SaaS platforms with features such as multi-tenant architecture, user authentication, role-based access, subscription management, payment integration, APIs, dashboards, scalable backend systems, and cloud deployment."
+    q: "6. Can Demo develop custom SaaS applications?",
+    a: "Yes. Demo develops custom SaaS platforms with features such as multi-tenant architecture, user authentication, role-based access, subscription management, payment integration, APIs, dashboards, scalable backend systems, and cloud deployment."
   },
   {
-    q: "7. Does Nexxtechs provide mobile app development services in Delhi NCR?",
-    a: "Yes. Nexxtechs develops mobile applications for businesses using suitable technologies such as React Native and Flutter, along with secure backend APIs, authentication, notifications, integrations, performance optimization, and deployment support for modern mobile products."
+    q: "7. Does Demo provide mobile app development services in Delhi NCR?",
+    a: "Yes. Demo develops mobile applications for businesses using suitable technologies such as React Native and Flutter, along with secure backend APIs, authentication, notifications, integrations, performance optimization, and deployment support for modern mobile products."
   },
   {
-    q: "8. How can Nexxtechs help improve my website's SEO and performance?",
-    a: "Nexxtechs can build websites with an SEO-friendly technical foundation including semantic HTML, optimized page structure, metadata, canonical URLs, internal linking, structured data, responsive design, image optimization, clean URLs, performance optimization, and Core Web Vitals considerations. Content and technical SEO can be aligned with the target market, including Delhi NCR and India."
+    q: "8. How can Demo help improve my website's SEO and performance?",
+    a: "Demo can build websites with an SEO-friendly technical foundation including semantic HTML, optimized page structure, metadata, canonical URLs, internal linking, structured data, responsive design, image optimization, clean URLs, performance optimization, and Core Web Vitals considerations. Content and technical SEO can be aligned with the target market, including Delhi NCR and India."
   },
   {
-    q: "9. Does Nexxtechs provide cybersecurity and vulnerability assessment services?",
-    a: "Yes. Nexxtechs provides scoped vulnerability assessment and security testing for relevant web applications, APIs, networks, and cloud environments. Assessments can combine automated scanning with appropriate manual validation, followed by prioritized findings and remediation guidance. Security testing should always be performed with explicit authorization."
+    q: "9. Does Demo provide cybersecurity and vulnerability assessment services?",
+    a: "Yes. Demo provides scoped vulnerability assessment and security testing for relevant web applications, APIs, networks, and cloud environments. Assessments can combine automated scanning with appropriate manual validation, followed by prioritized findings and remediation guidance. Security testing should always be performed with explicit authorization."
   },
   {
-    q: "10. Why choose Nexxtechs for technology solutions in Delhi NCR and India?",
-    a: "Nexxtechs brings multiple capabilities under one technology partner—from AI and software development to cloud, DevOps, cybersecurity, marketing, and UI/UX design. This allows businesses to plan, build, deploy, and improve digital products through connected technical and business workflows rather than managing every capability separately."
+    q: "10. Why choose Demo for technology solutions in Delhi NCR and India?",
+    a: "Demo brings multiple capabilities under one technology partner—from AI and software development to cloud, DevOps, cybersecurity, marketing, and UI/UX design. This allows businesses to plan, build, deploy, and improve digital products through connected technical and business workflows rather than managing every capability separately."
   }
 ];
 
@@ -311,6 +313,7 @@ const ServicesPage = () => {
   });
   const [countryCode, setCountryCode] = useState("+91");
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -340,7 +343,7 @@ const ServicesPage = () => {
     setEnquiryForm({ ...enquiryForm, [e.target.name]: e.target.value });
   };
 
-  const handleEnquirySubmit = async (e: React.FormEvent) => {
+  const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!enquiryForm.name || !enquiryForm.phone || !enquiryForm.email) {
       setError("Please fill all required fields");
@@ -366,17 +369,17 @@ const ServicesPage = () => {
 
     setError("");
     setLoading(true);
-
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-    } finally {
-      setLoading(false);
-    }
-
-    const phoneNum = "917987059430";
-    const text = `Hello Nexxtechs Team,%0A%0AI have a *Service Enquiry* from Services Page:%0A%0A*Name:* ${enquiryForm.name}%0A*Phone:* ${phoneVal.fullPhone}%0A*Email:* ${enquiryForm.email}%0A*Service Interested:* ${enquiryForm.service}%0A*Requirements:* ${enquiryForm.message || 'N/A'}`;
-    
-    window.open(`https://wa.me/${phoneNum}?text=${text}`, '_blank');
+    const url = buildWhatsAppEnquiryUrl({
+      name: enquiryForm.name,
+      phone: phoneVal.fullPhone,
+      email: enquiryForm.email,
+      interestedIn: enquiryForm.service,
+      subject: `Service Enquiry - ${enquiryForm.service}`,
+      message: enquiryForm.message,
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setLoading(false);
     setSubmitted(true);
     refreshMathProblem();
   };
@@ -392,7 +395,7 @@ const ServicesPage = () => {
   return (
     <PageTransition>
       <SEOHead 
-        title="Enterprise IT & AI Development Services | Nexxtechs Noida" 
+        title="Enterprise IT & AI Development Services | Demo Noida" 
         description="Explore our wide range of enterprise services including AI & Automation, Web Development, Cloud IT, Mobile Apps, SaaS, and Performance Marketing."
         keywords="AI consulting services, enterprise AI consulting, RAG development services, AI agent development, web development company, React Next.js development, mobile app development, SaaS development company, cloud consulting services, AWS Azure GCP consulting, DevOps CI CD services, vulnerability assessment, social media marketing agency, performance marketing agency, UI UX design services, IT services company Delhi NCR, IT company Noida"
         canonical="/services"
@@ -428,7 +431,7 @@ const ServicesPage = () => {
           className="container relative z-10 mx-auto px-4 text-center mt-10 mb-8"
         >
           <span className="px-4 py-1.5 rounded-full bg-[#84CC16]/20 text-[#84CC16] text-xs font-mono font-bold uppercase tracking-wider border border-[#84CC16]/40 inline-block mb-6 shadow-sm">
-            NEXXTECHS ENTERPRISE SERVICES
+            DEMO ENTERPRISE SERVICES
           </span>
           <h1 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight drop-shadow-lg leading-tight max-w-5xl mx-auto">
             Innovative <span className="text-[#84CC16]">Technology Solutions</span> for the Modern Enterprise
@@ -449,13 +452,13 @@ const ServicesPage = () => {
             </button>
 
             <a
-              href="https://wa.me/917987059430?text=Hi%20Nexxtechs,%20I%20want%20to%20connect%20with%20a%20solution%20expert."
+              href={buildWhatsAppDirectUrl("Hi Demo, I want to connect with a solution expert.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-sm tracking-wide rounded-xl inline-flex items-center transition-all backdrop-blur-md"
+              className="px-8 py-4 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm tracking-wide rounded-xl inline-flex items-center transition-all shadow-xl shadow-[#25D366]/25"
             >
-              <Phone className="w-4 h-4 mr-2 text-[#84CC16]" />
-              Connect to Expert
+              <WhatsAppIcon className="w-4 h-4 mr-2" />
+              WhatsApp Solution Expert
             </a>
           </div>
         </motion.div>
@@ -554,7 +557,7 @@ const ServicesPage = () => {
                             ))}
                           </ul>
 
-                          {/* CARD FOOTER BUTTONS - GREEN VIEW DETAILS BUTTON */}
+                          {/* CARD FOOTER BUTTONS - VIEW DETAILS + WHATSAPP */}
                           <div className="mt-auto flex flex-col gap-2.5 pt-4 border-t border-gray-100 dark:border-slate-800/80">
                             {/* GREEN VIEW DETAILS BUTTON */}
                             <Link 
@@ -565,13 +568,26 @@ const ServicesPage = () => {
                               <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
                             </Link>
 
-                            {/* QUICK INQUIRY LINK */}
-                            <button 
-                              onClick={() => handleQuickInquiryClick(service.title)}
-                              className="w-full py-2.5 px-4 rounded-xl bg-gray-50 dark:bg-slate-900 text-gray-700 dark:text-slate-300 text-xs font-bold hover:text-[#84CC16] hover:bg-gray-100 dark:hover:bg-slate-800 transition-all duration-300 flex items-center justify-center"
-                            >
-                              Quick Inquiry <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-                            </button>
+                            {/* QUICK INQUIRY & WHATSAPP ROW */}
+                            <div className="flex items-center gap-2">
+                              <button 
+                                onClick={() => handleQuickInquiryClick(service.title)}
+                                className="flex-1 py-2.5 px-3 rounded-xl bg-gray-50 dark:bg-slate-900 text-gray-700 dark:text-slate-300 text-xs font-bold hover:text-[#84CC16] hover:bg-gray-100 dark:hover:bg-slate-800 transition-all duration-300 flex items-center justify-center cursor-pointer"
+                              >
+                                Quick Inquiry <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                              </button>
+                              <a
+                                href={buildWhatsAppDirectUrl(`Hi Demo, I am interested in your ${service.title} service.`)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="py-2.5 px-3.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/30 text-xs font-bold transition-all duration-300 inline-flex items-center justify-center gap-1.5 shrink-0"
+                                title={`WhatsApp about ${service.title}`}
+                                aria-label={`WhatsApp about ${service.title}`}
+                              >
+                                <WhatsAppIcon className="w-3.5 h-3.5" />
+                                <span>WhatsApp</span>
+                              </a>
+                            </div>
                           </div>
                         </CardContent>
 
@@ -701,7 +717,7 @@ const ServicesPage = () => {
               
               <div className="lg:col-span-8 space-y-4">
                 <span className="px-3.5 py-1.5 rounded-full bg-[#84CC16]/20 text-[#84CC16] text-xs font-mono font-bold uppercase tracking-wider border border-[#84CC16]/40 inline-block shadow-sm">
-                  NEXXTECHS ACADEMY & CAREER ACCELERATOR
+                  DEMO ACADEMY & CAREER ACCELERATOR
                 </span>
                 <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white leading-tight">
                   Looking to Elevate Your Team or Career? <span className="text-[#84CC16] block mt-1.5">Join Our Industry IT Training Program</span>
@@ -795,18 +811,29 @@ const ServicesPage = () => {
               </div>
 
               {submitted ? (
-                <div className="bg-[#84CC16]/10 border border-[#84CC16] p-8 rounded-2xl text-center space-y-4 relative z-10">
-                  <CheckCircle2 className="w-14 h-14 text-[#84CC16] mx-auto animate-bounce" />
-                  <h4 className="font-bold text-gray-900 dark:text-white text-xl">Enquiry Received!</h4>
+                <div className="bg-[#25D366]/10 border border-[#25D366]/40 p-8 rounded-2xl text-center space-y-4 relative z-10">
+                  <CheckCircle2 className="w-14 h-14 text-[#25D366] mx-auto" />
+                  <h4 className="font-bold text-gray-900 dark:text-white text-xl">WhatsApp Message Ready</h4>
                   <p className="text-sm text-gray-600 dark:text-slate-300 max-w-md mx-auto">
-                    We have redirected your inquiry directly to our lead technical team on WhatsApp (+91 7987059430).
+                    Review your project enquiry for <span className="font-semibold text-gray-900 dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
                   </p>
-                  <button 
-                    onClick={() => setSubmitted(false)}
-                    className="text-xs text-[#84CC16] underline font-bold pt-2 block mx-auto hover:text-[#65A30D]"
-                  >
-                    Submit Another Requirement
-                  </button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-md"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Open WhatsApp
+                    </a>
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="text-xs text-[#84CC16] underline font-bold px-4 py-2 hover:text-[#65A30D] cursor-pointer"
+                    >
+                      Submit Another Requirement
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleEnquirySubmit} className="space-y-5 relative z-10">
@@ -935,6 +962,27 @@ const ServicesPage = () => {
                 </p>
               </div>
 
+              {/* WHATSAPP SOLUTIONS DESK CARD */}
+              <div className="bg-white dark:bg-[#0B1120] border border-gray-200 dark:border-slate-800 p-6 rounded-2xl flex items-start space-x-4 shadow-sm hover:border-[#25D366] transition-colors group">
+                <div className="p-3 bg-[#25D366]/15 text-[#25D366] rounded-xl border border-[#25D366]/30 group-hover:bg-[#25D366] group-hover:text-white transition-colors">
+                  <WhatsAppIcon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
+                    WhatsApp Solutions Desk
+                  </h4>
+                  <a
+                    href={buildWhatsAppDirectUrl("Hello Demo Team, I would like to discuss an IT or AI service requirement.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-base font-bold text-[#25D366] hover:underline block mt-0.5 font-mono"
+                  >
+                    {WHATSAPP_DISPLAY}
+                  </a>
+                  <span className="text-xs text-gray-500 dark:text-slate-400 font-medium">Instant architecture &amp; scope chat</span>
+                </div>
+              </div>
+
               {/* PHONE CARD (NOIDA NUMBER ONLY) */}
               <div className="bg-white dark:bg-[#0B1120] border border-gray-200 dark:border-slate-800 p-6 rounded-2xl flex items-start space-x-4 shadow-sm hover:border-[#84CC16] transition-colors group">
                 <div className="p-3 bg-[#84CC16]/10 text-[#84CC16] rounded-xl border border-[#84CC16]/20 group-hover:bg-[#84CC16] group-hover:text-black transition-colors">
@@ -960,8 +1008,8 @@ const ServicesPage = () => {
                   <h4 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider">
                     Email Us
                   </h4>
-                  <a href="mailto:info@nexxtechs.com" className="text-base font-bold text-[#84CC16] hover:underline block mt-0.5 font-mono">
-                    info@nexxtechs.com
+                  <a href="mailto:info@demo.com" className="text-base font-bold text-[#84CC16] hover:underline block mt-0.5 font-mono">
+                    info@demo.com
                   </a>
                   <span className="text-xs text-gray-500 dark:text-slate-400 font-medium">For RFPs, proposal docs & partner inquiries</span>
                 </div>

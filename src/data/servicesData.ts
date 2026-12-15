@@ -1,15 +1,15 @@
-// Master Services Data for Nexxtechs Service Pages
+// Master Services Data for Demo Service Pages
 export const servicesData: Record<string, any> = {
   "ai-consulting": {
     id: "ai-consulting",
     slug: "ai-consulting",
-    seoTitle: "AI Consulting Services for Business Automation & Growth | Nexxtechs",
-    metaDescription: "Build a practical AI roadmap with strategy, use-case discovery, automation, governance, and implementation guidance from Nexxtechs.",
+    seoTitle: "AI Consulting Services for Business Automation & Growth | Demo",
+    metaDescription: "Build a practical AI roadmap with strategy, use-case discovery, automation, governance, and implementation guidance from Demo.",
     keywords: ["AI consulting services", "enterprise AI consulting", "AI strategy consulting", "generative AI consulting", "AI automation services", "AI implementation company"],
     category: "AI & Automation",
     title: "AI Consulting",
     tagline: "Move from AI experimentation to measurable enterprise impact.",
-    heroIntro: "AI is most valuable when it solves a measurable business problem. Nexxtechs helps organizations move from AI experimentation to practical implementation by connecting business objectives with the right models, data, workflows, and technology architecture. Our AI consulting services cover discovery, opportunity assessment, solution architecture, implementation planning, automation, and continuous optimization.",
+    heroIntro: "AI is most valuable when it solves a measurable business problem. Demo helps organizations move from AI experimentation to practical implementation by connecting business objectives with the right models, data, workflows, and technology architecture. Our AI consulting services cover discovery, opportunity assessment, solution architecture, implementation planning, automation, and continuous optimization.",
     techLogos: [
       { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
       { name: "OpenAI", logo: "/assets/openai.svg" },
@@ -76,19 +76,19 @@ export const servicesData: Record<string, any> = {
             "answer": "Clients typically report 40% to 70% reduction in manual document processing time, faster customer query response, and significant cost savings in repetitive operational workflows."
       }
 ],
-    ctaText: "If your organization has an AI idea but needs a clear implementation path, Nexxtechs can turn the requirement into a practical roadmap, architecture, and delivery plan."
+    ctaText: "If your organization has an AI idea but needs a clear implementation path, Demo can turn the requirement into a practical roadmap, architecture, and delivery plan."
   },
 
   "rag-development": {
     id: "rag-development",
     slug: "rag-development",
-    seoTitle: "RAG Development Services for Secure Enterprise AI Search | Nexxtechs",
+    seoTitle: "RAG Development Services for Secure Enterprise AI Search | Demo",
     metaDescription: "Build reliable RAG applications that connect LLMs with your private documents, databases, knowledge bases, and business systems.",
     keywords: ["RAG development services", "retrieval augmented generation development", "enterprise RAG", "RAG chatbot development", "vector database development", "AI knowledge assistant"],
     category: "AI & Automation",
     title: "RAG Development",
     tagline: "Connect your enterprise knowledge bases securely to advanced AI models.",
-    heroIntro: "Retrieval-Augmented Generation (RAG) enables AI applications to retrieve relevant information from trusted business data before generating an answer. Nexxtechs develops custom RAG systems for internal knowledge search, customer support, document intelligence, research, and domain-specific assistants.",
+    heroIntro: "Retrieval-Augmented Generation (RAG) enables AI applications to retrieve relevant information from trusted business data before generating an answer. Demo develops custom RAG systems for internal knowledge search, customer support, document intelligence, research, and domain-specific assistants.",
     techLogos: [
       { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
       { name: "OpenAI", logo: "/assets/openai.svg" },
@@ -154,19 +154,19 @@ export const servicesData: Record<string, any> = {
             "answer": "Yes, users only retrieve search results from documents and vector embeddings they are explicitly authorized to view in your enterprise permissions system."
       }
 ],
-    ctaText: "Have a large knowledge base that is difficult to search? Nexxtechs can design a RAG architecture that connects your trusted data with a practical AI interface."
+    ctaText: "Have a large knowledge base that is difficult to search? Demo can design a RAG architecture that connects your trusted data with a practical AI interface."
   },
 
   "ai-agents": {
     id: "ai-agents",
     slug: "ai-agents",
-    seoTitle: "AI Agent Development Services for Business Automation | Nexxtechs",
+    seoTitle: "AI Agent Development Services for Business Automation | Demo",
     metaDescription: "Design and build AI agents that plan tasks, use business tools, execute workflows, and operate with human oversight.",
     keywords: ["AI agent development", "AI agents development company", "agentic AI development", "autonomous AI workflows", "AI automation services", "multi-agent systems"],
     category: "AI & Automation",
     title: "AI Agents",
     tagline: "Autonomous agentic workflows that plan, execute, and deliver results.",
-    heroIntro: "AI agents extend generative AI from answering questions to completing defined tasks. Nexxtechs builds agentic workflows that can interpret goals, retrieve information, call approved tools, coordinate steps, and request human approval where decisions require oversight.",
+    heroIntro: "AI agents extend generative AI from answering questions to completing defined tasks. Demo builds agentic workflows that can interpret goals, retrieve information, call approved tools, coordinate steps, and request human approval where decisions require oversight.",
     techLogos: [
       { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
       { name: "OpenAI", logo: "/assets/openai.svg" },
@@ -232,19 +232,19 @@ export const servicesData: Record<string, any> = {
             "answer": "We implement continuous telemetry, guardrails, rate limits, and audit logs to track every agent decision and API call in real time."
       }
 ],
-    ctaText: "If your team has a repetitive multi-step process that still requires manual coordination, Nexxtechs can evaluate whether an AI agent can safely automate it."
+    ctaText: "If your team has a repetitive multi-step process that still requires manual coordination, Demo can evaluate whether an AI agent can safely automate it."
   },
 
   "web-development": {
     id: "web-development",
     slug: "web-development",
-    seoTitle: "Custom Web Development Services for Fast, SEO-Ready Websites | Nexxtechs",
+    seoTitle: "Custom Web Development Services for Fast, SEO-Ready Websites | Demo",
     metaDescription: "Build fast, responsive, scalable websites and web applications with modern frontend, backend, API, SEO, and performance practices.",
     keywords: ["web development company", "custom web development services", "React development", "Next.js development", "full stack web development", "SEO friendly website development"],
     category: "Development",
     title: "Web Development",
     tagline: "High-performance, pixel-perfect, scalable web applications built for growth.",
-    heroIntro: "Your website is often the first product experience a customer sees. Nexxtechs develops modern websites and web applications that combine responsive design, clean engineering, strong performance, accessible interfaces, and search-friendly architecture. We build marketing websites, business platforms, dashboards, portals, and custom web applications around the actual business requirement.",
+    heroIntro: "Your website is often the first product experience a customer sees. Demo develops modern websites and web applications that combine responsive design, clean engineering, strong performance, accessible interfaces, and search-friendly architecture. We build marketing websites, business platforms, dashboards, portals, and custom web applications around the actual business requirement.",
     techLogos: [
       { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
@@ -294,7 +294,7 @@ export const servicesData: Record<string, any> = {
             "answer": "Modern stack including React, Next.js, Vue, Node.js, Python/FastAPI, PostgreSQL, TailwindCSS, and cloud hosting platforms like AWS and Vercel."
       },
       {
-            "question": "Are all websites built by Nexxtechs SEO-friendly and mobile-responsive?",
+            "question": "Are all websites built by Demo SEO-friendly and mobile-responsive?",
             "answer": "Yes, all web applications are built with semantic HTML5, fast SSR/static prerendering, meta tags, schema markup, and full mobile responsiveness."
       },
       {
@@ -310,19 +310,19 @@ export const servicesData: Record<string, any> = {
             "answer": "We optimize Core Web Vitals, image loading, code splitting, caching strategies, and CDN delivery for sub-second page load speeds."
       }
 ],
-    ctaText: "Need a website that looks premium and also works as a real business system? Nexxtechs can design and engineer the complete web experience."
+    ctaText: "Need a website that looks premium and also works as a real business system? Demo can design and engineer the complete web experience."
   },
 
   "mobile-app-development": {
     id: "mobile-app-development",
     slug: "mobile-app-development",
-    seoTitle: "Mobile App Development Services for iOS & Android | Nexxtechs",
+    seoTitle: "Mobile App Development Services for iOS & Android | Demo",
     metaDescription: "Build scalable mobile applications with modern UX, secure APIs, performance optimization, offline support, and reliable deployment.",
     keywords: ["mobile app development company", "Android app development", "iOS app development", "React Native app development", "Flutter app development", "cross platform app development"],
     category: "Development",
     title: "Mobile Apps",
     tagline: "Native-quality mobile applications for iOS & Android built for performance.",
-    heroIntro: "Nexxtechs develops mobile applications for businesses that need a reliable customer-facing or internal mobile experience. We focus on product usability, performance, secure backend integration, scalable architecture, and a release process that supports future iterations.",
+    heroIntro: "Demo develops mobile applications for businesses that need a reliable customer-facing or internal mobile experience. We focus on product usability, performance, secure backend integration, scalable architecture, and a release process that supports future iterations.",
     techLogos: [
       { name: "React Native", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { name: "Flutter", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
@@ -388,19 +388,19 @@ export const servicesData: Record<string, any> = {
             "answer": "We build local encrypted storage, offline data caching, biometrics (Touch/Face ID), and secure JWT/OAuth token handling."
       }
 ],
-    ctaText: "Have an app idea or an existing product that needs a mobile version? Nexxtechs can take it from product architecture to production-ready application."
+    ctaText: "Have an app idea or an existing product that needs a mobile version? Demo can take it from product architecture to production-ready application."
   },
 
   "saas-development": {
     id: "saas-development",
     slug: "saas-development",
-    seoTitle: "SaaS Development Services for Scalable Multi-Tenant Products | Nexxtechs",
+    seoTitle: "SaaS Development Services for Scalable Multi-Tenant Products | Demo",
     metaDescription: "Launch secure SaaS products with multi-tenant architecture, subscriptions, billing, APIs, dashboards, and scalable cloud infrastructure.",
     keywords: ["SaaS development company", "SaaS application development", "multi tenant SaaS development", "SaaS MVP development", "subscription software development", "SaaS platform development"],
     category: "Development",
     title: "SaaS Development",
     tagline: "Architect and engineer subscription-based SaaS platforms engineered for scale.",
-    heroIntro: "SaaS products require more than a polished interface. They need tenant isolation, user management, billing, permissions, APIs, observability, scalable infrastructure, and a product architecture that can evolve as customers grow. Nexxtechs helps businesses build SaaS MVPs and production platforms from architecture through deployment.",
+    heroIntro: "SaaS products require more than a polished interface. They need tenant isolation, user management, billing, permissions, APIs, observability, scalable infrastructure, and a product architecture that can evolve as customers grow. Demo helps businesses build SaaS MVPs and production platforms from architecture through deployment.",
     techLogos: [
       { name: "React", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
       { name: "Next.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
@@ -466,19 +466,19 @@ export const servicesData: Record<string, any> = {
             "answer": "AWS, GCP, or Vercel using auto-scaling serverless containers, managed PostgreSQL/MongoDB, and global CDN caching."
       }
 ],
-    ctaText: "If you are turning an idea into a subscription product, Nexxtechs can help define the architecture, MVP scope, and engineering roadmap."
+    ctaText: "If you are turning an idea into a subscription product, Demo can help define the architecture, MVP scope, and engineering roadmap."
   },
 
   "cloud-services": {
     id: "cloud-services",
     slug: "cloud-services",
-    seoTitle: "Cloud Consulting & Migration Services for AWS, Azure and GCP | Nexxtechs",
+    seoTitle: "Cloud Consulting & Migration Services for AWS, Azure and GCP | Demo",
     metaDescription: "Design, migrate, secure, and optimize cloud infrastructure across AWS, Azure, and Google Cloud for scalable applications.",
     keywords: ["cloud services company", "cloud consulting services", "AWS consulting", "Azure cloud services", "Google Cloud consulting", "cloud migration services", "cloud cost optimization"],
     category: "Cloud & IT",
     title: "Cloud Services",
     tagline: "Resilient cloud architecture, migration, and cost optimization across AWS, Azure, & GCP.",
-    heroIntro: "Cloud infrastructure should support the business rather than become a source of complexity. Nexxtechs provides cloud architecture, migration, deployment, security, monitoring, and cost-optimization services across major cloud platforms.",
+    heroIntro: "Cloud infrastructure should support the business rather than become a source of complexity. Demo provides cloud architecture, migration, deployment, security, monitoring, and cost-optimization services across major cloud platforms.",
     techLogos: [
       { name: "AWS", logo: "/assets/aws.svg" },
       { name: "Azure", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg" },
@@ -522,19 +522,19 @@ export const servicesData: Record<string, any> = {
       "Discovery & Audit", "Target Architecture", "Migration Planning", "IaC Setup", "Data Migration", "Cutover & Testing", "Cost Optimization"
     ],
     technologies: ["AWS", "Microsoft Azure", "Google Cloud", "Terraform", "CloudWatch", "Kubernetes", "Docker"],
-    ctaText: "Planning a cloud migration or struggling with cloud cost and reliability? Nexxtechs can assess the current environment and build a practical cloud roadmap."
+    ctaText: "Planning a cloud migration or struggling with cloud cost and reliability? Demo can assess the current environment and build a practical cloud roadmap."
   },
 
   "devops-ci-cd": {
     id: "devops-ci-cd",
     slug: "devops-ci-cd",
-    seoTitle: "DevOps & CI/CD Services for Faster, Safer Software Delivery | Nexxtechs",
+    seoTitle: "DevOps & CI/CD Services for Faster, Safer Software Delivery | Demo",
     metaDescription: "Automate build, test, security, and deployment workflows with CI/CD, Docker, Kubernetes, infrastructure as code, and cloud DevOps.",
     keywords: ["DevOps services", "CI/CD consulting", "DevOps automation", "Docker Kubernetes services", "cloud DevOps", "deployment automation", "infrastructure as code"],
     category: "Cloud & IT",
     title: "DevOps & CI/CD",
     tagline: "Automate delivery pipelines, containerize applications, and secure deployments.",
-    heroIntro: "DevOps connects development and operations through automation, repeatable environments, observability, and reliable release practices. Nexxtechs helps teams build CI/CD pipelines and cloud delivery workflows that reduce manual deployment effort and improve release consistency.",
+    heroIntro: "DevOps connects development and operations through automation, repeatable environments, observability, and reliable release practices. Demo helps teams build CI/CD pipelines and cloud delivery workflows that reduce manual deployment effort and improve release consistency.",
     techLogos: [
       { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
       { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
@@ -578,19 +578,19 @@ export const servicesData: Record<string, any> = {
       "Pipeline Audit", "Containerization", "IaC Scripting", "CI/CD Pipeline Build", "Staging Validation", "Zero-Downtime Release Setup"
     ],
     technologies: ["Docker", "Kubernetes", "GitHub Actions", "GitLab CI", "Jenkins", "Terraform", "Prometheus", "Grafana"],
-    ctaText: "If deployments are still manual, fragile, or difficult to troubleshoot, Nexxtechs can design a DevOps workflow that makes delivery more repeatable and measurable."
+    ctaText: "If deployments are still manual, fragile, or difficult to troubleshoot, Demo can design a DevOps workflow that makes delivery more repeatable and measurable."
   },
 
   "vulnerability-assessment": {
     id: "vulnerability-assessment",
     slug: "vulnerability-assessment",
-    seoTitle: "Vulnerability Assessment & Security Testing Services | Nexxtechs",
+    seoTitle: "Vulnerability Assessment & Security Testing Services | Demo",
     metaDescription: "Identify and prioritize security weaknesses across web applications, APIs, networks, and cloud environments with structured vulnerability assessment.",
     keywords: ["vulnerability assessment services", "cybersecurity assessment", "web application security testing", "API security testing", "network vulnerability assessment", "cloud security assessment"],
     category: "Cloud & IT",
     title: "Vulnerability Assessment",
     tagline: "Proactively discover, analyze, and eliminate security flaws across your digital infrastructure.",
-    heroIntro: "A vulnerability assessment helps organizations understand where security weaknesses exist before they become incidents. Nexxtechs provides structured security assessments for web applications, APIs, networks, and selected cloud environments, with findings prioritized by technical severity, exposure, and business context.",
+    heroIntro: "A vulnerability assessment helps organizations understand where security weaknesses exist before they become incidents. Demo provides structured security assessments for web applications, APIs, networks, and selected cloud environments, with findings prioritized by technical severity, exposure, and business context.",
     techLogos: [
       { name: "Linux Security", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
       { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
@@ -656,19 +656,19 @@ export const servicesData: Record<string, any> = {
             "answer": "Executive summary, detailed technical findings prioritized by OWASP/CVSS severity, proof-of-concept steps, and remediation guidance."
       }
 ],
-    ctaText: "Want to understand where your application or infrastructure is exposed? Nexxtechs can define a scoped assessment and provide a practical remediation roadmap."
+    ctaText: "Want to understand where your application or infrastructure is exposed? Demo can define a scoped assessment and provide a practical remediation roadmap."
   },
 
   "social-media-marketing": {
     id: "social-media-marketing",
     slug: "social-media-marketing",
-    seoTitle: "Social Media Marketing Services for Brand Growth & Engagement | Nexxtechs",
+    seoTitle: "Social Media Marketing Services for Brand Growth & Engagement | Demo",
     metaDescription: "Build a consistent social media presence with strategy, content systems, creative assets, community engagement, and performance reporting.",
     keywords: ["social media marketing agency", "social media management services", "Instagram marketing", "LinkedIn marketing", "social media strategy", "content marketing services"],
     category: "Marketing & Design",
     title: "Social Media Marketing",
     tagline: "Build brand authority, active community engagement, and organic digital reach.",
-    heroIntro: "Social media works best when content, brand positioning, creative execution, and measurement operate as one system. Nexxtechs helps businesses build a consistent social presence around their target audience, product value, brand voice, and business goals.",
+    heroIntro: "Social media works best when content, brand positioning, creative execution, and measurement operate as one system. Demo helps businesses build a consistent social presence around their target audience, product value, brand voice, and business goals.",
     techLogos: [
       { name: "Meta / IG", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" },
       { name: "LinkedIn", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" },
@@ -734,19 +734,19 @@ export const servicesData: Record<string, any> = {
             "answer": "A 3-month consistent campaign is recommended to build brand authority, engage target audiences, and generate qualified leads."
       }
 ],
-    ctaText: "Need a social presence that supports actual business goals instead of only increasing posting volume? Nexxtechs can build a strategy and content system around your brand."
+    ctaText: "Need a social presence that supports actual business goals instead of only increasing posting volume? Demo can build a strategy and content system around your brand."
   },
 
   "performance-marketing": {
     id: "performance-marketing",
     slug: "performance-marketing",
-    seoTitle: "Performance Marketing Services for Leads, Sales & Measurable Growth | Nexxtechs",
+    seoTitle: "Performance Marketing Services for Leads, Sales & Measurable Growth | Demo",
     metaDescription: "Plan, launch, track, and optimize paid campaigns across search and social platforms with conversion-focused landing pages and analytics.",
     keywords: ["performance marketing agency", "paid advertising services", "Google Ads management", "Meta Ads management", "lead generation marketing", "conversion rate optimization"],
     category: "Marketing & Design",
     title: "Performance Marketing",
     tagline: "Drive high-converting leads, sales, and maximized return on ad spend (ROAS).",
-    heroIntro: "Performance marketing focuses on measurable business outcomes. Nexxtechs combines paid media strategy, audience targeting, creative testing, landing-page optimization, conversion tracking, and reporting to help businesses understand what their advertising spend is producing.",
+    heroIntro: "Performance marketing focuses on measurable business outcomes. Demo combines paid media strategy, audience targeting, creative testing, landing-page optimization, conversion tracking, and reporting to help businesses understand what their advertising spend is producing.",
     techLogos: [
       { name: "Google Ads", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" },
       { name: "Meta Ads", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" },
@@ -812,19 +812,19 @@ export const servicesData: Record<string, any> = {
             "answer": "Click fraud detection software, IP exclusions, audience filter refinements, and active daily bid monitoring."
       }
 ],
-    ctaText: "If you are spending on ads but cannot clearly connect campaigns to leads or sales, Nexxtechs can help build a measurable performance marketing system."
+    ctaText: "If you are spending on ads but cannot clearly connect campaigns to leads or sales, Demo can help build a measurable performance marketing system."
   },
 
   "ui-ux-design": {
     id: "ui-ux-design",
     slug: "ui-ux-design",
-    seoTitle: "UI/UX Design Services for Web, Mobile & SaaS Products | Nexxtechs",
+    seoTitle: "UI/UX Design Services for Web, Mobile & SaaS Products | Demo",
     metaDescription: "Design intuitive digital products with user research, information architecture, wireframes, high-fidelity UI, prototypes, and design systems.",
     keywords: ["UI UX design services", "product design agency", "SaaS UI UX design", "website UX design", "mobile app UI design", "UX research and wireframing"],
     category: "Marketing & Design",
     title: "UI/UX Design",
     tagline: "Create clear, high-converting digital product experiences users love.",
-    heroIntro: "Good UI/UX design reduces friction between what a user wants to accomplish and what the product asks them to do. Nexxtechs designs websites, SaaS products, dashboards, and mobile experiences with a focus on clarity, usability, visual consistency, accessibility, and conversion.",
+    heroIntro: "Good UI/UX design reduces friction between what a user wants to accomplish and what the product asks them to do. Demo designs websites, SaaS products, dashboards, and mobile experiences with a focus on clarity, usability, visual consistency, accessibility, and conversion.",
     techLogos: [
       { name: "Figma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
       { name: "Adobe XD", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xd/xd-plain.svg" },
@@ -890,7 +890,7 @@ export const servicesData: Record<string, any> = {
             "answer": "Interactive user testing, heatmaps, prototype walkthroughs with stakeholders, and usability feedback sessions."
       }
 ],
-    ctaText: "Have a website or product that looks good but still feels difficult to use? Nexxtechs can audit the experience and redesign the key user journeys."
+    ctaText: "Have a website or product that looks good but still feels difficult to use? Demo can audit the experience and redesign the key user journeys."
   }
 };
 

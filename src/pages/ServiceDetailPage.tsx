@@ -11,6 +11,8 @@ import PageTransition from "@/components/PageTransition";
 import { servicesData, serviceAliases } from '@/data/servicesData';
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   "AI & Automation": <Cpu className="w-5 h-5 text-[#84CC16]" />,
@@ -56,6 +58,7 @@ const ServiceDetailPage = () => {
   });
   const [countryCode, setCountryCode] = useState("+91");
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -107,16 +110,17 @@ const ServiceDetailPage = () => {
 
     setError("");
     setLoading(true);
-
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-    } finally {
-      setLoading(false);
-    }
-
-    const phone = "+917987059430";
-    const text = `Hello Nexxtechs Team,%0A%0AI am interested in your *${service.title}* service.%0A%0A*Name:* ${formData.name}%0A*Email:* ${formData.email}%0A*Phone:* ${phoneVal.fullPhone}%0A*Requirements:* ${formData.message}`;
-    window.open(`https://wa.me/${phone.replace(/[^0-9]/g, '')}?text=${text}`, '_blank');
+    const url = buildWhatsAppEnquiryUrl({
+      name: formData.name,
+      phone: phoneVal.fullPhone,
+      email: formData.email,
+      interestedIn: service.title,
+      subject: `Quick Service Inquiry - ${service.title}`,
+      message: formData.message,
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setLoading(false);
     setSubmitted(true);
     refreshMathProblem();
   };
@@ -195,12 +199,12 @@ const ServiceDetailPage = () => {
               {/* Quick Action CTAs */}
               <div className="flex flex-wrap gap-4 pt-2">
                 <a
-                  href={`https://wa.me/917987059430?text=Hi%20Nexxtechs,%20I%20want%20to%20discuss%20${encodeURIComponent(service.title)}`}
+                  href={buildWhatsAppDirectUrl(`Hi Demo, I want to discuss ${service.title}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 bg-[#84CC16] hover:bg-[#65A30D] text-black font-bold text-sm tracking-wide inline-flex items-center transition-all shadow-lg shadow-[#84CC16]/20 rounded-xl group"
+                  className="px-6 py-3.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm tracking-wide inline-flex items-center transition-all shadow-lg shadow-[#25D366]/25 rounded-xl group"
                 >
-                  <MessageSquare className="w-4 h-4 mr-2" />
+                  <WhatsAppIcon className="w-4 h-4 mr-2" />
                   Discuss via WhatsApp
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -240,18 +244,29 @@ const ServiceDetailPage = () => {
                 </div>
 
                 {submitted ? (
-                  <div className="bg-[#84CC16]/10 border border-[#84CC16] p-6 rounded-xl text-center space-y-3 relative z-10">
-                    <CheckCircle2 className="w-12 h-12 text-[#84CC16] mx-auto animate-bounce" />
-                    <h4 className="font-bold text-gray-900 dark:text-white text-lg">Inquiry Sent Successfully!</h4>
+                  <div className="bg-[#25D366]/10 border border-[#25D366]/40 p-6 rounded-xl text-center space-y-3 relative z-10">
+                    <CheckCircle2 className="w-12 h-12 text-[#25D366] mx-auto" />
+                    <h4 className="font-bold text-gray-900 dark:text-white text-lg">WhatsApp Message Ready</h4>
                     <p className="text-xs text-gray-600 dark:text-slate-300">
-                      Redirecting you to our technical architect team via WhatsApp (+91 7987059430).
+                      Review your enquiry for <span className="font-semibold text-gray-900 dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
                     </p>
-                    <button 
-                      onClick={() => setSubmitted(false)}
-                      className="text-xs text-[#84CC16] underline font-bold pt-2 block mx-auto"
-                    >
-                      Send another requirement
-                    </button>
+                    <div className="flex flex-col gap-2 pt-1">
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                        Open WhatsApp
+                      </a>
+                      <button
+                        onClick={() => setSubmitted(false)}
+                        className="text-xs text-[#84CC16] underline font-bold pt-1 block mx-auto cursor-pointer"
+                      >
+                        Send another requirement
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleFormSubmit} className="space-y-4 relative z-10">
@@ -509,13 +524,13 @@ const ServiceDetailPage = () => {
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#84CC16]/15 rounded-full blur-3xl pointer-events-none" />
                 
                 <div className="relative z-10 space-y-3">
-                  <h3 className="text-2xl font-bold text-[#84CC16]">Ready to build with Nexxtechs?</h3>
+                  <h3 className="text-2xl font-bold text-[#84CC16]">Ready to build with Demo?</h3>
                   <p className="text-slate-300 text-base leading-relaxed">
                     {service.ctaText}
                   </p>
                   <div className="pt-2">
                     <a
-                      href={`https://wa.me/917987059430?text=Hi%20Nexxtechs,%20I%20want%20to%20start%20with%20${encodeURIComponent(service.title)}`}
+                      href={buildWhatsAppDirectUrl(`Hi Demo, I want to start with ${service.title}.`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-6 py-3.5 bg-[#84CC16] hover:bg-[#65A30D] text-black font-bold text-sm inline-flex items-center transition-all rounded-xl shadow-lg shadow-[#84CC16]/30"
@@ -539,7 +554,7 @@ const ServiceDetailPage = () => {
 
                   <div className="flex items-center space-x-2.5 text-gray-900 dark:text-white font-bold text-base relative z-10">
                     <Shield className="w-5 h-5 text-[#84CC16]" />
-                    <span>Why Partner With Nexxtechs?</span>
+                    <span>Why Partner With Demo?</span>
                   </div>
                   <ul className="space-y-3 text-xs md:text-sm text-gray-600 dark:text-slate-300 relative z-10">
                     <li className="flex items-center"><Check className="w-4 h-4 text-[#84CC16] mr-2 flex-shrink-0" /> Production-ready enterprise architecture</li>
@@ -550,22 +565,25 @@ const ServiceDetailPage = () => {
                 </div>
 
                 {/* WHATSAPP QUICK ACTION CARD WITH PULSING GLOW BACKGROUND */}
-                <div className="bg-gradient-to-br from-[#84CC16]/15 via-[#84CC16]/5 to-transparent border-2 border-[#84CC16]/40 p-6 rounded-2xl space-y-3 text-center relative overflow-hidden shadow-lg">
-                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#84CC16]/20 rounded-full blur-xl pointer-events-none" />
+                <div className="bg-gradient-to-br from-[#25D366]/15 via-[#25D366]/5 to-transparent border-2 border-[#25D366]/40 p-6 rounded-2xl space-y-3 text-center relative overflow-hidden shadow-lg">
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#25D366]/20 rounded-full blur-xl pointer-events-none" />
 
                   <div className="relative z-10 space-y-3">
-                    <MessageSquare className="w-8 h-8 text-[#84CC16] mx-auto animate-bounce" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#25D366] text-white flex items-center justify-center mx-auto shadow-md">
+                      <WhatsAppIcon className="w-6 h-6" />
+                    </div>
                     <h4 className="font-bold text-gray-900 dark:text-white text-base">Need Immediate Assistance?</h4>
                     <p className="text-xs text-gray-600 dark:text-slate-300">
                       Connect directly with our lead architects on WhatsApp for instant project estimation.
                     </p>
                     <a
-                      href="https://wa.me/917987059430?text=Hi%20Nexxtechs,%20I%20have%20an%20urgent%20service%20query."
+                      href={buildWhatsAppDirectUrl(`Hi Demo, I have an urgent query about ${service.title}.`)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full bg-[#84CC16] hover:bg-[#65A30D] text-black font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider inline-flex items-center justify-center transition-all shadow-md shadow-[#84CC16]/20"
+                      className="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-md shadow-[#25D366]/25"
                     >
-                      Chat on WhatsApp: +91 7987059430
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Chat on WhatsApp: {WHATSAPP_DISPLAY}
                     </a>
                   </div>
                 </div>

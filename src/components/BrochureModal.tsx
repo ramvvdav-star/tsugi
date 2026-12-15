@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import MathCaptcha, { useMathCaptcha } from "./common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "./common/PhoneInputWithCountry";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 interface BrochureModalProps {
   isOpen: boolean;
@@ -57,21 +59,20 @@ export default function BrochureModal({ isOpen, onClose, courseName, brochureUrl
 
     setError("");
     setLoading(true);
-    const branchName = isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi";
-    const msg = `Brochure Download Lead:%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(
-      phoneVal.fullPhone
-    )}%0AEmail: ${encodeURIComponent(form.email)}%0ACourse: ${encodeURIComponent(courseName)}%0ABranch: ${encodeURIComponent(
-      branchName
-    )}`;
-    const waPhone = isNoida ? "917987059430" : "919217179762";
-    const url = `https://wa.me/${waPhone}?text=${msg}`;
-
-    setTimeout(() => {
-      setLoading(false);
-      setWaLink(url);
-      setForm({ name: "", phone: "", email: "" });
-      refreshMathProblem();
-    }, 300);
+    const branchName = isNoida ? "Demo Noida" : "Demo Delhi";
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      email: form.email,
+      interestedIn: courseName,
+      subject: `Brochure & Fee Details - ${branchName}`,
+      extraFields: [{ label: "Preferred Branch", value: branchName }],
+    });
+    openWhatsAppUrl(url);
+    setLoading(false);
+    setWaLink(url);
+    setForm({ name: "", phone: "", email: "" });
+    refreshMathProblem();
   };
 
   useEffect(() => {
@@ -109,9 +110,9 @@ export default function BrochureModal({ isOpen, onClose, courseName, brochureUrl
               <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto">
                 <CheckCircle size={32} className="text-[#84CC16]" />
               </div>
-              <h3 className="font-bold text-[#111827] dark:text-white text-xl">Brochure Ready!</h3>
+              <h3 className="font-bold text-[#111827] dark:text-white text-xl">WhatsApp Message Ready</h3>
               <p className="text-sm text-[#4B5563] dark:text-gray-400">
-                Receive the {courseName} syllabus &amp; fee details directly on WhatsApp or view the brochure below.
+                Review your brochure request for {courseName} to <span className="font-semibold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp, or view the brochure below.
               </p>
               <div className="flex flex-col gap-3 pt-2">
                 <a
@@ -120,8 +121,8 @@ export default function BrochureModal({ isOpen, onClose, courseName, brochureUrl
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] text-white font-semibold rounded-full py-3.5 text-sm hover:bg-[#1ebe5d] transition-colors"
                 >
-                  <MessageCircle size={18} />
-                  Continue on WhatsApp
+                  <WhatsAppIcon className="w-4 h-4" />
+                  Open WhatsApp
                 </a>
                 {brochureUrl && (
                   <a

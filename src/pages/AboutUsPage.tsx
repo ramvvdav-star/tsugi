@@ -6,6 +6,8 @@ import SEOHead from "@/components/SEOHead";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
 import WorkshopSection from "@/components/WorkshopSection";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 import { 
   Linkedin, 
   Instagram, 
@@ -82,7 +84,7 @@ const INSTITUTE_GALLERY = [
     title: "Campus Community & Student Hackathons",
     category: "events",
     categoryLabel: "Campus Life",
-    location: "Nexxtechs Campus Hub",
+    location: "Demo Campus Hub",
     description: "Mentors, tech leads, and students sharing milestone celebrations, alumni meetups, and tech workshops.",
     span: "col-span-1 md:col-span-2"
   },
@@ -213,19 +215,20 @@ export default function AboutUsPage() {
     phone: "",
     email: "",
     course_interested: "Campus Visit / Counseling Session",
-    branch: isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi",
+    branch: isNoida ? "Demo Noida" : "Demo Delhi",
     message: ""
   });
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [formError, setFormError] = useState("");
 
   // Sync default branch when isNoida updates
   useEffect(() => {
     setForm(prev => ({
       ...prev,
-      branch: isNoida ? "Nexxtechs Noida" : prev.branch || "Nexxtechs Delhi"
+      branch: isNoida ? "Demo Noida" : prev.branch || "Demo Delhi"
     }));
   }, [isNoida]);
 
@@ -238,7 +241,7 @@ export default function AboutUsPage() {
     validateCaptcha,
   } = useMathCaptcha();
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
+  const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.course_interested || !form.branch) {
       setFormError("Please fill in all required fields (Name, Phone, Course, Branch).");
@@ -262,22 +265,28 @@ export default function AboutUsPage() {
 
     setFormError("");
     setLoading(true);
-
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-      setSubmitted(true);
-      setForm({
-        name: "",
-        phone: "",
-        email: "",
-        course_interested: "Campus Visit / Counseling Session",
-        branch: isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi",
-        message: ""
-      });
-      refreshMathProblem();
-    } finally {
-      setLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      email: form.email,
+      interestedIn: form.course_interested,
+      subject: `Campus Tour & Counseling - ${form.branch}`,
+      message: form.message,
+      extraFields: [{ label: "Preferred Branch", value: form.branch }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    setForm({
+      name: "",
+      phone: "",
+      email: "",
+      course_interested: "Campus Visit / Counseling Session",
+      branch: isNoida ? "Demo Noida" : "Demo Delhi",
+      message: ""
+    });
+    refreshMathProblem();
   };
 
   const filteredGallery = activeCategory === "all" 
@@ -287,16 +296,16 @@ export default function AboutUsPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
-    "name": "Nexxtechs",
-    "url": isNoida ? "https://www.nexxtechs.com/about-us?branch=noida" : "https://www.nexxtechs.com/about-us",
-    "logo": "https://www.nexxtechs.com/assets/logo_black.webp",
-    "description": "Nexxtechs is a premier IT and software training institute in Delhi and Noida, founded by Aditya Sharma, Nitish Kaushal, and Meghesh Kumar. Offering industry-grade hands-on training in Cloud Computing, DevOps, Full Stack AI, Cyber Security, and Data Science.",
+    "name": "Demo",
+    "url": isNoida ? "https://www.demo.com/about-us?branch=noida" : "https://www.demo.com/about-us",
+    "logo": "https://www.demo.com/assets/logo_black.webp",
+    "description": "Demo is a premier IT and software training institute in Delhi and Noida, founded by Aditya Sharma, Nitish Kaushal, and Meghesh Kumar. Offering industry-grade hands-on training in Cloud Computing, DevOps, Full Stack AI, Cyber Security, and Data Science.",
     "founders": [
       {
         "@type": "Person",
         "name": "Aditya Sharma",
         "jobTitle": "Founder & CEO",
-        "url": "https://www.nexxtechs.com/about-founder",
+        "url": "https://www.demo.com/about-founder",
         "sameAs": [LINKEDIN_ADITYA, INSTAGRAM_ADITYA]
       },
       {
@@ -337,12 +346,12 @@ export default function AboutUsPage() {
       <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-[#84CC16] selection:text-black pt-6 md:pt-10 pb-24 md:pb-32 overflow-x-hidden">
         <SEOHead
           title={isNoida 
-            ? "About Nexxtechs Noida – Premier IT Training Institute Sector 2 Noida" 
-            : "About Us – Best IT Training Institute in Delhi & Noida | Nexxtechs"}
-          description="Learn about Nexxtechs, premier technology training institute in Delhi NCR founded by Aditya Sharma, Nitish Kaushal, and Meghesh Kumar. Explore our vision, founder words, industry labs, hands-on technical workshops, and real-world pedagogy."
+            ? "About Demo Noida – Premier IT Training Institute Sector 2 Noida" 
+            : "About Us – Best IT Training Institute in Delhi & Noida | Demo"}
+          description="Learn about Demo, premier technology training institute in Delhi NCR founded by Aditya Sharma, Nitish Kaushal, and Meghesh Kumar. Explore our vision, founder words, industry labs, hands-on technical workshops, and real-world pedagogy."
           canonical={isNoida ? "/about-us?branch=noida" : "/about-us"}
           ogImage="/campus/campus-1.webp"
-          keywords="About Nexxtechs, IT Training Institute Delhi, IT Training Institute Noida, Aditya Sharma Nexxtechs, Nitish Kaushal Nexxtechs, Meghesh Kumar Nexxtechs, Founder Nexxtechs, Cybersecurity Specialist, Cloud Computing Institute, DevOps Training Institute, Nexxtechs Campuses"
+          keywords="About Demo, IT Training Institute Delhi, IT Training Institute Noida, Aditya Sharma Demo, Nitish Kaushal Demo, Meghesh Kumar Demo, Founder Demo, Cybersecurity Specialist, Cloud Computing Institute, DevOps Training Institute, Demo Campuses"
           jsonLd={structuredData}
         />
 
@@ -375,7 +384,7 @@ export default function AboutUsPage() {
               {/* Mission & Story Paragraphs */}
               <motion.div variants={fadeInUp} className="space-y-4 text-gray-600 text-sm sm:text-[15px] leading-relaxed pt-2">
                 <p>
-                  Nexxtechs is a premier technology training institute and engineering accelerator headquartered in Delhi NCR. Founded on the principle of practical excellence, we bridge the gap between traditional textbook education and high-scale production engineering.
+                  Demo is a premier technology training institute and engineering accelerator headquartered in Delhi NCR. Founded on the principle of practical excellence, we bridge the gap between traditional textbook education and high-scale production engineering.
                 </p>
                 <p>
                   {isNoida 
@@ -454,7 +463,7 @@ export default function AboutUsPage() {
                 <div className="relative z-10 rounded-3xl bg-white shadow-2xl overflow-hidden">
                   <img
                     src={isNoida ? "/campus/campus-2.webp" : "/campus/campus-1.webp"}
-                    alt="Nexxtechs Advanced IT Lab - Dual Monitor Cloud & MLOps Rigs"
+                    alt="Demo Advanced IT Lab - Dual Monitor Cloud & MLOps Rigs"
                     width={896}
                     height={600}
                     className="w-full h-auto object-cover block [filter:grayscale(100%)] hover:[filter:grayscale(0%)] group-hover:[filter:grayscale(0%)] transition-all duration-500 cursor-pointer"
@@ -503,7 +512,7 @@ export default function AboutUsPage() {
                   “We do not teach syntax from slides. We build engineers through live production clusters and real-world architectures.”
                 </p>
                 <div className="mt-3 text-[10px] font-mono uppercase tracking-wider text-gray-500 font-bold pl-2">
-                  — The Nexxtechs Creed
+                  — The Demo Creed
                 </div>
               </motion.div>
 
@@ -548,7 +557,7 @@ export default function AboutUsPage() {
               <div className="text-3xl sm:text-4xl font-black text-black tracking-tight font-mono">350+</div>
               <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#65A30D] mt-2">Hiring Partners</div>
               <p className="text-xs text-gray-500 mt-2 leading-relaxed">
-                Tier-1 tech companies, MNCs, fintech leaders, and high-growth startups actively hiring from Nexxtechs.
+                Tier-1 tech companies, MNCs, fintech leaders, and high-growth startups actively hiring from Demo.
               </p>
             </motion.div>
 
@@ -602,7 +611,7 @@ export default function AboutUsPage() {
               </h2>
             </div>
             <p className="text-sm text-gray-600 max-w-md mt-4 md:mt-0 leading-relaxed font-normal">
-              Led by visionary technologists and industry pioneers, Nexxtechs is built to deliver world-class practical engineering excellence.
+              Led by visionary technologists and industry pioneers, Demo is built to deliver world-class practical engineering excellence.
             </p>
           </motion.div>
 
@@ -640,7 +649,7 @@ export default function AboutUsPage() {
                     <div className="relative z-10 w-full h-[320px] sm:h-[350px] overflow-hidden rounded-2xl bg-white shadow-lg">
                       <img
                         src="/trainer/aditya-sharma-white.webp"
-                        alt="Aditya Sharma - Founder & CEO of Nexxtechs"
+                        alt="Aditya Sharma - Founder & CEO of Demo"
                         width={896}
                         height={1200}
                         className="w-full h-full object-cover block [filter:grayscale(100%)] hover:[filter:grayscale(0%)] group-hover:[filter:grayscale(0%)] transition-all duration-500 cursor-pointer"
@@ -664,11 +673,11 @@ export default function AboutUsPage() {
                 </div>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
-                  Aditya Sharma is the CEO and founder of Nexxtechs. With over a decade of hands-on experience designing distributed cloud architectures, GitOps deployment engines, and high-throughput MLOps pipelines, he has spearheaded technological transformations for enterprise teams across India and abroad.
+                  Aditya Sharma is the CEO and founder of Demo. With over a decade of hands-on experience designing distributed cloud architectures, GitOps deployment engines, and high-throughput MLOps pipelines, he has spearheaded technological transformations for enterprise teams across India and abroad.
                 </p>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
-                  Recognizing that academia had drifted far away from production realities, Aditya architected Nexxtechs to make enterprise-grade tech education accessible through hands-on terminal mastery and real production deployments.
+                  Recognizing that academia had drifted far away from production realities, Aditya architected Demo to make enterprise-grade tech education accessible through hands-on terminal mastery and real production deployments.
                 </p>
 
                 {/* Key Domains (Borderless chips) */}
@@ -698,7 +707,7 @@ export default function AboutUsPage() {
                     Aditya Sharma
                   </div>
                   <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-gray-500 font-bold">
-                    FOUNDER &amp; CEO, NEXXTECHS
+                    FOUNDER &amp; CEO, DEMO
                   </div>
                 </div>
 
@@ -772,7 +781,7 @@ export default function AboutUsPage() {
                     <div className="relative z-10 w-full h-[320px] sm:h-[350px] overflow-hidden rounded-2xl bg-white shadow-lg">
                       <img
                         src="/trainer/nitish-kaushal.png"
-                        alt="Nitish Kaushal - Founder & Director of Nexxtechs"
+                        alt="Nitish Kaushal - Founder & Director of Demo"
                         width={421}
                         height={458}
                         className="w-full h-full object-cover scale-[1.14] origin-center block [filter:grayscale(100%)] hover:[filter:grayscale(0%)] group-hover:[filter:grayscale(0%)] transition-all duration-500 cursor-pointer"
@@ -796,7 +805,7 @@ export default function AboutUsPage() {
                 </div>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
-                  Nitish Kaushal is the Founder and Director of Nexxtechs. Guiding institutional growth, corporate partnerships, and operational excellence, he has been instrumental in establishing Nexxtechs as Delhi NCR’s leading career-oriented technology institute.
+                  Nitish Kaushal is the Founder and Director of Demo. Guiding institutional growth, corporate partnerships, and operational excellence, he has been instrumental in establishing Demo as Delhi NCR’s leading career-oriented technology institute.
                 </p>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
@@ -830,7 +839,7 @@ export default function AboutUsPage() {
                     Nitish Kaushal
                   </div>
                   <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-gray-500 font-bold">
-                    FOUNDER &amp; DIRECTOR, NEXXTECHS
+                    FOUNDER &amp; DIRECTOR, DEMO
                   </div>
                 </div>
 
@@ -884,7 +893,7 @@ export default function AboutUsPage() {
                     <div className="relative z-10 w-full h-[320px] sm:h-[350px] overflow-hidden rounded-2xl bg-white shadow-lg">
                       <img
                         src="/trainer/meghesh-kumar.webp"
-                        alt="Meghesh Kumar - Founder & Cybersecurity Specialist of Nexxtechs"
+                        alt="Meghesh Kumar - Founder & Cybersecurity Specialist of Demo"
                         width={800}
                         height={800}
                         className="w-full h-full object-cover block [filter:grayscale(100%)] hover:[filter:grayscale(0%)] group-hover:[filter:grayscale(0%)] transition-all duration-500 cursor-pointer"
@@ -908,7 +917,7 @@ export default function AboutUsPage() {
                 </div>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
-                  Meghesh Kumar is the Founder and Cybersecurity Specialist at Nexxtechs. With deep expertise spanning offensive security, penetration testing, threat hunting, and enterprise vulnerability management, he spearheads the cybersecurity curriculum and real-world defense training labs across Nexxtechs campuses.
+                  Meghesh Kumar is the Founder and Cybersecurity Specialist at Demo. With deep expertise spanning offensive security, penetration testing, threat hunting, and enterprise vulnerability management, he spearheads the cybersecurity curriculum and real-world defense training labs across Demo campuses.
                 </p>
 
                 <p className="text-gray-600 text-sm sm:text-[14.5px] leading-relaxed">
@@ -942,7 +951,7 @@ export default function AboutUsPage() {
                     Meghesh Kumar
                   </div>
                   <div className="text-[10px] font-mono tracking-[0.25em] uppercase text-gray-500 font-bold">
-                    FOUNDER &amp; CYBERSECURITY SPECIALIST, NEXXTECHS
+                    FOUNDER &amp; CYBERSECURITY SPECIALIST, DEMO
                   </div>
                 </div>
 
@@ -1000,7 +1009,7 @@ export default function AboutUsPage() {
                       ADITYA SHARMA — PRACTICAL ENGINEERING
                     </div>
                     <p className="text-gray-700 text-sm sm:text-base font-serif italic leading-relaxed">
-                      “Theory will never solve a production Kubernetes outage or an automated CI/CD pipeline failure. Real tech companies do not hire certificates—they hire people who can sit down at a terminal, understand distributed systems, write clean resilient code, and deploy without breaking production. At Nexxtechs, every lesson is code in production.”
+                      “Theory will never solve a production Kubernetes outage or an automated CI/CD pipeline failure. Real tech companies do not hire certificates—they hire people who can sit down at a terminal, understand distributed systems, write clean resilient code, and deploy without breaking production. At Demo, every lesson is code in production.”
                     </p>
                   </div>
                   <div className="pt-2">
@@ -1046,7 +1055,7 @@ export default function AboutUsPage() {
                       MEGHESH KUMAR — OFFENSIVE SECURITY &amp; DEFENSE
                     </div>
                     <p className="text-gray-700 text-sm sm:text-base font-serif italic leading-relaxed">
-                      “In modern cybersecurity, passive textbook theory cannot stop a live zero-day breach or a stealth ransomware outbreak. Defense demands understanding the adversary—mastering packet inspection, reconnaissance, threat hunting, and defensive telemetry. At Nexxtechs, we train security engineers to think like elite ethical hackers and defend mission-critical systems with unwavering confidence.”
+                      “In modern cybersecurity, passive textbook theory cannot stop a live zero-day breach or a stealth ransomware outbreak. Defense demands understanding the adversary—mastering packet inspection, reconnaissance, threat hunting, and defensive telemetry. At Demo, we train security engineers to think like elite ethical hackers and defend mission-critical systems with unwavering confidence.”
                     </p>
                   </div>
                   <div className="pt-2">
@@ -1219,7 +1228,7 @@ export default function AboutUsPage() {
           >
             <div className="space-y-2">
               <h2 className="text-3xl sm:text-4xl font-black text-black tracking-tight">
-                Why Serious Learners Choose Nexxtechs
+                Why Serious Learners Choose Demo
               </h2>
             </div>
             <p className="text-sm text-gray-600 max-w-md mt-4 md:mt-0 leading-relaxed">
@@ -1512,6 +1521,17 @@ export default function AboutUsPage() {
                 >
                   <span>CALL DELHI (+91 9217179762)</span>
                 </motion.a>
+                <motion.a
+                  href={buildWhatsAppDirectUrl("Hello Demo! I would like to book a campus tour / counseling session.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-mono font-bold tracking-wider bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg shadow-[#25D366]/25 transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>WHATSAPP ({WHATSAPP_DISPLAY})</span>
+                </motion.a>
               </div>
             </motion.div>
 
@@ -1539,21 +1559,32 @@ export default function AboutUsPage() {
                       animate={{ opacity: 1, scale: 1 }}
                       className="text-center py-10 space-y-4"
                     >
-                      <div className="w-16 h-16 bg-[#84CC16]/20 rounded-full mx-auto flex items-center justify-center text-[#65A30D]">
+                      <div className="w-16 h-16 bg-[#25D366]/15 rounded-full mx-auto flex items-center justify-center text-[#25D366]">
                         <CheckCircle2 size={36} />
                       </div>
-                      <h3 className="text-2xl font-black text-black">Enquiry Recorded Successfully</h3>
+                      <h3 className="text-2xl font-black text-black">WhatsApp Message Ready</h3>
                       <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                        Thank you for reaching out to Nexxtechs. Our senior counselor will connect with you within 2 business hours to schedule your campus tour and free demo session.
+                        Review your campus tour request for <span className="font-semibold text-black">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
                       </p>
-                      <motion.button
-                        whileHover={{ scale: 1.04 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSubmitted(false)}
-                        className="px-7 py-3 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
-                      >
-                        Send Another Enquiry
-                      </motion.button>
+                      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors shadow-md"
+                        >
+                          <WhatsAppIcon className="w-4 h-4" />
+                          Open WhatsApp
+                        </a>
+                        <motion.button
+                          whileHover={{ scale: 1.04 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => setSubmitted(false)}
+                          className="px-7 py-3 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                        >
+                          Send Another Enquiry
+                        </motion.button>
+                      </div>
                     </motion.div>
                   ) : (
                     <form onSubmit={handleFormSubmit} className="space-y-5">
@@ -1633,8 +1664,8 @@ export default function AboutUsPage() {
                             onChange={(e) => setForm({ ...form, branch: e.target.value })}
                             className="w-full h-12 px-4 bg-gray-50/90 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#84CC16] text-sm text-gray-900 shadow-sm transition-all cursor-pointer"
                           >
-                            <option value="Nexxtechs Noida">Nexxtechs Noida (Sector 2)</option>
-                            <option value="Nexxtechs Delhi">Nexxtechs Delhi (Vikaspuri / Janakpuri)</option>
+                            <option value="Demo Noida">Demo Noida (Sector 2)</option>
+                            <option value="Demo Delhi">Demo Delhi (Vikaspuri / Janakpuri)</option>
                           </select>
                         </div>
                       </div>
@@ -1695,7 +1726,7 @@ export default function AboutUsPage() {
                         whileTap={{ scale: 0.98 }}
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-widest rounded-xl shadow-lg shadow-black/10 hover:shadow-[#84CC16]/30 transition-all duration-200 disabled:opacity-50 cursor-pointer"
                       >
-                        <span>{loading ? "SAVING ENQUIRY..." : "BOOK CAMPUS VISIT"}</span>
+                        <span>{loading ? "OPENING WHATSAPP..." : "BOOK CAMPUS VISIT"}</span>
                         <Send size={15} className="text-[#84CC16] group-hover:text-black" />
                       </motion.button>
 

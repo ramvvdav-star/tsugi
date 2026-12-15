@@ -5,6 +5,8 @@ import PageTransition from "@/components/PageTransition";
 import SEOHead from "@/components/SEOHead";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 import { 
   Linkedin, 
   Instagram, 
@@ -85,12 +87,13 @@ export default function AdityaSharmaPage() {
     phone: "",
     email: "",
     course_interested: "Cloud & MLOps Advisory (Founder Direct)",
-    branch: "Nexxtechs Delhi",
+    branch: "Demo Delhi",
     message: ""
   });
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [formError, setFormError] = useState("");
 
   const {
@@ -102,7 +105,7 @@ export default function AdityaSharmaPage() {
     validateCaptcha,
   } = useMathCaptcha();
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
+  const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.course_interested || !form.branch) {
       setFormError("Please fill in all required fields (Name, Phone, Course, Branch).");
@@ -126,22 +129,28 @@ export default function AdityaSharmaPage() {
 
     setFormError("");
     setLoading(true);
-
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-      setSubmitted(true);
-      setForm({
-        name: "",
-        phone: "",
-        email: "",
-        course_interested: "Cloud & MLOps Advisory (Founder Direct)",
-        branch: "Nexxtechs Delhi",
-        message: ""
-      });
-      refreshMathProblem();
-    } finally {
-      setLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      email: form.email,
+      interestedIn: form.course_interested,
+      subject: `Leadership Advisory Enquiry - ${form.branch}`,
+      message: form.message,
+      extraFields: [{ label: "Institute Branch", value: form.branch }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    setForm({
+      name: "",
+      phone: "",
+      email: "",
+      course_interested: "Cloud & MLOps Advisory (Founder Direct)",
+      branch: "Demo Delhi",
+      message: ""
+    });
+    refreshMathProblem();
   };
 
   const structuredData = {
@@ -151,12 +160,12 @@ export default function AdityaSharmaPage() {
     "jobTitle": "Founder & CEO",
     "worksFor": {
       "@type": "Organization",
-      "name": "Nexxtechs",
-      "url": "https://www.nexxtechs.com"
+      "name": "Demo",
+      "url": "https://www.demo.com"
     },
-    "description": "Aditya Sharma is the CEO and founder of Nexxtechs, a technology training institute focused on practical, industry-oriented learning in Cloud Computing, DevOps, MLOps, AI and Digital Skills.",
-    "image": "https://www.nexxtechs.com/trainer/aditya-sharma-white.webp",
-    "url": "https://www.nexxtechs.com/about-founder",
+    "description": "Aditya Sharma is the CEO and founder of Demo, a technology training institute focused on practical, industry-oriented learning in Cloud Computing, DevOps, MLOps, AI and Digital Skills.",
+    "image": "https://www.demo.com/trainer/aditya-sharma-white.webp",
+    "url": "https://www.demo.com/about-founder",
     "sameAs": [
       LINKEDIN_URL,
       INSTAGRAM_URL
@@ -167,11 +176,11 @@ export default function AdityaSharmaPage() {
     <PageTransition>
       <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-[#84CC16] selection:text-black pt-6 md:pt-10 pb-24 md:pb-32 overflow-x-hidden">
         <SEOHead
-          title="Aditya Sharma – Founder & CEO of Nexxtechs | Cloud & MLOps Architect"
-          description="Learn about Aditya Sharma, CEO and Founder of Nexxtechs. 10+ years in Cloud Architecture, DevOps & MLOps. Learn from an industry leader shaping practical tech education."
+          title="Aditya Sharma – Founder & CEO of Demo | Cloud & MLOps Architect"
+          description="Learn about Aditya Sharma, CEO and Founder of Demo. 10+ years in Cloud Architecture, DevOps & MLOps. Learn from an industry leader shaping practical tech education."
           canonical="/about-founder"
           ogImage="/trainer/aditya-sharma-white.webp"
-          keywords="Aditya Sharma Nexxtechs, Founder Nexxtechs, Aditya Sharma CEO, Cloud Architect Delhi, DevOps Trainer Delhi NCR, MLOps Mentor, Nexxtechs Founder"
+          keywords="Aditya Sharma Demo, Founder Demo, Aditya Sharma CEO, Cloud Architect Delhi, DevOps Trainer Delhi NCR, MLOps Mentor, Demo Founder"
           jsonLd={structuredData}
         />
 
@@ -220,7 +229,7 @@ export default function AdityaSharmaPage() {
               {/* Biography Paragraphs */}
               <motion.div variants={fadeInUp} className="space-y-4 text-gray-600 text-sm sm:text-[15px] leading-relaxed pt-2">
                 <p>
-                  Aditya Sharma is the CEO and founder of Nexxtechs, a premier technology training institute focused on practical, industry-oriented learning in Web Development, DevOps, Cloud Computing, AI, and Digital Engineering.
+                  Aditya Sharma is the CEO and founder of Demo, a premier technology training institute focused on practical, industry-oriented learning in Web Development, DevOps, Cloud Computing, AI, and Digital Engineering.
                 </p>
                 <p>
                   With a strong background in Cloud Architecture, DevOps and MLOps, Aditya is passionate about making quality tech education accessible to students and working professionals. His vision is to bridge the gap between academic learning and industry requirements through hands-on training, real projects and mentorship.
@@ -236,7 +245,7 @@ export default function AdityaSharmaPage() {
                   Aditya Sharma
                 </div>
                 <div className="text-[11px] font-mono tracking-[0.25em] uppercase text-gray-500 font-bold">
-                  FOUNDER, NEXXTECHS
+                  FOUNDER, DEMO
                 </div>
               </motion.div>
 
@@ -295,7 +304,7 @@ export default function AdityaSharmaPage() {
                 {/* Founder Portrait: relative z-10, rounded-3xl borderless with rich shadow */}
                 <img
                   src="/trainer/aditya-sharma-white.webp"
-                  alt="Aditya Sharma - Founder & CEO of Nexxtechs"
+                  alt="Aditya Sharma - Founder & CEO of Demo"
                   width={896}
                   height={1200}
                   className="relative z-10 w-full h-auto object-cover rounded-3xl bg-white block shadow-xl [filter:grayscale(100%)] hover:[filter:grayscale(0%)] group-hover:[filter:grayscale(0%)] transition-all duration-500 cursor-pointer"
@@ -742,10 +751,10 @@ export default function AdityaSharmaPage() {
                   <span className="text-[10px] font-mono text-gray-400">CURRENT LEADERSHIP</span>
                 </div>
                 <h3 className="text-xl font-bold text-black mt-1">
-                  CEO &amp; Founder — Nexxtechs
+                  CEO &amp; Founder — Demo
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 mt-2 leading-relaxed">
-                  Established Nexxtechs to democratize enterprise-grade engineering training. Architected real-world project curriculums across Cloud Computing, MLOps, DevOps, AI, and Full Stack Engineering. Spearheaded corporate training initiatives for tech teams across Delhi NCR and India.
+                  Established Demo to democratize enterprise-grade engineering training. Architected real-world project curriculums across Cloud Computing, MLOps, DevOps, AI, and Full Stack Engineering. Spearheaded corporate training initiatives for tech teams across Delhi NCR and India.
                 </p>
               </motion.div>
 
@@ -855,13 +864,13 @@ export default function AdityaSharmaPage() {
                 </h2>
 
                 <p className="text-sm text-gray-600 leading-relaxed">
-                  Whether you are seeking executive cloud consulting for your enterprise, looking to conduct a high-impact campus masterclass, or exploring professional MLOps &amp; DevOps upskilling at Nexxtechs, reach out directly.
+                  Whether you are seeking executive cloud consulting for your enterprise, looking to conduct a high-impact campus masterclass, or exploring professional MLOps &amp; DevOps upskilling at Demo, reach out directly.
                 </p>
 
                 <div className="space-y-3 pt-2 text-xs font-mono text-gray-600">
                   <div className="flex items-center gap-2.5">
                     <MapPin size={15} className="text-[#84CC16] shrink-0" />
-                    <span>Nexxtechs HQ: Janakpuri &amp; Vikaspuri, New Delhi</span>
+                    <span>Demo HQ: Janakpuri &amp; Vikaspuri, New Delhi</span>
                   </div>
                   <div className="flex items-center gap-2.5">
                     <MapPin size={15} className="text-[#84CC16] shrink-0" />
@@ -896,6 +905,17 @@ export default function AdityaSharmaPage() {
                     <Instagram size={13} className="text-[#65A30D]" />
                     <span>DIRECT INSTAGRAM</span>
                   </motion.a>
+                  <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    href={buildWhatsAppDirectUrl("Hello Demo Leadership Team, I would like to connect regarding advisory or training.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-mono font-bold tracking-wider transition-colors shadow-sm"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    <span>WHATSAPP DESK</span>
+                  </motion.a>
                 </div>
               </motion.div>
 
@@ -919,21 +939,32 @@ export default function AdityaSharmaPage() {
                   <div className="relative z-10 p-8 sm:p-12 bg-white rounded-3xl shadow-2xl">
                     {submitted ? (
                       <div className="text-center py-10 space-y-4">
-                        <div className="w-16 h-16 bg-[#84CC16]/20 rounded-full mx-auto flex items-center justify-center text-[#65A30D]">
+                        <div className="w-16 h-16 bg-[#25D366]/15 rounded-full mx-auto flex items-center justify-center text-[#25D366]">
                           <CheckCircle2 size={36} />
                         </div>
-                        <h3 className="text-2xl font-black text-black">Enquiry Recorded Successfully</h3>
+                        <h3 className="text-2xl font-black text-black">WhatsApp Message Ready</h3>
                         <p className="text-sm text-gray-600 max-w-sm mx-auto">
-                          Thank you for connecting. Your request has been stored in our main system. Aditya Sharma and the Nexxtechs leadership team will get in touch with you shortly.
+                          Review your message for <span className="font-semibold text-black">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp to connect with our team.
                         </p>
-                        <motion.button
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => setSubmitted(false)}
-                          className="px-7 py-3 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
-                        >
-                          Send Another Enquiry
-                        </motion.button>
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                          <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors shadow-md"
+                          >
+                            <WhatsAppIcon className="w-4 h-4" />
+                            Open WhatsApp
+                          </a>
+                          <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => setSubmitted(false)}
+                            className="px-7 py-3 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer"
+                          >
+                            Send Another Enquiry
+                          </motion.button>
+                        </div>
                       </div>
                     ) : (
                       <form onSubmit={handleFormSubmit} className="space-y-5">
@@ -1013,8 +1044,8 @@ export default function AdityaSharmaPage() {
                             onChange={(e) => setForm({ ...form, branch: e.target.value })}
                             className="w-full h-12 px-4 bg-gray-50/90 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#84CC16] text-sm text-gray-900 shadow-sm transition-all cursor-pointer"
                           >
-                            <option value="Nexxtechs Delhi">Nexxtechs Delhi (Vikaspuri / Janakpuri)</option>
-                            <option value="Nexxtechs Noida">Nexxtechs Noida (Sector 2)</option>
+                            <option value="Demo Delhi">Demo Delhi (Vikaspuri / Janakpuri)</option>
+                            <option value="Demo Noida">Demo Noida (Sector 2)</option>
                           </select>
                         </div>
                       </div>
@@ -1060,7 +1091,7 @@ export default function AdityaSharmaPage() {
                         </div>
                         <textarea
                           rows={3}
-                          placeholder="Tell us how Aditya Sharma or Nexxtechs can help you or your organization..."
+                          placeholder="Tell us how Aditya Sharma or Demo can help you or your organization..."
                           value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
                           className="w-full p-4 bg-gray-50/90 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#84CC16] text-sm text-gray-900 shadow-sm transition-all resize-none"
@@ -1074,7 +1105,7 @@ export default function AdityaSharmaPage() {
                           whileTap={{ scale: 0.97 }}
                           className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-black text-white hover:bg-[#84CC16] hover:text-black font-mono text-xs font-bold uppercase tracking-widest rounded-xl transition-all duration-200 disabled:opacity-50 cursor-pointer shadow-lg"
                         >
-                          <span>{loading ? "SAVING TO DB..." : "SUBMIT ENQUIRY"}</span>
+                          <span>{loading ? "OPENING WHATSAPP..." : "SUBMIT ENQUIRY"}</span>
                           <Send size={14} className="text-[#84CC16] group-hover:text-black" />
                         </motion.button>
 

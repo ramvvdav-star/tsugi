@@ -56,7 +56,7 @@ export default function SagarDigitalMarketingTrainerPageNoida() {
               Sagar Sir: The Best Digital Marketing Trainer in Noida
             </h2>
             <p>
-              Having worked continuously in the performance marketing domain for more than four years, Sagar Sir is an enterprise-grade digital strategist and seasoned educator. He is a senior mentor at Nexxtechs in Noida and has trained numerous students to become top-tier marketing professionals.
+              Having worked continuously in the performance marketing domain for more than four years, Sagar Sir is an enterprise-grade digital strategist and seasoned educator. He is a senior mentor at Demo in Noida and has trained numerous students to become top-tier marketing professionals.
             </p>
             <p>
               His in-depth understanding of the modern digital landscape covers comprehensive toolchains across SEO, Google Ads, Meta Ads, server-side tracking architectures, and high-conversion landing page design.
@@ -161,7 +161,7 @@ export default function SagarDigitalMarketingTrainerPageNoida() {
             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
               <p className="text-sm text-gray-500 font-medium">
                 <span className="text-gray-700 dark:text-gray-300 mr-2">Tags:</span>
-                <a href="https://www.nexxtechs.com/tag/best-digital-marketing-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best digital marketing trainer in noida</a>,  <a href="https://www.nexxtechs.com/tag/digital-marketing-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">digital marketing course noida</a>,  <a href="https://www.nexxtechs.com/tag/performance-marketing-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">performance marketing expert</a>,  <a href="https://www.nexxtechs.com/tag/seo-trainer" className="text-gray-500 hover:text-[#84CC16] underline transition">seo trainer</a>,  <a href="https://www.nexxtechs.com/tag/google-ads-training" className="text-gray-500 hover:text-[#84CC16] underline transition">google ads training</a>
+                <a href="https://www.demo.com/tag/best-digital-marketing-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best digital marketing trainer in noida</a>,  <a href="https://www.demo.com/tag/digital-marketing-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">digital marketing course noida</a>,  <a href="https://www.demo.com/tag/performance-marketing-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">performance marketing expert</a>,  <a href="https://www.demo.com/tag/seo-trainer" className="text-gray-500 hover:text-[#84CC16] underline transition">seo trainer</a>,  <a href="https://www.demo.com/tag/google-ads-training" className="text-gray-500 hover:text-[#84CC16] underline transition">google ads training</a>
               </p>
             </div>
           </div>

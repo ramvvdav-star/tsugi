@@ -19,6 +19,8 @@ import {
 import BrochureModal from "./BrochureModal";
 import { Button } from "@/components/ui/button";
 import ResponsiveImage from "./ResponsiveImage";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { buildWhatsAppDirectUrl } from "@/lib/whatsapp";
 
 const BROCHURES: Record<string, string> = {
   "Graphic Design": "https://customer-assets.emergentagent.com/job_learning-hub-preview-2/artifacts/5dqm9aj0_Nexxtechs%20Graphic%20Design.pdf",
@@ -155,7 +157,7 @@ export default function CoursesGrid({ layout = "grid", limit = null, showMoreBut
                           <div className="relative w-full aspect-video overflow-hidden rounded-t-[24px] sm:rounded-t-[28px] z-10">
                             <ResponsiveImage
                               src={course.image}
-                              alt={`${course.title} course at NexxTechs`}
+                              alt={`${course.title} course at Demo`}
                               className="w-full h-full object-cover transform group-hover:scale-[1.15] group-hover:rotate-1 transition-all duration-700 ease-out"
                               priority={i < 3}
                               width={480}
@@ -219,6 +221,17 @@ export default function CoursesGrid({ layout = "grid", limit = null, showMoreBut
                             >
                               <Download size={18} className="shrink-0 transition-transform duration-300 group-hover:scale-110" />
                             </Button>
+                            <a
+                              href={buildWhatsAppDirectUrl(`Hello Demo! I want to enquire about the ${course.title} course.`)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="h-12 w-12 p-0 shrink-0 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white transition-all duration-300 hover:scale-105 shadow-md shadow-[#25D366]/20 flex items-center justify-center"
+                              title={`WhatsApp about ${course.title}`}
+                              aria-label={`WhatsApp about ${course.title}`}
+                            >
+                              <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                            </a>
                           </div>
                         </div>
                       </div>
@@ -239,7 +252,7 @@ export default function CoursesGrid({ layout = "grid", limit = null, showMoreBut
                     <div className="relative w-full aspect-video overflow-hidden rounded-t-[24px] sm:rounded-t-[28px] z-10">
                       <ResponsiveImage
                         src={course.image}
-                        alt={`${course.title} course at NexxTechs`}
+                        alt={`${course.title} course at Demo`}
                         className="w-full h-full object-cover transform group-hover:scale-[1.15] group-hover:rotate-1 transition-all duration-700 ease-out"
                         priority={i < 3}
                         width={480}
@@ -303,6 +316,17 @@ export default function CoursesGrid({ layout = "grid", limit = null, showMoreBut
                       >
                         <Download size={18} className="shrink-0 transition-transform duration-300 group-hover:scale-110" />
                       </Button>
+                      <a
+                        href={buildWhatsAppDirectUrl(`Hello Demo! I want to enquire about the ${course.title} course.`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="h-12 w-12 p-0 shrink-0 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white transition-all duration-300 hover:scale-105 shadow-md shadow-[#25D366]/20 flex items-center justify-center"
+                        title={`WhatsApp about ${course.title}`}
+                        aria-label={`WhatsApp about ${course.title}`}
+                      >
+                        <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                      </a>
                     </div>
                   </div>
                 </div>

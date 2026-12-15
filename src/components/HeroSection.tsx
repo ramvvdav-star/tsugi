@@ -12,6 +12,8 @@ import {
 import MathCaptcha, { useMathCaptcha } from "./common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "./common/PhoneInputWithCountry";
 import HeroCampusGallery from "./HeroCampusGallery";
+import WhatsAppIcon from "./WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const COURSE_OPTIONS = [
   "Data Science",
@@ -35,10 +37,11 @@ const COURSE_OPTIONS = [
 ];
 
 export default function HeroSection() {
-  const [form, setForm] = useState({ name: "", phone: "", course_interested: "", branch: "Nexxtechs Delhi" });
+  const [form, setForm] = useState({ name: "", phone: "", course_interested: "", branch: "Demo Delhi" });
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
   const containerRef = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -53,7 +56,7 @@ export default function HeroSection() {
     validateCaptcha,
   } = useMathCaptcha();
 
-  const handleEnquirySubmit = async (e: React.FormEvent) => {
+  const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.course_interested || !form.branch) {
       setError("Please fill all required fields");
@@ -74,12 +77,19 @@ export default function HeroSection() {
 
     setError("");
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setForm({ name: "", phone: "", course_interested: "", branch: "Nexxtechs Delhi" });
-      refreshMathProblem();
-    }, 350);
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: form.course_interested,
+      subject: `Quick Enquiry - ${form.branch}`,
+      extraFields: [{ label: "Preferred Branch", value: form.branch }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setLoading(false);
+    setSubmitted(true);
+    setForm({ name: "", phone: "", course_interested: "", branch: "Demo Delhi" });
+    refreshMathProblem();
   };
 
   useEffect(() => {
@@ -169,7 +179,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-base md:text-lg text-[#4B5563] dark:text-gray-400 leading-relaxed max-w-lg" data-testid="hero-subtext">
-              Build your future with AI, Data Science, Full Stack Development, Digital Marketing &amp; more at Nexxtechs Institute — the best institute in Vikaspuri. Join 5000+ students with practical training and real-world projects.
+              Build your future with AI, Data Science, Full Stack Development, Digital Marketing &amp; more at Demo Institute — the best institute in Vikaspuri. Join 5000+ students with practical training and real-world projects.
             </p>
 
             <div className="flex flex-wrap gap-4">
@@ -218,15 +228,32 @@ export default function HeroSection() {
             <div className="absolute -inset-1 bg-gradient-to-r from-[#84CC16] to-[#65A30D] rounded-3xl blur opacity-20 animate-pulse" />
             <div className="relative bg-white/90 dark:bg-[#1a1d27]/90 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl p-8 shadow-2xl">
               {submitted && !error ? (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle size={32} className="text-[#84CC16]" />
+                <div className="text-center py-10 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                    <CheckCircle size={32} className="text-[#25D366]" />
                   </div>
-                  <h2 className="text-2xl font-bold text-[#111827] dark:text-white mb-2">Thank You!</h2>
-                  <p className="text-[#4B5563] dark:text-gray-400">Our team will contact you shortly.</p>
-                  <Button onClick={() => setSubmitted(false)} className="mt-6 bg-[#84CC16] text-black rounded-full px-6 hover:bg-[#65A30D]">
-                    Submit Another
-                  </Button>
+                  <h2 className="text-2xl font-bold text-[#111827] dark:text-white">WhatsApp Message Ready</h2>
+                  <p className="text-sm text-[#4B5563] dark:text-gray-400">
+                    Review your pre-filled enquiry for <span className="font-semibold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp to complete your request.
+                  </p>
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full px-6 py-3 text-sm transition-all shadow-md"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Open WhatsApp
+                    </a>
+                    <Button
+                      onClick={() => setSubmitted(false)}
+                      variant="outline"
+                      className="rounded-full px-6 text-xs"
+                    >
+                      Submit Another
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <>
@@ -285,7 +312,7 @@ export default function HeroSection() {
                           <SelectValue placeholder="Select a branch" />
                         </SelectTrigger>
                         <SelectContent>
-                          {["Nexxtechs Delhi", "Nexxtechs Noida"].map((branch) => (
+                          {["Demo Delhi", "Demo Noida"].map((branch) => (
                             <SelectItem key={branch} value={branch}>
                               {branch}
                             </SelectItem>

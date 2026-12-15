@@ -33,7 +33,7 @@ const CertificatesSection = lazy(() => import("@/components/CertificatesSection"
 
 const NOIDA_FAQ_DATA = [
   {
-    question: "Where is NexxTechs Institute located in Noida?",
+    question: "Where is Demo Institute located in Noida?",
     answer:
       "Our Noida branch is located at B-136 Upper, Ground floor, B Block, Sector 2, Noida, Uttar Pradesh 201301.",
   },
@@ -63,10 +63,10 @@ export default function NoidaInstitutePage() {
   return (
     <PageTransition>
       <SEOHead
-        title="Top Institute for IT Training Courses in Noida – Nexxtechs"
-        description="Nexxtechs is the No.1 IT Training Institute in Noida offering top-notch courses, expert trainers, 100% placement assistance, and affordable fees."
-        canonical="/nexxtechs-noida"
-        keywords="Nexxtechs Noida, IT training institute Noida, computer institute Noida, software training institute Noida, data science course Noida, data science institute Noida, data analytics course Noida, artificial intelligence course Noida, generative AI course Noida, machine learning course Noida, cloud computing course Noida, AWS course Noida, DevOps course Noida, cybersecurity course Noida, ethical hacking course Noida, Java full stack course Noida, web development course Noida, Python course Noida, digital marketing course Noida, UI UX design course Noida"
+        title="Top Institute for IT Training Courses in Noida – Demo"
+        description="Demo is the No.1 IT Training Institute in Noida offering top-notch courses, expert trainers, 100% placement assistance, and affordable fees."
+        canonical="/demo-noida"
+        keywords="Demo Noida, IT training institute Noida, computer institute Noida, software training institute Noida, data science course Noida, data science institute Noida, data analytics course Noida, artificial intelligence course Noida, generative AI course Noida, machine learning course Noida, cloud computing course Noida, AWS course Noida, DevOps course Noida, cybersecurity course Noida, ethical hacking course Noida, Java full stack course Noida, web development course Noida, Python course Noida, digital marketing course Noida, UI UX design course Noida"
       />
 
       <NoidaHeroSection />

@@ -52,9 +52,9 @@ const COURSES_DATA: CourseData[] = [
       { name: "Module 5: Business Intelligence with Power BI", topics: ["Connecting Data Sources & Data Transformation", "Data Modeling & DAX Formulas", "Creating Interactive Reports & Dashboards", "Row-Level Security (RLS)", "Publishing & Sharing Workspaces", "Power BI Service Management"] },
       { name: "Module 6: Advanced BI with Tableau & Projects", topics: ["Tableau Interface & Data Connections", "Calculated Fields & Parameters", "Tableau Dashboards & Stories", "LOD Expressions", "Retail & Finance Case Studies", "Capstone Analytics Project Presentation"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best Data Analyst courses in Delhi designed for students, freshers, and working professionals who want to build a successful career in data analytics. The course covers Excel, SQL, Power BI, Tableau, Python, Data Visualization, and Business Analytics with practical training and live projects.
+    aboutContent: `Demo Institute offers one of the best Data Analyst courses in Delhi designed for students, freshers, and working professionals who want to build a successful career in data analytics. The course covers Excel, SQL, Power BI, Tableau, Python, Data Visualization, and Business Analytics with practical training and live projects.
 
-If you are searching for the best data analyst institute in Delhi, best data analyst institute in Janakpuri, best data analyst institute in Vikaspuri, data analyst course in Delhi, Power BI training in Janakpuri, or data analytics classes near me, Nexxtechs Institute provides industry-focused training with placement assistance and certification support.`
+If you are searching for the best data analyst institute in Delhi, best data analyst institute in Janakpuri, best data analyst institute in Vikaspuri, data analyst course in Delhi, Power BI training in Janakpuri, or data analytics classes near me, Demo Institute provides industry-focused training with placement assistance and certification support.`
   },
   {
     slug: "data-science",
@@ -77,11 +77,11 @@ If you are searching for the best data analyst institute in Delhi, best data ana
       { name: "Module 6: Generative AI & LLMs (Trending)", topics: ["Transformer Architecture Deep Dive", "HuggingFace Ecosystem", "Fine-Tuning LLMs (LoRA, QLoRA)", "Prompt Engineering & RAG (Retrieval-Augmented Generation)", "LangChain & LlamaIndex Frameworks", "Building AI Agents"] },
       { name: "Module 7: MLOps & Production", topics: ["Model Serialization (Pickle, ONNX)", "Building APIs with FastAPI/Flask", "Containerization with Docker", "MLflow for Experiment Tracking", "CI/CD for Machine Learning", "Deploying Models to AWS/GCP (SageMaker)"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best Data Science courses in Delhi designed for students, freshers, working professionals, and aspiring data analysts who want to build a successful career in the technology industry. Our industry-focused Data Science training covers important concepts like Python Programming, Data Analysis, Machine Learning, Artificial Intelligence, Data Visualization, SQL, and Predictive Analytics with practical training and live projects.
+    aboutContent: `Demo Institute offers one of the best Data Science courses in Delhi designed for students, freshers, working professionals, and aspiring data analysts who want to build a successful career in the technology industry. Our industry-focused Data Science training covers important concepts like Python Programming, Data Analysis, Machine Learning, Artificial Intelligence, Data Visualization, SQL, and Predictive Analytics with practical training and live projects.
 
-If you are searching for the best data science institute in Delhi, best data science institute in Janakpuri, best data science institute in Vikaspuri, data science course in Delhi, Python course in Janakpuri, machine learning training in Vikaspuri, or data science classes near me, Nexxtechs Institute provides complete professional training with expert guidance and placement assistance.
+If you are searching for the best data science institute in Delhi, best data science institute in Janakpuri, best data science institute in Vikaspuri, data science course in Delhi, Python course in Janakpuri, machine learning training in Vikaspuri, or data science classes near me, Demo Institute provides complete professional training with expert guidance and placement assistance.
 
-Our advanced Data Science course helps students develop practical skills in data analysis, business intelligence, machine learning models, and AI-based solutions that are highly demanded across industries. With live projects, industry-oriented curriculum, certifications, flexible batch timings, and career support, Nexxtechs Institute helps students become job-ready data science professionals.`
+Our advanced Data Science course helps students develop practical skills in data analysis, business intelligence, machine learning models, and AI-based solutions that are highly demanded across industries. With live projects, industry-oriented curriculum, certifications, flexible batch timings, and career support, Demo Institute helps students become job-ready data science professionals.`
   },
   {
     slug: "cloud-computing",
@@ -103,9 +103,9 @@ Our advanced Data Science course helps students develop practical skills in data
       { name: "Module 5: Google Cloud Platform (GCP)", topics: ["GCP Resource Hierarchy & IAM", "Compute Engine & Cloud Run", "VPC Networks & Cloud Load Balancing", "Cloud Storage & BigQuery", "Google Kubernetes Engine (GKE) basics", "Pub/Sub Messaging"] },
       { name: "Module 6: Cloud Security & Migration", topics: ["Zero Trust Architecture", "Encryption at Rest & in Transit (KMS)", "DDoS Protection & WAF", "Cloud Migration Strategies (Rehost, Replatform)", "Disaster Recovery & High Availability", "Compliance (HIPAA, GDPR) in Cloud"] },
     ],
-    aboutContent: `Nexxtechs Institute offers advanced Cloud Computing training in Delhi designed to help students learn cloud technologies like AWS, Microsoft Azure, Google Cloud, cloud infrastructure, virtualization, and cloud deployment.
+    aboutContent: `Demo Institute offers advanced Cloud Computing training in Delhi designed to help students learn cloud technologies like AWS, Microsoft Azure, Google Cloud, cloud infrastructure, virtualization, and cloud deployment.
 
-If you are searching for the best cloud computing institute in Delhi, best cloud computing institute in Janakpuri, best cloud computing institute in Vikaspuri, AWS training institute in Delhi, cloud computing classes near me, or Azure course in Janakpuri, Nexxtechs Institute provides practical training with live projects and certification guidance.`
+If you are searching for the best cloud computing institute in Delhi, best cloud computing institute in Janakpuri, best cloud computing institute in Vikaspuri, AWS training institute in Delhi, cloud computing classes near me, or Azure course in Janakpuri, Demo Institute provides practical training with live projects and certification guidance.`
   },
   {
     slug: "cyber-security",
@@ -127,9 +127,9 @@ If you are searching for the best cloud computing institute in Delhi, best cloud
       { name: "Module 5: Wireless & Mobile Security", topics: ["WPA2/WPA3 Cracking (Aircrack-ng)", "Rogue Access Points & Evil Twin attacks", "Bluetooth Security", "Android/iOS Architecture", "Mobile App Reverse Engineering", "Mobile App Vulnerability Analysis"] },
       { name: "Module 6: Blue Team Operations & Incident Response", topics: ["Firewalls, IDS/IPS Configuration", "SIEM Tools (Splunk, ELK Stack)", "Log Analysis & Threat Hunting", "Digital Forensics Basics", "Incident Response Playbooks", "Malware Analysis Fundamentals"] },
     ],
-    aboutContent: `Nexxtechs Institute provides one of the best Cyber Security courses in Delhi for students and professionals who want to learn ethical hacking, network security, cyber defense, and penetration testing. The course includes practical training on real-world cyber security tools and techniques.
+    aboutContent: `Demo Institute provides one of the best Cyber Security courses in Delhi for students and professionals who want to learn ethical hacking, network security, cyber defense, and penetration testing. The course includes practical training on real-world cyber security tools and techniques.
 
-If you are looking for the best cyber security institute in Delhi, best cyber security institute in Janakpuri, best cyber security institute in Vikaspuri, ethical hacking course in Delhi, cyber security training near me, or penetration testing course in Janakpuri, Nexxtechs Institute offers complete practical training with expert guidance and placement support.`
+If you are looking for the best cyber security institute in Delhi, best cyber security institute in Janakpuri, best cyber security institute in Vikaspuri, ethical hacking course in Delhi, cyber security training near me, or penetration testing course in Janakpuri, Demo Institute offers complete practical training with expert guidance and placement support.`
   },
   {
     slug: "devops",
@@ -152,9 +152,9 @@ If you are looking for the best cyber security institute in Delhi, best cyber se
       { name: "Module 6: Infrastructure as Code (IaC) & Cloud", topics: ["Terraform State & Modules", "Provisioning AWS/Azure with Terraform", "Ansible Playbooks & Roles", "Configuration Management", "Immutable Infrastructure", "Packer for Image Baking"] },
       { name: "Module 7: Monitoring, Logging & SRE", topics: ["Prometheus & Metrics Collection", "Grafana Dashboards & Alerting", "ELK Stack (Elasticsearch, Logstash, Kibana)", "Distributed Tracing (Jaeger, OpenTelemetry)", "Site Reliability Engineering (SLIs, SLOs, SLAs)", "Incident Management"] },
     ],
-    aboutContent: `Nexxtechs Institute offers advanced DevOps training in Delhi designed for students and IT professionals who want to learn modern software development and deployment practices. The course covers Linux, Git, GitHub, Docker, Kubernetes, Jenkins, AWS, CI/CD Pipelines, and Infrastructure Automation with practical projects.
+    aboutContent: `Demo Institute offers advanced DevOps training in Delhi designed for students and IT professionals who want to learn modern software development and deployment practices. The course covers Linux, Git, GitHub, Docker, Kubernetes, Jenkins, AWS, CI/CD Pipelines, and Infrastructure Automation with practical projects.
 
-If you are searching for the best DevOps institute in Delhi, best DevOps institute in Janakpuri, best DevOps institute in Vikaspuri, DevOps course in Delhi, Docker and Kubernetes training near me, or AWS DevOps training in Janakpuri, Nexxtechs Institute provides hands-on practical training with expert guidance and career support.`
+If you are searching for the best DevOps institute in Delhi, best DevOps institute in Janakpuri, best DevOps institute in Vikaspuri, DevOps course in Delhi, Docker and Kubernetes training near me, or AWS DevOps training in Janakpuri, Demo Institute provides hands-on practical training with expert guidance and career support.`
   },
   {
     slug: "dsa",
@@ -176,9 +176,9 @@ If you are searching for the best DevOps institute in Delhi, best DevOps institu
       { name: "Module 5: Graph Theory", topics: ["Graph Representation (Matrix/List)", "BFS & DFS Applications", "Shortest Path (Dijkstra, Bellman-Ford)", "Minimum Spanning Tree (Prim, Kruskal)", "Topological Sorting", "Strongly Connected Components (Kosaraju)"] },
       { name: "Module 6: Advanced Dynamic Programming", topics: ["Memoization vs Tabulation", "1D DP & State Transitions", "2D DP & Grid Problems", "Knapsack Pattern & Variations", "Longest Common Subsequence Pattern", "DP on Trees & Graph DP"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best DSA courses in Delhi designed for students, programmers, and aspiring software developers who want to improve their coding and problem-solving skills. The course covers Arrays, Linked Lists, Trees, Graphs, Stacks, Queues, Recursion, Sorting Algorithms, Searching Techniques, and Competitive Programming concepts with practical coding sessions.
+    aboutContent: `Demo Institute offers one of the best DSA courses in Delhi designed for students, programmers, and aspiring software developers who want to improve their coding and problem-solving skills. The course covers Arrays, Linked Lists, Trees, Graphs, Stacks, Queues, Recursion, Sorting Algorithms, Searching Techniques, and Competitive Programming concepts with practical coding sessions.
 
-If you are searching for the best DSA institute in Delhi, best DSA institute in Janakpuri, best DSA institute in Vikaspuri, DSA course in Delhi, coding classes near me, or data structures training in Janakpuri, Nexxtechs Institute provides industry-focused training with expert mentorship and interview preparation support.`
+If you are searching for the best DSA institute in Delhi, best DSA institute in Janakpuri, best DSA institute in Vikaspuri, DSA course in Delhi, coding classes near me, or data structures training in Janakpuri, Demo Institute provides industry-focused training with expert mentorship and interview preparation support.`
   },
   {
     slug: "python-full-stack",
@@ -200,9 +200,9 @@ If you are searching for the best DSA institute in Delhi, best DSA institute in 
       { name: "Module 5: Background Jobs & Databases", topics: ["PostgreSQL Advanced Features", "Redis Setup & Caching", "Celery for Asynchronous Task Queues", "Handling File Uploads (AWS S3)", "Integrating OpenAI APIs / LLMs into Apps", "Dockerizing Python Apps"] },
       { name: "Module 6: React Frontend & Deployment", topics: ["React & Component Architecture", "Consuming REST & GraphQL APIs", "State Management & React Query", "TailwindCSS styling", "Deploying Django/FastAPI on AWS EC2", "CI/CD Setup with GitHub Actions"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best Python Full Stack Development courses in Delhi for students and aspiring developers who want to build professional web application development skills. The course covers Python, Django, HTML, CSS, JavaScript, React, APIs, SQL, Bootstrap, and full-stack web development with live projects and practical training.
+    aboutContent: `Demo Institute offers one of the best Python Full Stack Development courses in Delhi for students and aspiring developers who want to build professional web application development skills. The course covers Python, Django, HTML, CSS, JavaScript, React, APIs, SQL, Bootstrap, and full-stack web development with live projects and practical training.
 
-If you are searching for the best Python full stack institute in Delhi, best Python full stack institute in Janakpuri, best Python full stack institute in Vikaspuri, Python full stack course in Delhi, Django training near me, or full stack Python developer course in Janakpuri, Nexxtechs Institute provides industry-oriented training with placement assistance and real-time project experience.`
+If you are searching for the best Python full stack institute in Delhi, best Python full stack institute in Janakpuri, best Python full stack institute in Vikaspuri, Python full stack course in Delhi, Django training near me, or full stack Python developer course in Janakpuri, Demo Institute provides industry-oriented training with placement assistance and real-time project experience.`
   },
   {
     slug: "web-development",
@@ -225,9 +225,9 @@ If you are searching for the best Python full stack institute in Delhi, best Pyt
       { name: "Module 6: Modern Databases & ORMs", topics: ["MongoDB & Mongoose (NoSQL)", "PostgreSQL Fundamentals (Relational)", "Prisma ORM & Drizzle ORM", "Database Indexing & Performance Tuning", "Redis Caching Strategies", "Firebase & Supabase for BaaS"] },
       { name: "Module 7: DevOps, Testing & Deployment", topics: ["Git, GitHub Actions & CI/CD Pipelines", "Docker Basics & Containerization", "Testing: Jesst, React Testing Library, Cypress (E2E)", "Deployment platforms: Vercel, Netlify, Render", "Nginx & Linux Server Basics", "Monitoring & Logging (Sentry, Datadog)"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best Full Stack Development courses in Delhi designed for students and aspiring developers who want to build professional web development skills. The course covers HTML, CSS, JavaScript, React, Node.js, MongoDB, Express.js, APIs, and responsive website development with live projects.
+    aboutContent: `Demo Institute offers one of the best Full Stack Development courses in Delhi designed for students and aspiring developers who want to build professional web development skills. The course covers HTML, CSS, JavaScript, React, Node.js, MongoDB, Express.js, APIs, and responsive website development with live projects.
 
-If you are searching for the best full stack institute in Delhi, best full stack institute in Janakpuri, best full stack institute in Vikaspuri, full stack developer course in Delhi, web development training near me, or MERN stack course in Janakpuri, Nexxtechs Institute provides practical training, expert mentorship, and placement support to help students become industry-ready developers.`
+If you are searching for the best full stack institute in Delhi, best full stack institute in Janakpuri, best full stack institute in Vikaspuri, full stack developer course in Delhi, web development training near me, or MERN stack course in Janakpuri, Demo Institute provides practical training, expert mentorship, and placement support to help students become industry-ready developers.`
   },
   {
     slug: "ui-ux-design",
@@ -248,9 +248,9 @@ If you are searching for the best full stack institute in Delhi, best full stack
       { name: "Module 5: Advanced Interaction & Motion Design", topics: ["Micro-interactions & Meaningful Motion", "Advanced Prototyping (Smart Animate)", "Framer for High-Fidelity Interactive Prototypes", "Lottie Animations & After Effects Basics", "State Changes & Feedback Loops"] },
       { name: "Module 6: Testing, Analytics & Portfolio", topics: ["Usability Testing & A/B Testing", "Heatmaps & User Tracking (Hotjar/Clarity)", "Iterative Design & Feedback Implementation", "Creating Case Studies for Portfolios", "Behance/Dribbble Profile Optimization", "Freelancing & Client Pitching"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best UI/UX Design courses in Delhi for creative individuals, aspiring designers, and developers looking to master user research, wireframing, high-fidelity UI prototyping, and design systems. The course covers Figma, Framer, Adobe XD, Design Thinking, Visual Hierarchy, and Usability Testing with real client projects.
+    aboutContent: `Demo Institute offers one of the best UI/UX Design courses in Delhi for creative individuals, aspiring designers, and developers looking to master user research, wireframing, high-fidelity UI prototyping, and design systems. The course covers Figma, Framer, Adobe XD, Design Thinking, Visual Hierarchy, and Usability Testing with real client projects.
 
-If you are searching for the best UI/UX design institute in Delhi, best UI/UX design institute in Janakpuri, best UI/UX design institute in Vikaspuri, UI/UX course in Delhi, Figma training near me, or product design classes in Janakpuri, Nexxtechs Institute offers complete practical training with portfolio building and placement support.`
+If you are searching for the best UI/UX design institute in Delhi, best UI/UX design institute in Janakpuri, best UI/UX design institute in Vikaspuri, UI/UX course in Delhi, Figma training near me, or product design classes in Janakpuri, Demo Institute offers complete practical training with portfolio building and placement support.`
   },
   {
     slug: "graphic-design",
@@ -271,9 +271,9 @@ If you are searching for the best UI/UX design institute in Delhi, best UI/UX de
       { name: "Module 5: Branding & Identity Systems", topics: ["Brand Strategy & Target Audience", "Logo Design Process (Sketch to Digital)", "Creating Comprehensive Brand Guidelines", "Designing Stationery & Merchandise", "Presenting Designs to Clients"] },
       { name: "Module 6: Modern Tools & Freelancing", topics: ["Canva Mastery for Quick Turnarounds", "Integrating Generative AI (Midjourney, Firefly)", "Social Media Grid & Carousel Design", "Building a Strong Behance Portfolio", "Pricing Strategies & Client Contracts"] },
     ],
-    aboutContent: `Nexxtechs Institute provides one of the best Graphic Designing courses in Delhi for students and creative professionals who want to learn professional design skills. The course covers Adobe Photoshop, Illustrator, CorelDRAW, Canva, UI Design, Branding, and Social Media Design with hands-on practical training.
+    aboutContent: `Demo Institute provides one of the best Graphic Designing courses in Delhi for students and creative professionals who want to learn professional design skills. The course covers Adobe Photoshop, Illustrator, CorelDRAW, Canva, UI Design, Branding, and Social Media Design with hands-on practical training.
 
-If you are searching for the best graphic designing institute in Delhi, best graphic designing institute in Janakpuri, best graphic designing institute in Vikaspuri, graphic design course in Delhi, Photoshop training near me, or UI/UX design course in Janakpuri, Nexxtechs Institute offers industry-oriented training with portfolio development and placement assistance.`
+If you are searching for the best graphic designing institute in Delhi, best graphic designing institute in Janakpuri, best graphic designing institute in Vikaspuri, graphic design course in Delhi, Photoshop training near me, or UI/UX design course in Janakpuri, Demo Institute offers industry-oriented training with portfolio development and placement assistance.`
   },
   {
     slug: "digital-marketing",
@@ -294,11 +294,11 @@ If you are searching for the best graphic designing institute in Delhi, best gra
       { name: "Module 5: Content, Email & Automation", topics: ["Copywriting Frameworks (AIDA, PAS)", "Blogging & Content Distribution", "Email Marketing Platforms (Mailchimp, Klaviyo)", "Drip Campaigns & Lead Nurturing sequences", "Marketing Automation & Zapier Integration", "Landing Page Optimization (Unbounce, Leadpages)"] },
       { name: "Module 6: Web Analytics & Reporting", topics: ["Google Analytics 4 (GA4) Deep Dive", "Google Tag Manager (GTM) Event Tracking", "UTM Parameters & Campaign Attribution", "Data Visualization with Looker Studio", "Creating Client ROI Reports", "Conversion Rate Optimization (CRO)"] },
     ],
-    aboutContent: `Nexxtechs Institute is recognized as one of the best digital marketing institutes in Delhi offering professional and practical digital marketing training for students, freshers, business owners, freelancers, and working professionals. Our industry-oriented course is designed to help students master SEO, Google Ads, Social Media Marketing, Content Marketing, Email Marketing, and Web Analytics with live projects and real-time practical exposure.
+    aboutContent: `Demo Institute is recognized as one of the best digital marketing institutes in Delhi offering professional and practical digital marketing training for students, freshers, business owners, freelancers, and working professionals. Our industry-oriented course is designed to help students master SEO, Google Ads, Social Media Marketing, Content Marketing, Email Marketing, and Web Analytics with live projects and real-time practical exposure.
 
-If you are searching for the best digital marketing institute in Delhi, best digital marketing institute in Janakpuri, best digital marketing institute in Vikaspuri, digital marketing course in Delhi, SEO training institute in Janakpuri, Google Ads course in Vikaspuri, or digital marketing classes near me, Nexxtechs Institute provides the perfect learning environment with expert trainers and placement assistance.
+If you are searching for the best digital marketing institute in Delhi, best digital marketing institute in Janakpuri, best digital marketing institute in Vikaspuri, digital marketing course in Delhi, SEO training institute in Janakpuri, Google Ads course in Vikaspuri, or digital marketing classes near me, Demo Institute provides the perfect learning environment with expert trainers and placement assistance.
 
-Our advanced digital marketing course focuses on practical learning, website ranking strategies, lead generation, social media advertising, and performance marketing techniques that help students become industry-ready professionals. With affordable fees, flexible batch timings, certifications, and career support, Nexxtechs Institute helps students build successful careers in the digital marketing industry.`
+Our advanced digital marketing course focuses on practical learning, website ranking strategies, lead generation, social media advertising, and performance marketing techniques that help students become industry-ready professionals. With affordable fees, flexible batch timings, certifications, and career support, Demo Institute helps students build successful careers in the digital marketing industry.`
   },
   {
     slug: "java-full-stack",
@@ -319,9 +319,9 @@ Our advanced digital marketing course focuses on practical learning, website ran
       { name: "Module 5: Microservices & Event-Driven Architecture", topics: ["Microservices Design Patterns", "Service Discovery (Eureka) & API Gateway", "Resilience4j & Circuit Breaker", "Apache Kafka for Event-Driven Systems", "Distributed Tracing (Sleuth/Zipkin)", "Redis for Caching & Session Management"] },
       { name: "Module 6: React Frontend & Full Stack Integration", topics: ["React Fundamentals & Hooks", "State Management (Redux/Context)", "Axios Interceptors & API Integration", "Form Handling & Validation", "Securing Frontend Apps", "Full Stack Project Deployment (AWS/Docker)"] },
     ],
-    aboutContent: `Nexxtechs Institute offers the best Java Full Stack Development course in Delhi designed for students, engineering graduates, and developers who want to master enterprise backend and modern frontend technologies. The course covers Core Java, Spring Boot 3, Hibernate, Microservices, REST APIs, React 19, MySQL, Docker, and AWS deployment with real-world enterprise projects.
+    aboutContent: `Demo Institute offers the best Java Full Stack Development course in Delhi designed for students, engineering graduates, and developers who want to master enterprise backend and modern frontend technologies. The course covers Core Java, Spring Boot 3, Hibernate, Microservices, REST APIs, React 19, MySQL, Docker, and AWS deployment with real-world enterprise projects.
 
-If you are searching for the best Java full stack institute in Delhi, best Java institute in Janakpuri, best Java course in Vikaspuri, Spring Boot training in Delhi, Java developer classes near me, or full stack Java course in Janakpuri, Nexxtechs Institute provides hands-on industry training with 100% placement assistance.`
+If you are searching for the best Java full stack institute in Delhi, best Java institute in Janakpuri, best Java course in Vikaspuri, Spring Boot training in Delhi, Java developer classes near me, or full stack Java course in Janakpuri, Demo Institute provides hands-on industry training with 100% placement assistance.`
   },
   {
     slug: "sap-masterclass",
@@ -342,9 +342,9 @@ If you are searching for the best Java full stack institute in Delhi, best Java 
       { name: "Module 5: SAP S/4HANA & Modern Interfaces", topics: ["Evolution from ECC to S/4HANA", "Universal Journal (ACDOCA)", "Business Partner (BP) Concept", "New Asset Accounting in S/4HANA", "SAP Fiori Apps & Launchpad Configuration", "Embedded Analytics"] },
       { name: "Module 6: Implementation & Interview Prep", topics: ["ASAP & SAP Activate Methodologies", "Transport Management System (TMS)", "LSMW & LTMC for Data Migration", "Real-world Project Scenarios", "Resume Building for SAP Roles", "Mock Interviews & Certification Prep"] },
     ],
-    aboutContent: `Nexxtechs Institute provides one of the best SAP courses in Delhi for students and working professionals who want to build careers in enterprise software and business management systems. The course includes SAP FICO, SAP MM, SAP SD, SAP HANA, and SAP ERP modules with practical training and real-world business scenarios.
+    aboutContent: `Demo Institute provides one of the best SAP courses in Delhi for students and working professionals who want to build careers in enterprise software and business management systems. The course includes SAP FICO, SAP MM, SAP SD, SAP HANA, and SAP ERP modules with practical training and real-world business scenarios.
 
-If you are searching for the best SAP institute in Delhi, best SAP institute in Janakpuri, best SAP institute in Vikaspuri, SAP training institute in Delhi, SAP certification course near me, or SAP classes in Janakpuri, Nexxtechs Institute offers professional SAP training with placement assistance and certification guidance.`
+If you are searching for the best SAP institute in Delhi, best SAP institute in Janakpuri, best SAP institute in Vikaspuri, SAP training institute in Delhi, SAP certification course near me, or SAP classes in Janakpuri, Demo Institute offers professional SAP training with placement assistance and certification guidance.`
   },
   {
     slug: "mern-stack",
@@ -365,9 +365,9 @@ If you are searching for the best SAP institute in Delhi, best SAP institute in 
       { name: "Module 5: Authentication & Security", topics: ["Passwords Hashing (Bcrypt)", "JSON Web Tokens (JWT)", "Cookies vs LocalStorage", "Role-Based Access Control (RBAC)", "OAuth Integration (Google/GitHub Login)", "Preventing XSS & CSRF Attacks"] },
       { name: "Module 6: Real-time Features & Deployment", topics: ["WebSockets & Socket.io implementation", "Building a Real-time Chat App", "Payment Gateway Integration (Stripe/Razorpay)", "Deploying Frontend to Vercel", "Deploying Backend to Render/Heroku", "MongoDB Atlas Cloud Setup"] },
     ],
-    aboutContent: `Nexxtechs Institute offers a comprehensive MERN Stack Development course in Delhi designed for developers looking to build scalable full-stack web applications. Learn MongoDB, Express.js, React.js, and Node.js with live real-time projects, state management with Redux Toolkit, JWT authentication, and cloud deployment.
+    aboutContent: `Demo Institute offers a comprehensive MERN Stack Development course in Delhi designed for developers looking to build scalable full-stack web applications. Learn MongoDB, Express.js, React.js, and Node.js with live real-time projects, state management with Redux Toolkit, JWT authentication, and cloud deployment.
 
-If you are searching for the best MERN stack institute in Delhi, best React course in Janakpuri, best Node.js institute in Vikaspuri, MERN stack developer course in Delhi, JavaScript full stack classes near me, or MERN training in Janakpuri, Nexxtechs Institute provides complete hands-on training with career mentoring and placement support.`
+If you are searching for the best MERN stack institute in Delhi, best React course in Janakpuri, best Node.js institute in Vikaspuri, MERN stack developer course in Delhi, JavaScript full stack classes near me, or MERN training in Janakpuri, Demo Institute provides complete hands-on training with career mentoring and placement support.`
   },
   {
     slug: "dsa-with-java",
@@ -388,9 +388,9 @@ If you are searching for the best MERN stack institute in Delhi, best React cour
       { name: "Module 5: Advanced Algorithms & DP", topics: ["Dynamic Programming concepts", "Knapsack, LCS, LIS problems", "Greedy Algorithms", "Trie Data Structure", "Shortest Path (Dijkstra)", "Rolling Hash (Rabin Karp)"] },
       { name: "Module 6: Interview Strategy & System Design Basics", topics: ["How to approach unknown problems", "Writing clean, production-ready code", "Communicating trade-offs", "High-level System Design concepts", "Load Balancing & Caching", "Database Scaling Basics"] },
     ],
-    aboutContent: `Nexxtechs Institute offers one of the best Data Structures & Algorithms (DSA) with Java courses in Delhi. Master the Java Collections Framework, algorithmic problem-solving patterns, recursion, dynamic programming, graphs, and system design fundamentals to crack technical interviews at top tech companies and MNCs.
+    aboutContent: `Demo Institute offers one of the best Data Structures & Algorithms (DSA) with Java courses in Delhi. Master the Java Collections Framework, algorithmic problem-solving patterns, recursion, dynamic programming, graphs, and system design fundamentals to crack technical interviews at top tech companies and MNCs.
 
-If you are searching for the best DSA with Java institute in Delhi, best coding classes in Janakpuri, best data structures course in Vikaspuri, Java DSA interview preparation in Delhi, or competitive programming training near me, Nexxtechs Institute provides rigorous mentoring and mock interview sessions.`
+If you are searching for the best DSA with Java institute in Delhi, best coding classes in Janakpuri, best data structures course in Vikaspuri, Java DSA interview preparation in Delhi, or competitive programming training near me, Demo Institute provides rigorous mentoring and mock interview sessions.`
   },
   {
     slug: "gen-ai",

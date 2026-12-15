@@ -56,7 +56,7 @@ export default function SabaDataAnalyticsTrainerPageNoida() {
               Saba Hussain: The Best Data Analytics Trainer in Noida
             </h2>
             <p>
-              With over 12 years of enterprise experience orchestrating hyperscale data structures and complex cognitive analytics, Saba Hussain brings unparalleled architectural vision to the classroom. Based in Noida at Nexxtechs, her laboratory sandboxes are designed to mirror the intense reality of modern corporate tech environments.
+              With over 12 years of enterprise experience orchestrating hyperscale data structures and complex cognitive analytics, Saba Hussain brings unparalleled architectural vision to the classroom. Based in Noida at Demo, her laboratory sandboxes are designed to mirror the intense reality of modern corporate tech environments.
             </p>
             <p>
               Her extensive curriculum covers Distributed ETL Engineering, Advanced Statistical Inference, Business Intelligence (XGBoost, Random Forests, SVMs), and high-performance Data Visualization fabrics.
@@ -161,7 +161,7 @@ export default function SabaDataAnalyticsTrainerPageNoida() {
             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
               <p className="text-sm text-gray-500 font-medium">
                 <span className="text-gray-700 dark:text-gray-300 mr-2">Tags:</span>
-                <a href="https://www.nexxtechs.com/tag/best-data-analytics-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best data analytics trainer in noida</a>,  <a href="https://www.nexxtechs.com/tag/business-intelligence-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">business intelligence course noida</a>,  <a href="https://www.nexxtechs.com/tag/python-data-analytics-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">python data analytics expert</a>,  <a href="https://www.nexxtechs.com/tag/big-data-training" className="text-gray-500 hover:text-[#84CC16] underline transition">big data training</a>,  <a href="https://www.nexxtechs.com/tag/ai-mentor" className="text-gray-500 hover:text-[#84CC16] underline transition">AI mentor</a>
+                <a href="https://www.demo.com/tag/best-data-analytics-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best data analytics trainer in noida</a>,  <a href="https://www.demo.com/tag/business-intelligence-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">business intelligence course noida</a>,  <a href="https://www.demo.com/tag/python-data-analytics-expert" className="text-gray-500 hover:text-[#84CC16] underline transition">python data analytics expert</a>,  <a href="https://www.demo.com/tag/big-data-training" className="text-gray-500 hover:text-[#84CC16] underline transition">big data training</a>,  <a href="https://www.demo.com/tag/ai-mentor" className="text-gray-500 hover:text-[#84CC16] underline transition">AI mentor</a>
               </p>
             </div>
           </div>

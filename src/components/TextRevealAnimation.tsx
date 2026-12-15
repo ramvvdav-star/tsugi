@@ -33,7 +33,7 @@ export default function TextRevealAnimation() {
             WebkitTextStroke: dark ? "1px rgba(255,255,255,0.15)" : "1px rgba(0,0,0,0.25)",
           }}
         >
-          NexxTechs
+          Demo
         </h2>
       </div>
 
@@ -50,7 +50,7 @@ export default function TextRevealAnimation() {
             className="text-5xl sm:text-7xl md:text-9xl lg:text-[12rem] font-black tracking-tighter select-none m-0 text-center text-[#84CC16] drop-shadow-[0_0_30px_rgba(132,204,22,0.5)]"
             style={{ lineHeight: 1 }}
           >
-            NexxTechs
+            Demo
           </h2>
         </div>
       </div>

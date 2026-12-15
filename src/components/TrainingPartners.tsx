@@ -56,7 +56,7 @@ const TrainingPartners = () => {
               <div className="w-full h-40 md:h-48 rounded-2xl bg-white dark:bg-[#1a1d27] border border-gray-100 dark:border-white/5 flex items-center justify-center mb-6 shadow-sm group-hover:-translate-y-2 group-hover:border-[#84CC16]/30 transition-all duration-300 overflow-hidden relative">
                 <ResponsiveImage
                   src={partner.image}
-                  alt={`${partner.name} - NexxTechs Training Partner`}
+                  alt={`${partner.name} - Demo Training Partner`}
                   className="w-full h-full object-contain p-6 md:p-8"
                 />
                 <div className="absolute inset-0 bg-[#84CC16]/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

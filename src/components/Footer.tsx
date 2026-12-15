@@ -1,7 +1,8 @@
 import { Phone, Mail, MapPin, ArrowUp, ArrowRight, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-
-const LOGO_URL = "/assets/logo_white.webp";
+import WhatsAppIcon from "./WhatsAppIcon";
+import BrandLogo from "./BrandLogo";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl } from "@/lib/whatsapp";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -60,23 +61,18 @@ export default function Footer() {
         {isServicePage ? (
           <div className="grid md:grid-cols-4 lg:grid-cols-12 gap-8 mb-12">
             <div className="lg:col-span-3 md:col-span-4 lg:pr-4">
-              <img
-                src={LOGO_URL}
-                alt="NexxTechs - Enterprise IT & AI Development Services"
-                className="h-28 md:h-32 mb-4 object-contain"
-                width={200}
-                height={128}
-                loading="lazy"
-              />
+              <div className="mb-6 pt-2">
+                <BrandLogo variant="dark" size="footer" />
+              </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-6">
                 Enterprise IT & AI Solutions empowering modern businesses with scalable, cloud-native, and AI-driven technology.
               </p>
               <div className="flex gap-3">
                 {[
                   { name: "facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61574247346379#" },
-                  { name: "twitter", icon: Twitter, url: "https://x.com/nexxtechs" },
-                  { name: "instagram", icon: Instagram, url: "https://www.instagram.com/nexxtechs.institute" },
-                  { name: "linkedin", icon: Linkedin, url: "https://www.linkedin.com/company/nexxtechs-private-limited/" },
+                  { name: "twitter", icon: Twitter, url: "https://x.com/demo" },
+                  { name: "instagram", icon: Instagram, url: "https://www.instagram.com/demo.institute" },
+                  { name: "linkedin", icon: Linkedin, url: "https://www.linkedin.com/company/demo-private-limited/" },
                 ].map((social) => {
                   const Icon = social.icon;
                   return (
@@ -141,9 +137,9 @@ export default function Footer() {
                   <Phone size={14} className="mt-0.5 shrink-0" />
                   <span>{contactInfo.phone}</span>
                 </a>
-                <a href="mailto:info@nexxtechs.com" className="flex items-start gap-3 text-gray-400 text-sm hover:text-[#84CC16] transition-colors">
+                <a href="mailto:info@demo.com" className="flex items-start gap-3 text-gray-400 text-sm hover:text-[#84CC16] transition-colors">
                   <Mail size={14} className="mt-0.5 shrink-0" />
-                  <span>info@nexxtechs.com</span>
+                  <span>info@demo.com</span>
                 </a>
                 <div className="flex items-start gap-3 text-gray-400 text-sm">
                   <MapPin size={14} className="mt-0.5 shrink-0 text-[#84CC16]" />
@@ -152,29 +148,34 @@ export default function Footer() {
                     <span>B-136 Upper, Ground floor, B Block, Sector 2, Noida, UP 201301</span>
                   </div>
                 </div>
+                <a
+                  href={buildWhatsAppDirectUrl("Hello Demo! I would like to enquire about your IT & AI services.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold transition-all shadow-sm hover:-translate-y-0.5"
+                  data-testid="footer-whatsapp-link"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
               </address>
             </div>
           </div>
         ) : (
           <div className="grid md:grid-cols-4 lg:grid-cols-12 gap-8 mb-12">
             <div className="lg:col-span-3 md:col-span-4 lg:pr-4">
-              <img
-                src={LOGO_URL}
-                alt="NexxTechs - Best IT Training Institute"
-                className="h-28 md:h-32 mb-4 object-contain"
-                width={200}
-                height={128}
-                loading="lazy"
-              />
+              <div className="mb-6 pt-2">
+                <BrandLogo variant="dark" size="footer" />
+              </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-6">
                 Empowering students across Delhi NCR with hands-on, job-ready tech skills and 100% placement support.
               </p>
               <div className="flex gap-3">
                 {[
                   { name: "facebook", icon: Facebook, url: "https://www.facebook.com/profile.php?id=61574247346379#" },
-                  { name: "twitter", icon: Twitter, url: "https://x.com/nexxtechs" },
-                  { name: "instagram", icon: Instagram, url: "https://www.instagram.com/nexxtechs.institute" },
-                  { name: "linkedin", icon: Linkedin, url: "https://www.linkedin.com/company/nexxtechs-private-limited/" },
+                  { name: "twitter", icon: Twitter, url: "https://x.com/demo" },
+                  { name: "instagram", icon: Instagram, url: "https://www.instagram.com/demo.institute" },
+                  { name: "linkedin", icon: Linkedin, url: "https://www.linkedin.com/company/demo-private-limited/" },
                 ].map((social) => {
                   const Icon = social.icon;
                   return (
@@ -278,12 +279,12 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <Link to="/" onClick={scrollToTop} className="text-gray-400 text-sm hover:text-[#84CC16] transition-colors block">
-                    Nexxtechs Delhi
+                    Demo Delhi
                   </Link>
                 </li>
                 <li>
-                  <Link to="/nexxtechs-noida" onClick={scrollToTop} className="text-gray-400 text-sm hover:text-[#84CC16] transition-colors block">
-                    Nexxtechs Noida
+                  <Link to="/demo-noida" onClick={scrollToTop} className="text-gray-400 text-sm hover:text-[#84CC16] transition-colors block">
+                    Demo Noida
                   </Link>
                 </li>
               </ul>
@@ -296,9 +297,9 @@ export default function Footer() {
                   <Phone size={14} className="mt-0.5 shrink-0" />
                   <span>{contactInfo.phone}</span>
                 </a>
-                <a href="mailto:info@nexxtechs.com" className="flex items-start gap-3 text-gray-400 text-sm hover:text-[#84CC16] transition-colors">
+                <a href="mailto:info@demo.com" className="flex items-start gap-3 text-gray-400 text-sm hover:text-[#84CC16] transition-colors">
                   <Mail size={14} className="mt-0.5 shrink-0" />
-                  <span>info@nexxtechs.com</span>
+                  <span>info@demo.com</span>
                 </a>
                 {!isNoida ? (
                   <div className="flex items-start gap-3 text-gray-400 text-sm">
@@ -317,6 +318,16 @@ export default function Footer() {
                     </div>
                   </div>
                 )}
+                <a
+                  href={buildWhatsAppDirectUrl("Hello Demo! I would like to enquire about your IT training courses.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold transition-all shadow-sm hover:-translate-y-0.5"
+                  data-testid="footer-whatsapp-link"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
               </address>
             </div>
           </div>
@@ -325,7 +336,7 @@ export default function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
             <p className="text-gray-400 text-sm">
-              &copy; {new Date().getFullYear()} NEXXTECHS. All rights reserved.
+              &copy; {new Date().getFullYear()} DEMO. All rights reserved.
             </p>
             <Link to="/privacy-policy/" onClick={scrollToTop} className="text-gray-400 text-sm hover:text-[#84CC16] transition-colors">
               Privacy Policy &amp; Terms
@@ -333,8 +344,8 @@ export default function Footer() {
           </div>
           <p className="text-gray-400 text-xs text-center md:text-left w-full mt-2">
             {isServicePage
-              ? "NexxTechs – Enterprise IT & AI Solutions Hub | Noida Sector 2 Development HQ | AI Consulting, RAG Development, Custom Web & Mobile Apps, Cloud & Cybersecurity Services"
-              : "NexxTechs – Best IT Training Institute in Vikaspuri, New Delhi & Sector 2, Noida | DevOps, Cloud Computing, Full Stack, Cyber Security, Data Science Courses | 100% Placement Assistance"}
+              ? "Demo – Enterprise IT & AI Solutions Hub | Noida Sector 2 Development HQ | AI Consulting, RAG Development, Custom Web & Mobile Apps, Cloud & Cybersecurity Services"
+              : "Demo – Best IT Training Institute in Vikaspuri, New Delhi & Sector 2, Noida | DevOps, Cloud Computing, Full Stack, Cyber Security, Data Science Courses | 100% Placement Assistance"}
           </p>
           <button
             onClick={scrollToTop}

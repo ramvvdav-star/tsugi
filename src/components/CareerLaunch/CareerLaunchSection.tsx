@@ -1,7 +1,9 @@
 import { useState } from "react";
 import CareerQuiz, { type QuizPreset } from "@/components/CareerLaunch/CareerQuiz";
 import CourseExplorer from "@/components/CareerLaunch/CourseExplorer";
-import { Sparkles, Share2, Phone, MessageSquare, Check, ShieldCheck, Zap, Award } from "lucide-react";
+import { Sparkles, Share2, Phone, Check, ShieldCheck, Zap, Award } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { buildWhatsAppDirectUrl } from "@/lib/whatsapp";
 
 export default function CareerLaunchSection({
   isEmbedded = false,
@@ -14,7 +16,6 @@ export default function CareerLaunchSection({
   const [copied, setCopied] = useState(false);
 
   const branchPhone = isNoida ? "+91 7987059430" : "+91 9217179762";
-  const branchPhoneRaw = isNoida ? "917987059430" : "919217179762";
   const branchCity = isNoida ? "Noida Sector 2" : "Delhi & Noida";
   const branchName = isNoida ? "Noida" : "Delhi";
 
@@ -24,7 +25,7 @@ export default function CareerLaunchSection({
 
   const handleShare = async () => {
     const shareData = {
-      title: "Career Launch – Find Your Best Tech Course at NexxTechs",
+      title: "Career Launch – Find Your Best Tech Course at Demo",
       text: "Take this 2-minute Career Launch quiz to discover your ideal tech specialization and 100% placement roadmap!",
       url: window.location.origin + (isNoida ? "/career-launch?branch=noida" : "/career-launch"),
     };
@@ -138,14 +139,14 @@ export default function CareerLaunchSection({
               <span>{branchPhone}</span>
             </a>
             <a
-              href={`https://wa.me/${branchPhoneRaw}?text=${encodeURIComponent(
-                `Hi NexxTechs ${branchName} Team, I need expert career guidance for choosing the right course.`
-              )}`}
+              href={buildWhatsAppDirectUrl(
+                `Hi Demo ${branchName} Team, I need expert career guidance for choosing the right course.`
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white font-bold text-xs uppercase tracking-wider hover:bg-[#1EBE5D] transition-all shadow-md shadow-[#25D366]/20"
             >
-              <MessageSquare size={14} />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp Us</span>
             </a>
           </div>

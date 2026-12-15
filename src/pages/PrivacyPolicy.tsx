@@ -13,8 +13,8 @@ export default function PrivacyPolicy() {
     <PageTransition>
       <div className="pb-24 min-h-screen">
         <SEOHead
-          title="Privacy Policy | Nexxtechs IT Training Institute"
-          description="Read the NexxTechs privacy policy to understand how we collect, use, and protect your personal data and information while you browse our training website."
+          title="Privacy Policy | Demo IT Training Institute"
+          description="Read the Demo privacy policy to understand how we collect, use, and protect your personal data and information while you browse our training website."
           canonical="/privacy-policy"
         />
         <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy-policy" }]} />
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
               Privacy Policy &amp; <span className="gradient-text">Terms of Service</span>
             </h1>
             <p className="text-gray-500 dark:text-gray-400">
-              NexxTechs Institute - Effective Date: April 2026
+              Demo Institute - Effective Date: April 2026
             </p>
           </div>
 
@@ -39,7 +39,7 @@ export default function PrivacyPolicy() {
                 </h2>
               </div>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                At NexxTechs Institute, we are committed to protecting your privacy and providing a
+                At Demo Institute, we are committed to protecting your privacy and providing a
                 transparent understanding of our policies. This page outlines how we collect, use,
                 and protect your information, along with our course-related terms and conditions.
               </p>
@@ -161,7 +161,7 @@ export default function PrivacyPolicy() {
                   9. Changes to Policy
                 </h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">
-                  NexxTechs reserves the right to update or modify this policy at any time without
+                  Demo reserves the right to update or modify this policy at any time without
                   prior notice.
                 </p>
               </div>
@@ -173,11 +173,11 @@ export default function PrivacyPolicy() {
               </h2>
               <div className="flex flex-col md:flex-row justify-center gap-8 text-gray-800 dark:text-gray-200">
                 <a
-                  href="mailto:info@nexxtechs.com"
+                  href="mailto:info@demo.com"
                   className="flex items-center gap-3 hover:text-[#84CC16] transition-colors justify-center"
                 >
                   <Mail className="text-[#84CC16]" />
-                  <span>info@nexxtechs.com</span>
+                  <span>info@demo.com</span>
                 </a>
                 <div className="flex items-center gap-3 justify-center">
                   <Phone className="text-[#84CC16]" />

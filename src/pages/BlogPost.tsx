@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import { openExternalUrl } from "@/lib/whatsapp";
 
 export default function BlogPost() {
   const { id } = useParams();
@@ -41,7 +42,7 @@ export default function BlogPost() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center pt-28">
         <SEOHead
-          title="Blog Post Not Found | NexxTechs Blog"
+          title="Blog Post Not Found | Demo Blog"
           description="The requested blog post could not be found or has been moved."
         />
         <h2 className="text-2xl font-bold mb-4 text-gray-900 dark:text-white">
@@ -134,11 +135,11 @@ export default function BlogPost() {
     <PageTransition>
       <div className="min-h-screen bg-transparent pb-20 font-sans transition-colors duration-300">
         <SEOHead
-          title={`${blog.title} | NexxTechs Blog`}
+          title={`${blog.title} | Demo Blog`}
           description={
             blog.excerpt
               ? blog.excerpt.substring(0, 160)
-              : `Read ${blog.title} on NexxTechs Blog – expert guides, career tips & IT training insights.`
+              : `Read ${blog.title} on Demo Blog – expert guides, career tips & IT training insights.`
           }
           canonical={`/blog/${id}`}
           keywords={blog.tags?.join(", ")}
@@ -150,16 +151,16 @@ export default function BlogPost() {
               headline: blog.title,
               description: blog.excerpt,
               image: blog.image,
-              author: { "@type": "Organization", name: "NexxTechs" },
+              author: { "@type": "Organization", name: "Demo" },
               publisher: {
                 "@type": "Organization",
-                name: "NexxTechs",
-                url: "https://www.nexxtechs.com",
+                name: "Demo",
+                url: "https://www.demo.com",
               },
               datePublished: blog.date,
               mainEntityOfPage: {
                 "@type": "WebPage",
-                "@id": `https://www.nexxtechs.com/blog/${id}`,
+                "@id": `https://www.demo.com/blog/${id}`,
               },
             },
             ...(relatedCourse
@@ -169,11 +170,11 @@ export default function BlogPost() {
                     "@type": "Course",
                     name: `${relatedCourse.title} Training in Delhi`,
                     description: relatedCourse.tagline,
-                    url: `https://www.nexxtechs.com/course/${relatedCourse.slug}`,
+                    url: `https://www.demo.com/course/${relatedCourse.slug}`,
                     provider: {
                       "@type": "Organization",
-                      name: "NexxTechs",
-                      sameAs: "https://www.nexxtechs.com",
+                      name: "Demo",
+                      sameAs: "https://www.demo.com",
                       address: {
                         "@type": "PostalAddress",
                         streetAddress: "B-54 Krishna Park",
@@ -189,7 +190,7 @@ export default function BlogPost() {
                       category: "Fee-based",
                       priceCurrency: "INR",
                       price: "0",
-                      url: `https://www.nexxtechs.com/course/${relatedCourse.slug}`,
+                      url: `https://www.demo.com/course/${relatedCourse.slug}`,
                     },
                   },
                 ]
@@ -221,7 +222,7 @@ export default function BlogPost() {
               <div className="rounded-[32px] overflow-hidden mb-12 border border-gray-100 dark:border-white/5 shadow-2xl shadow-[#84CC16]/5">
                 <ResponsiveImage
                   src={blog.image}
-                  alt={`${blog.title} - NexxTechs IT Training Blog`}
+                  alt={`${blog.title} - Demo IT Training Blog`}
                   className="w-full h-auto object-cover max-h-[300px] md:max-h-[500px]"
                   width={1200}
                   height={630}
@@ -270,7 +271,7 @@ export default function BlogPost() {
                         </div>
                         <h3 className="text-xl md:text-2xl font-black text-white leading-tight">
                           Master {relatedCourse?.title || "Full Stack Web Development"} with
-                          NexxTechs
+                          Demo
                         </h3>
                         <p className="text-sm text-gray-300">
                           Live Industry Projects • 100% Placement Assistance •{" "}
@@ -363,22 +364,16 @@ export default function BlogPost() {
                           onClick={() => {
                             const url = encodeURIComponent(window.location.href);
                             if (social.name === "WhatsApp") {
-                              window.open(
-                                `https://wa.me/?text=${encodeURIComponent(blog.title + " ")}%20${url}`,
-                                "_blank",
-                                "noopener,noreferrer"
+                              openExternalUrl(
+                                `https://wa.me/?text=${encodeURIComponent(blog.title + " ")}%20${url}`
                               );
                             } else if (social.name === "LinkedIn") {
-                              window.open(
-                                `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-                                "_blank",
-                                "noopener,noreferrer"
+                              openExternalUrl(
+                                `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
                               );
                             } else if (social.name === "X") {
-                              window.open(
-                                `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(blog.title)}`,
-                                "_blank",
-                                "noopener,noreferrer"
+                              openExternalUrl(
+                                `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(blog.title)}`
                               );
                             } else {
                               navigator.clipboard?.writeText(window.location.href);

@@ -52,7 +52,7 @@ export default function CourseFAQ({
           </h2>
           <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg md:text-xl">
             Everything you need to know about{" "}
-            <span className="text-[#84CC16] font-bold">{courseTitle}</span> course at NexxTechs{" "}
+            <span className="text-[#84CC16] font-bold">{courseTitle}</span> course at Demo{" "}
             {isNoidaContext ? "Sector 2, Noida" : "Vikaspuri, Delhi"}
           </p>
         </div>

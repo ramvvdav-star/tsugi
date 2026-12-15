@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 
 const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?sxsrf=ANbL-n45_yc12spvUksio-wn-LlD5Lc2UA:1777028613417&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOc9SqY_lxlZiIoLowysDBBoBCTT7gvQ1BJALzlXpz5vWCg6gaY3anoS8sBcRAzB9LGxFfyuMETa4wNBODLZdvh06BXOM&q=Nexxtechs+Reviews";
+  "https://www.google.com/search?sxsrf=ANbL-n45_yc12spvUksio-wn-LlD5Lc2UA:1777028613417&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOc9SqY_lxlZiIoLowysDBBoBCTT7gvQ1BJALzlXpz5vWCg6gaY3anoS8sBcRAzB9LGxFfyuMETa4wNBODLZdvh06BXOM&q=Demo+Reviews";
 
 export default function GoogleReviewBar() {
   return (

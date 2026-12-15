@@ -5,11 +5,11 @@ import { Sparkles, MapPin, Users, Terminal, Zap, Award } from "lucide-react";
 const WORKSHOP_PHOTOS = [
   {
     id: "workshop-group",
-    src: "/workshop/workshop-group-nexxtechs.jpeg",
-    title: "NexxTechs Technical Bootcamp & Milestone Cohort",
+    src: "/workshop/workshop-group-demo.jpeg",
+    title: "Demo Technical Bootcamp & Milestone Cohort",
     category: "Full Cohort Session",
     tag: "Batch Milestone",
-    location: "NexxTechs Main Campus Hub",
+    location: "Demo Main Campus Hub",
     description:
       "Students, trainers, and career mentors gathering after an intensive 6-hour production deployment and microservices architecture workshop.",
     span: "col-span-12 lg:col-span-7 row-span-2 min-h-[380px] lg:min-h-[480px]",
@@ -92,7 +92,7 @@ const WorkshopSection = ({ className = "" }: { className?: string }) => {
   return (
     <section
       id="technical-workshops"
-      aria-label="Technical Workshops and Hands-On Seminars at NexxTechs"
+      aria-label="Technical Workshops and Hands-On Seminars at Demo"
       className={`py-16 md:py-24 bg-transparent transition-colors duration-300 relative overflow-hidden ${className}`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
@@ -109,7 +109,7 @@ const WorkshopSection = ({ className = "" }: { className?: string }) => {
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-              Experience the energy of NexxTechs&apos; real-world tech bootcamps in{" "}
+              Experience the energy of Demo&apos; real-world tech bootcamps in{" "}
               <strong className="text-gray-900 dark:text-white font-semibold">
                 Delhi &amp; Noida
               </strong>
@@ -154,7 +154,7 @@ const WorkshopSection = ({ className = "" }: { className?: string }) => {
               <div className="relative w-full h-full min-h-[220px] overflow-hidden">
                 <img
                   src={photo.src}
-                  alt={`${photo.title} - NexxTechs Technical Workshop in Delhi Noida`}
+                  alt={`${photo.title} - Demo Technical Workshop in Delhi Noida`}
                   loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />

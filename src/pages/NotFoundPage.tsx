@@ -7,7 +7,7 @@ export default function NotFoundPage() {
     <PageTransition>
       <div className="min-h-[60vh] bg-transparent flex items-center justify-center font-sans">
         <SEOHead
-          title="404 - Page Not Found | Nexxtechs"
+          title="404 - Page Not Found | Demo"
           description="The page you are looking for does not exist."
         />
         <div className="text-center px-4">

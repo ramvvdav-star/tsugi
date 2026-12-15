@@ -96,15 +96,15 @@ function HomePage() {
   return (
     <PageTransition>
       <SEOHead
-        title="Top Institute for IT Training Courses in Delhi – Nexxtechs"
-        description="Nexxtechs is the No.1 IT Training Institute in Delhi offering top-notch courses, expert trainers, 100% placement assistance, and affordable fees."
+        title="Top Institute for IT Training Courses in Delhi – Demo"
+        description="Demo is the No.1 IT Training Institute in Delhi offering top-notch courses, expert trainers, 100% placement assistance, and affordable fees."
         canonical="/"
         jsonLd={{
           "@context": "https://schema.org",
           "@type": "EducationalOrganization",
-          name: "NexxTechs",
-          url: "https://www.nexxtechs.com",
-          logo: "https://www.nexxtechs.com/logo.jpeg",
+          name: "Demo",
+          url: "https://www.demo.com",
+          logo: "https://www.demo.com/logo.jpeg",
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "IT Training Courses",
@@ -112,57 +112,57 @@ function HomePage() {
               {
                 "@type": "Course",
                 name: "Java Full Stack",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Python Full Stack",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "MERN Stack",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Data Science",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Data Analytics",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Cloud Computing",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Cyber Security",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "DevOps",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "Digital Marketing",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "UI/UX Design",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
               {
                 "@type": "Course",
                 name: "SAP Masterclass",
-                provider: { "@type": "Organization", name: "NexxTechs" },
+                provider: { "@type": "Organization", name: "Demo" },
               },
             ],
           },
@@ -234,10 +234,10 @@ function PublicLayout({ children }: { children: ReactNode }) {
         </Suspense>
       )}
       <Footer />
+      <Suspense fallback={null}>
+        <FloatingButtons />
+      </Suspense>
       <DeferredRender delay={1500}>
-        <Suspense fallback={null}>
-          <FloatingButtons />
-        </Suspense>
         <Suspense fallback={null}>
           <GoogleReviewBar />
         </Suspense>
@@ -280,7 +280,7 @@ function AnimatedRoutes() {
       <Route path="/about-institute" element={<AboutUsPage />} />
       <Route path="/aditya-sharma" element={<AdityaSharmaPage />} />
       <Route path="/about-founder" element={<AdityaSharmaPage />} />
-      <Route path="/aditya-sharma-ceo-founder-nexxtechs" element={<AdityaSharmaPage />} />
+      <Route path="/aditya-sharma-ceo-founder-demo" element={<AdityaSharmaPage />} />
       <Route path="/founder-aditya-sharma" element={<Navigate to="/aditya-sharma" replace />} />
       <Route path="/ceo-aditya-sharma" element={<Navigate to="/aditya-sharma" replace />} />
       <Route path="/best-devops-trainer-in-delhi" element={<AdityaDevopsTrainerPage />} />
@@ -343,7 +343,8 @@ function AnimatedRoutes() {
       <Route path="/top-5-personal-development-trainers-in-noida" element={<TopTrainersPage />} />
       <Route path="/top-5-data-science-trainers-in-noida" element={<TopTrainersPage />} />
       <Route path="/top-5-data-analytics-trainers-in-noida" element={<TopTrainersPage />} />
-      <Route path="/nexxtechs-noida" element={<NoidaInstitutePage />} />
+      <Route path="/demo-noida" element={<NoidaInstitutePage />} />
+      <Route path="/nexxtechs-noida" element={<Navigate to="/demo-noida" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

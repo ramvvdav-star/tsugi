@@ -46,7 +46,7 @@ export default function TagPage() {
     <PageTransition>
       <div className="min-h-screen bg-transparent pb-20 font-sans transition-colors duration-300">
         <SEOHead
-          title={`${displayTagName} - Tag Archive | Nexxtechs`}
+          title={`${displayTagName} - Tag Archive | Demo`}
           description={`Browse all training programs and articles tagged with ${displayTagName}.`}
         />
 
@@ -59,7 +59,7 @@ export default function TagPage() {
             </h1>
             <div className="mt-6 text-lg text-gray-700 dark:text-gray-300 leading-relaxed max-w-4xl space-y-4">
               <p>
-                Welcome to the official <strong>{displayTagName}</strong> archive at NexxTechs. Here,
+                Welcome to the official <strong>{displayTagName}</strong> archive at Demo. Here,
                 you will find our expertly curated collection of top-tier resources, technical
                 insights, and premier mentor recommendations dedicated exclusively to this domain.
                 Whether you are a complete beginner aiming to secure your first major role in the

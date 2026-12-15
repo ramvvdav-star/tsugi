@@ -22,7 +22,7 @@ export default function ExploreMore() {
     <section className="py-12 relative z-10 bg-transparent border-t border-gray-200 dark:border-white/5" data-testid="explore-more">
       <div className="max-w-5xl mx-auto px-6 text-center">
         <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white mb-8">
-          Explore More at <span className="text-[#84CC16]">NexxTechs</span>
+          Explore More at <span className="text-[#84CC16]">Demo</span>
         </h3>
 
         <div className="flex flex-wrap justify-center gap-4">

@@ -28,7 +28,7 @@ export default function BlogPage() {
       <div className="min-h-screen bg-transparent pb-20 font-sans transition-colors duration-300">
         <SEOHead
           title="Tech Blog: AI, Cyber Security & Data Science Guide"
-          description="Read expert guides on Artificial Intelligence, Cyber Security, Data Science, and DevOps. Get top IT career insights from NexxTechs industry mentors today."
+          description="Read expert guides on Artificial Intelligence, Cyber Security, Data Science, and DevOps. Get top IT career insights from Demo industry mentors today."
           canonical="/blog"
         />
         <Breadcrumbs items={[{ name: "Blog", path: "/blog" }]} />
@@ -37,7 +37,7 @@ export default function BlogPage() {
             Tech Blog &amp; <span className="text-[#84CC16]">Guides</span>
           </h1>
           <p className="text-base text-[#4B5563] dark:text-gray-400 max-w-2xl mx-auto text-center mb-10">
-            Expert insights, career roadmaps, and industry guides from NexxTechs IT Training
+            Expert insights, career roadmaps, and industry guides from Demo IT Training
             Institute Vikaspuri Delhi
           </p>
 
@@ -96,7 +96,7 @@ export default function BlogPage() {
                   <div className="relative h-56 overflow-hidden bg-black">
                     <img
                       src={blog.image}
-                      alt={`${blog.title} - NexxTechs IT Training Blog Delhi`}
+                      alt={`${blog.title} - Demo IT Training Blog Delhi`}
                       className="w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-110 transition-all duration-700"
                       loading={i < 4 ? "eager" : "lazy"}
                       width="800"

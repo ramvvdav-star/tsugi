@@ -4,16 +4,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function CounselorContact({ isNoida = false }: { isNoida?: boolean }) {
   const [form, setForm] = useState({ name: "", phone: "" });
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
 
   const branchPhone = isNoida ? "+91 7987059430" : "+91 9217179762";
-  const branchPhoneRaw = isNoida ? "917987059430" : "919217179762";
   const branchCity = isNoida ? "Noida Sector 2" : "Delhi Vikaspuri";
 
   const {
@@ -25,7 +27,7 @@ export default function CounselorContact({ isNoida = false }: { isNoida?: boolea
     validateCaptcha,
   } = useMathCaptcha();
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone) {
       setError("Please fill all required fields");
@@ -46,16 +48,18 @@ export default function CounselorContact({ isNoida = false }: { isNoida?: boolea
 
     setError("");
     setLoading(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 350));
-      const msg = `New Career Counseling Lead (${branchCity}):%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(phoneVal.fullPhone)}`;
-      window.open(`https://wa.me/${branchPhoneRaw}?text=${msg}`, "_blank", "noopener,noreferrer");
-      setSubmitted(true);
-      setForm({ name: "", phone: "" });
-      refreshMathProblem();
-    } finally {
-      setLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      subject: `Free Career Counseling Request (${branchCity})`,
+      extraFields: [{ label: "Center", value: branchCity }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    setForm({ name: "", phone: "" });
+    refreshMathProblem();
   };
 
   return (
@@ -79,40 +83,62 @@ export default function CounselorContact({ isNoida = false }: { isNoida?: boolea
                 {branchCity} center will call you directly to guide your career.
               </p>
 
-              <div className="flex items-center gap-4 text-[#111827] dark:text-gray-300">
-                <div className="w-10 h-10 rounded-full bg-white dark:bg-[#0f1117] flex items-center justify-center shadow-sm">
-                  <Phone size={18} className="text-[#84CC16]" />
+              <div className="flex flex-wrap items-center gap-6 text-[#111827] dark:text-gray-300">
+                <div className="flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-full bg-white dark:bg-[#0f1117] flex items-center justify-center shadow-sm">
+                    <Phone size={18} className="text-[#84CC16]" />
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500">Call us directly ({branchCity})</div>
+                    <a
+                      href={`tel:${branchPhone}`}
+                      className="font-semibold text-gray-900 dark:text-white hover:text-[#84CC16] transition-colors"
+                    >
+                      {branchPhone}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-sm text-gray-500">Call us directly ({branchCity})</div>
-                  <a
-                    href={`tel:${branchPhone}`}
-                    className="font-semibold text-gray-900 dark:text-white hover:text-[#84CC16] transition-colors"
-                  >
-                    {branchPhone}
-                  </a>
-                </div>
+                <a
+                  href={buildWhatsAppDirectUrl(`Hi Demo ${branchCity}, I would like to request free career counseling.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold hover:bg-[#1ebe5d] transition-all shadow-md hover:-translate-y-0.5"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>WhatsApp Us</span>
+                </a>
               </div>
             </div>
 
             <div className="bg-white dark:bg-[#0f1117] rounded-2xl p-6 md:p-8 shadow-sm">
               {submitted ? (
-                <div className="text-center py-6">
-                  <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle size={32} className="text-[#84CC16]" />
+                <div className="text-center py-6 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                    <CheckCircle size={32} className="text-[#25D366]" />
                   </div>
-                  <h3 className="text-xl font-bold text-[#111827] dark:text-white mb-2">
-                    Request Received!
+                  <h3 className="text-xl font-bold text-[#111827] dark:text-white">
+                    WhatsApp Message Ready
                   </h3>
-                  <p className="text-gray-500 dark:text-gray-400">
-                    Our counselor will call you soon.
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    Review your callback request for <span className="font-semibold text-gray-900 dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
                   </p>
-                  <Button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-6 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-full px-6 hover:bg-gray-200 dark:hover:bg-gray-700"
-                  >
-                    Submit Another
-                  </Button>
+                  <div className="flex flex-col gap-2.5 pt-1">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full py-3 text-sm transition-colors"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Open WhatsApp
+                    </a>
+                    <Button
+                      onClick={() => setSubmitted(false)}
+                      className="bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-full px-6 hover:bg-gray-200 dark:hover:bg-gray-700"
+                    >
+                      Submit Another
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">

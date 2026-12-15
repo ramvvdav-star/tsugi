@@ -56,7 +56,7 @@ export default function NitiPersonalDevelopmentTrainerPageNoida() {
               Niti Gupta Mam: The Best Personal Development Trainer in Noida
             </h2>
             <p>
-              With over eight years of dedicated experience in behavioral coaching and leadership development, Niti Gupta Mam stands as a pillar of personal transformation. Based in Noida at Nexxtechs, she has personally guided thousands of students and corporate leaders to unlock their true potential.
+              With over eight years of dedicated experience in behavioral coaching and leadership development, Niti Gupta Mam stands as a pillar of personal transformation. Based in Noida at Demo, she has personally guided thousands of students and corporate leaders to unlock their true potential.
             </p>
             <p>
               Her in-depth curriculum covers High-Agency Emotional Control, Executive Presence Engineering, Vocal Optimization, and Crisis Negotiation.
@@ -161,7 +161,7 @@ export default function NitiPersonalDevelopmentTrainerPageNoida() {
             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
               <p className="text-sm text-gray-500 font-medium">
                 <span className="text-gray-700 dark:text-gray-300 mr-2">Tags:</span>
-                <a href="https://www.nexxtechs.com/tag/best-personal-development-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best personal development trainer in noida</a>,  <a href="https://www.nexxtechs.com/tag/soft-skills-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">soft skills course noida</a>,  <a href="https://www.nexxtechs.com/tag/communication-mastery" className="text-gray-500 hover:text-[#84CC16] underline transition">communication mastery</a>,  <a href="https://www.nexxtechs.com/tag/executive-presence" className="text-gray-500 hover:text-[#84CC16] underline transition">executive presence</a>,  <a href="https://www.nexxtechs.com/tag/interview-preparation" className="text-gray-500 hover:text-[#84CC16] underline transition">interview preparation</a>
+                <a href="https://www.demo.com/tag/best-personal-development-trainer-in-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">best personal development trainer in noida</a>,  <a href="https://www.demo.com/tag/soft-skills-course-noida" className="text-gray-500 hover:text-[#84CC16] underline transition">soft skills course noida</a>,  <a href="https://www.demo.com/tag/communication-mastery" className="text-gray-500 hover:text-[#84CC16] underline transition">communication mastery</a>,  <a href="https://www.demo.com/tag/executive-presence" className="text-gray-500 hover:text-[#84CC16] underline transition">executive presence</a>,  <a href="https://www.demo.com/tag/interview-preparation" className="text-gray-500 hover:text-[#84CC16] underline transition">interview preparation</a>
               </p>
             </div>
           </div>

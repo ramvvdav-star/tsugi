@@ -12,6 +12,7 @@ import {
   Star,
   Sparkles,
 } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 
 const FEATURES = [
   { name: "Live Interactive Classes", icon: Users },
@@ -31,7 +32,7 @@ const DATA = {
   others: [false, true, false, false, true, false, false, false, false],
 };
 
-export default function CourseComparison({ courseTitle = "NexxTechs" }: { courseTitle?: string }) {
+export default function CourseComparison({ courseTitle = "Demo" }: { courseTitle?: string }) {
   return (
     <section className="py-24 bg-transparent border-t border-white/5 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(circle_at_50%_-20%,#84CC1615,transparent_50%)] pointer-events-none" />
@@ -39,7 +40,7 @@ export default function CourseComparison({ courseTitle = "NexxTechs" }: { course
       <div className="max-w-[1200px] mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tighter mb-4">
-            Why <span className="text-[#84CC16]">NexxTechs</span> Wins
+            Why <span className="text-[#84CC16]">Demo</span> Wins
           </h2>
           <p className="text-gray-500 font-medium uppercase tracking-[0.3em] text-[10px]">
             Compare and choose your future
@@ -70,16 +71,7 @@ export default function CourseComparison({ courseTitle = "NexxTechs" }: { course
                     <div className="absolute inset-0 bg-[#84CC16]/5 pointer-events-none" />
                     <div className="h-full flex flex-col items-center justify-center p-8 border-x border-[#84CC16]/20 relative">
                       <div className="absolute top-0 left-0 right-0 h-1 bg-[#84CC16] shadow-[0_0_15px_#84CC16]" />
-                      <img
-                        src="/assets/logo_black.webp"
-                        alt="NexxTechs Logo"
-                        className="h-4 w-auto mb-3 dark:hidden"
-                      />
-                      <img
-                        src="/assets/logo_white_small.webp"
-                        alt="NexxTechs Logo"
-                        className="h-4 w-auto mb-3 brightness-125 hidden dark:block"
-                      />
+                      <BrandLogo variant="auto" size="sm" showTagline={false} className="mb-2" />
                       <span className="text-[#84CC16] text-sm font-black uppercase tracking-tighter truncate max-w-[150px]">
                         {courseTitle}
                       </span>

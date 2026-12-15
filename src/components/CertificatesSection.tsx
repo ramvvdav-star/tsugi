@@ -2,10 +2,10 @@ import { memo } from "react";
 
 const NEXXTECHS_CERTIFICATE = {
   id: "nexxtechs",
-  title: "Official NexxTechs Certificate of Completion",
+  title: "Official Demo Certificate of Completion",
   subtitle: "Full Stack Web Development & Industry Project Mastery",
   image: "/certificate/nexxtech-certificate.png",
-  alt: "Official NexxTechs Certificate of Completion",
+  alt: "Official Demo Certificate of Completion",
 };
 
 const GLOBAL_CERTIFICATES = [

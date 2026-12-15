@@ -34,7 +34,7 @@ export default function TopTrainersPage() {
     if (loc.includes("hyderabad")) return "Hyderabad";
     if (loc.includes("pune")) return "Pune";
     if (loc.includes("chennai")) return "Chennai";
-    if (loc.includes("nexxtechs")) return "Delhi";
+    if (loc.includes("demo")) return "Delhi";
 
     let result = fallbackCity;
     const match = locationStr.match(/\((.*?)\)/);

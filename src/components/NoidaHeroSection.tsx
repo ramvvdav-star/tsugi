@@ -12,6 +12,8 @@ import {
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
 import HeroCampusGallery from "@/components/HeroCampusGallery";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const COURSE_OPTIONS = [
   "Data Science",
@@ -43,10 +45,11 @@ export default function NoidaHeroSection() {
     name: "",
     phone: "",
     course_interested: "",
-    branch: "Nexxtechs Noida",
+    branch: "Demo Noida",
   });
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
   const {
     problem: mathProblem,
@@ -57,7 +60,7 @@ export default function NoidaHeroSection() {
     validateCaptcha,
   } = useMathCaptcha();
 
-  const handleEnquirySubmit = async (e: FormEvent) => {
+  const handleEnquirySubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.course_interested || !form.branch) {
       setError("Please fill all required fields");
@@ -77,16 +80,19 @@ export default function NoidaHeroSection() {
     }
     setError("");
     setLoading(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 350));
-      const msg = `New Demo Enquiry (Noida Center):%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(phoneVal.fullPhone)}%0ACourse: ${encodeURIComponent(form.course_interested)}`;
-      window.open(`https://wa.me/917987059430?text=${msg}`, "_blank", "noopener,noreferrer");
-      setSubmitted(true);
-      setForm({ name: "", phone: "", course_interested: "", branch: "Nexxtechs Noida" });
-      refreshMathProblem();
-    } finally {
-      setLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: form.course_interested,
+      subject: `Quick Enquiry - ${form.branch}`,
+      extraFields: [{ label: "Preferred Branch", value: form.branch }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    setForm({ name: "", phone: "", course_interested: "", branch: "Demo Noida" });
+    refreshMathProblem();
   };
 
   useEffect(() => {
@@ -175,13 +181,13 @@ export default function NoidaHeroSection() {
               data-testid="hero-heading"
             >
               Best IT Training Institute in{" "}
-              <span className="gradient-text">Noida</span> – Nexxtechs
+              <span className="gradient-text">Noida</span> – Demo
             </h1>
             <p
               className="text-base md:text-lg text-[#4B5563] dark:text-gray-400 leading-relaxed max-w-lg"
               data-testid="hero-subtext"
             >
-              Build the skills you need for a successful career in technology with Nexxtechs Noida,
+              Build the skills you need for a successful career in technology with Demo Noida,
               a practical and career-focused IT training institute in Sector 2, Noida. We provide
               industry-oriented training designed for students, freshers, and individuals looking
               to start or develop their careers in the IT industry.
@@ -192,7 +198,7 @@ export default function NoidaHeroSection() {
                 className="group relative bg-[#84CC16] text-black font-semibold rounded-full px-8 py-6 text-sm md:text-base hover:bg-[#65A30D] transition-all duration-300 md:hover:-translate-y-1.5 active:translate-y-0 hover:shadow-[0_10px_30px_rgba(132,204,22,0.4)] active:shadow-none"
                 data-testid="hero-enroll-btn"
               >
-                Contact Nexxtechs Noida{" "}
+                Contact Demo Noida{" "}
                 <ArrowRight
                   size={18}
                   className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
@@ -252,22 +258,34 @@ export default function NoidaHeroSection() {
             <div className="absolute -inset-1 bg-gradient-to-r from-[#84CC16] to-[#65A30D] rounded-3xl blur opacity-20 animate-pulse" />
             <div className="relative bg-white/90 dark:bg-[#1a1d27]/90 backdrop-blur-xl border border-white/20 dark:border-white/10 rounded-3xl p-8 shadow-2xl">
               {submitted && !error ? (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle size={32} className="text-[#84CC16]" />
+                <div className="text-center py-10 space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                    <CheckCircle size={32} className="text-[#25D366]" />
                   </div>
-                  <h2 className="text-2xl font-bold text-[#111827] dark:text-white mb-2">
-                    Thank You!
+                  <h2 className="text-2xl font-bold text-[#111827] dark:text-white">
+                    WhatsApp Message Ready
                   </h2>
-                  <p className="text-[#4B5563] dark:text-gray-400">
-                    Our team will contact you shortly.
+                  <p className="text-sm text-[#4B5563] dark:text-gray-400">
+                    Review your pre-filled enquiry for <span className="font-semibold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp to complete your request.
                   </p>
-                  <Button
-                    onClick={() => setSubmitted(false)}
-                    className="mt-6 bg-[#84CC16] text-black rounded-full px-6 hover:bg-[#65A30D]"
-                  >
-                    Submit Another
-                  </Button>
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full px-6 py-3 text-sm transition-all shadow-md"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                      Open WhatsApp
+                    </a>
+                    <Button
+                      onClick={() => setSubmitted(false)}
+                      variant="outline"
+                      className="rounded-full px-6 text-xs"
+                    >
+                      Submit Another
+                    </Button>
+                  </div>
                 </div>
               ) : (
                 <>
@@ -330,7 +348,7 @@ export default function NoidaHeroSection() {
                           <SelectValue placeholder="Select a branch" />
                         </SelectTrigger>
                         <SelectContent>
-                          {["Nexxtechs Delhi", "Nexxtechs Noida"].map((branch) => (
+                          {["Demo Delhi", "Demo Noida"].map((branch) => (
                             <SelectItem key={branch} value={branch}>
                               {branch}
                             </SelectItem>

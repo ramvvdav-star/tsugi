@@ -11,7 +11,7 @@ const FAQ_DATA = [
     answer: "Yes. We also focus on communication skills, interview confidence, and professional development to prepare students for careers.",
   },
   {
-    question: "What makes NexxTechs different from other institutes?",
+    question: "What makes Demo different from other institutes?",
     answer: "We combine technical training with practical exposure, mentorship, career support, and real-world learning to help students become job-ready.",
   },
   {
@@ -19,7 +19,7 @@ const FAQ_DATA = [
     answer: "Yes. Our courses are designed in a beginner-friendly manner so students from any background can learn comfortably.",
   },
   {
-    question: "Can beginners learn coding at NexxTechs?",
+    question: "Can beginners learn coding at Demo?",
     answer: "Yes. We teach fundamentals from scratch, making it easier for beginners to start their learning journey.",
   },
   {
@@ -31,7 +31,7 @@ const FAQ_DATA = [
     answer: "Yes. We support students with placement assistance, interview preparation, and career counseling.",
   },
   {
-    question: "How can we contact NexxTechs for admission inquiries?",
+    question: "How can we contact Demo for admission inquiries?",
     answer: "You can contact us through our website, social media platforms, phone, or by visiting the institute directly for counseling and support.",
   },
   {

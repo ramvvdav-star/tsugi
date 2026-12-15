@@ -16,13 +16,13 @@ export default function ContactPage() {
       <SEOHead
         title={
           isNoida
-            ? "Contact Us – NexxTechs IT Training Noida"
-            : "Contact Us – NexxTechs IT Training Vikaspuri Delhi"
+            ? "Contact Us – Demo IT Training Noida"
+            : "Contact Us – Demo IT Training Vikaspuri Delhi"
         }
         description={
           isNoida
-            ? "Contact NexxTechs for course inquiries, free counseling, and enrollment. Visit us at B-136 Upper, Ground floor, Sector 2, Noida or call +91 7987059430."
-            : "Contact NexxTechs for course inquiries, free counseling, and enrollment. Visit us at B-54 Krishna Park, Vikaspuri, New Delhi 110018 or call +91 9217179762."
+            ? "Contact Demo for course inquiries, free counseling, and enrollment. Visit us at B-136 Upper, Ground floor, Sector 2, Noida or call +91 7987059430."
+            : "Contact Demo for course inquiries, free counseling, and enrollment. Visit us at B-54 Krishna Park, Vikaspuri, New Delhi 110018 or call +91 9217179762."
         }
         canonical={isNoida ? "/contact-noida" : "/contact"}
       />
@@ -30,12 +30,12 @@ export default function ContactPage() {
         items={[{ name: "Contact Us", path: isNoida ? "/contact-noida" : "/contact" }]}
       />
       <div className="min-h-screen">
-        <EnquiryForm defaultBranch={isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi"} />
+        <EnquiryForm defaultBranch={isNoida ? "Demo Noida" : "Demo Delhi"} />
 
         <section className="py-16 bg-transparent">
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              Discover What <span className="text-[#84CC16]">NexxTechs</span> Offers
+              Discover What <span className="text-[#84CC16]">Demo</span> Offers
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
               <Link

@@ -48,7 +48,7 @@ export default function CoursePlacementStats() {
               <div className="aspect-[16/10] sm:aspect-[4/3] rounded-2xl sm:rounded-[2rem] overflow-hidden border border-gray-200 dark:border-white/10 shadow-2xl">
                 <ResponsiveImage
                   src="/campus/campus-10.webp"
-                  alt="Nexxtechs Student Success & Placements"
+                  alt="Demo Student Success & Placements"
                   className="w-full h-full object-cover transition-all duration-700 hover:scale-105"
                 />
               </div>

@@ -10,23 +10,23 @@ export default function CoursesPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "IT Training Courses at NexxTechs",
-    description: "Explore 50+ industry-focused IT training courses at NexxTechs Vikaspuri Delhi",
+    name: "IT Training Courses at Demo",
+    description: "Explore 50+ industry-focused IT training courses at Demo Vikaspuri Delhi",
     numberOfItems: baseCourses.length,
     itemListElement: baseCourses.map((course, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: course.title,
-      url: `https://www.nexxtechs.com/course/${course.slug}`,
+      url: `https://www.demo.com/course/${course.slug}`,
       item: {
         "@type": "Course",
         name: course.title,
         description: course.tagline,
-        url: `https://www.nexxtechs.com/course/${course.slug}`,
+        url: `https://www.demo.com/course/${course.slug}`,
         provider: {
           "@type": "Organization",
-          name: "NexxTechs",
-          sameAs: "https://www.nexxtechs.com",
+          name: "Demo",
+          sameAs: "https://www.demo.com",
         },
         timeRequired: course.duration,
         educationalLevel: course.level,
@@ -35,7 +35,7 @@ export default function CoursesPage() {
           category: "Fee-based",
           priceCurrency: "INR",
           price: "0",
-          url: `https://www.nexxtechs.com/course/${course.slug}`,
+          url: `https://www.demo.com/course/${course.slug}`,
         },
       },
     })),
@@ -44,14 +44,14 @@ export default function CoursesPage() {
   return (
     <PageTransition>
       <SEOHead
-        title="Top IT Training Courses in Vikaspuri & Janakpuri, Delhi | NexxTechs"
-        description="Browse industry-focused IT training courses at NexxTechs Vikaspuri & Janakpuri, Delhi. Master Web Dev, Data Science, Cyber Security & AI with live projects. Enroll today!"
+        title="Top IT Training Courses in Vikaspuri & Janakpuri, Delhi | Demo"
+        description="Browse industry-focused IT training courses at Demo Vikaspuri & Janakpuri, Delhi. Master Web Dev, Data Science, Cyber Security & AI with live projects. Enroll today!"
         canonical="/courses"
         jsonLd={itemListSchema}
       />
       <Breadcrumbs items={[{ name: "Courses", path: "/courses" }]} />
       <div className="min-h-screen">
-        <h1 className="sr-only">IT Training Courses at NexxTechs</h1>
+        <h1 className="sr-only">IT Training Courses at Demo</h1>
         <CoursesGrid />
         <TrainingPartners />
       </div>

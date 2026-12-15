@@ -1,8 +1,6 @@
 import { CheckCircle2, XCircle, Layers } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
-
-const LOGO_URL = "/assets/logo_black.webp";
-const LOGO_DARK_URL = "/assets/logo_white_small.webp";
+import BrandLogo from "./BrandLogo";
 
 export default function ComparisonSection() {
   const { dark } = useTheme();
@@ -28,7 +26,7 @@ export default function ComparisonSection() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="text-center mb-16 md:mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#111827] dark:text-white tracking-tight">
-            What Sets <span className="text-[#84CC16]">NexxTechs</span> Apart <br className="hidden md:block" /> From Other Coders
+            What Sets <span className="text-[#84CC16]">Demo</span> Apart <br className="hidden md:block" /> From Other Coders
           </h2>
         </div>
 
@@ -46,7 +44,7 @@ export default function ComparisonSection() {
               <div className="absolute inset-0 bg-gradient-to-br from-[#84CC16]/5 to-transparent opacity-50" />
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-10 border-b border-[#84CC16]/20 pb-6">
-                  <img src={dark ? LOGO_DARK_URL : LOGO_URL} alt="NexxTechs Logo" className="h-10 object-contain" />
+                  <BrandLogo variant={dark ? "dark" : "light"} size="md" />
                 </div>
                 <ul className="space-y-6">
                   {nexxtechsPoints.map((point, index) => (

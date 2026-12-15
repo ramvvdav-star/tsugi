@@ -137,7 +137,7 @@ export default function AdityaCloudTrainerPage() {
             <div className="mt-8 pt-6 border-t border-gray-200 dark:border-white/10">
               <p className="text-sm text-gray-500 font-medium">
                 <span className="text-gray-700 dark:text-gray-300 mr-2">Tags:</span>
-                <a href="https://www.nexxtechs.com/tag/best-cloud-computing-trainer-in-delhi-ncr" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud computing trainer in delhi ncr</a>,  <a href="https://www.nexxtechs.com/tag/aws-course-delhi" className="text-gray-500 hover:text-[#84CC16] underline transition">aws course delhi</a>,  <a href="https://www.nexxtechs.com/tag/azure-training" className="text-gray-500 hover:text-[#84CC16] underline transition">azure training</a>,  <a href="https://www.nexxtechs.com/tag/cloud-architect-mentor" className="text-gray-500 hover:text-[#84CC16] underline transition">cloud architect mentor</a>
+                <a href="https://www.demo.com/tag/best-cloud-computing-trainer-in-delhi-ncr" className="text-gray-500 hover:text-[#84CC16] underline transition">best cloud computing trainer in delhi ncr</a>,  <a href="https://www.demo.com/tag/aws-course-delhi" className="text-gray-500 hover:text-[#84CC16] underline transition">aws course delhi</a>,  <a href="https://www.demo.com/tag/azure-training" className="text-gray-500 hover:text-[#84CC16] underline transition">azure training</a>,  <a href="https://www.demo.com/tag/cloud-architect-mentor" className="text-gray-500 hover:text-[#84CC16] underline transition">cloud architect mentor</a>
               </p>
             </div>
           </div>

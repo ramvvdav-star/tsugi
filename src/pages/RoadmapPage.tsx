@@ -17,6 +17,8 @@ import SEOHead from "@/components/SEOHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const iconMap: Record<string, typeof Code> = {
   "web-development": Code,
@@ -52,6 +54,7 @@ export default function RoadmapPage() {
   const [countryCode, setCountryCode] = useState("+91");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const [error, setError] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", course_interested: "" });
   const [checkedTopics, setCheckedTopics] = useState<string[]>([]);
@@ -96,7 +99,7 @@ export default function RoadmapPage() {
     }
   }, [selectedCourse]);
 
-  const handleEnquirySubmit = async (e: React.FormEvent) => {
+  const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.phone || !form.course_interested) {
       setError("Please fill all required fields");
@@ -122,18 +125,19 @@ export default function RoadmapPage() {
 
     setError("");
     setLoading(true);
-
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-      setSubmitted(true);
-      refreshMathProblem();
-      const phoneNo = isNoida ? "917987059430" : "919217179762";
-      const msg = `New Roadmap Discussion Request:%0AName: ${encodeURIComponent(form.name)}%0APhone: ${encodeURIComponent(phoneVal.fullPhone)}%0ACourse: ${encodeURIComponent(form.course_interested)}`;
-      window.open(`https://wa.me/${phoneNo}?text=${msg}`, "_blank", "noopener,noreferrer");
-      setTimeout(() => setDemoPopupOpen(false), 3000);
-    } finally {
-      setLoading(false);
-    }
+    const branchLabel = isNoida ? "Demo Noida" : "Demo Delhi";
+    const url = buildWhatsAppEnquiryUrl({
+      name: form.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: form.course_interested,
+      subject: `Roadmap Discussion Request - ${branchLabel}`,
+      extraFields: [{ label: "Preferred Branch", value: branchLabel }],
+    });
+    openWhatsAppUrl(url);
+    setWaUrl(url);
+    setSubmitted(true);
+    setLoading(false);
+    refreshMathProblem();
   };
 
   const toggleTopic = (topicId: string) => {
@@ -699,8 +703,8 @@ export default function RoadmapPage() {
     <PageTransition>
       <div className="min-h-screen bg-transparent pb-20 font-sans transition-colors duration-300">
         <SEOHead
-          title={isNoida ? "Career Roadmaps for IT & Tech Careers in Noida | NexxTechs Noida" : "Career Roadmaps for IT & Tech Careers | NexxTechs"}
-          description={isNoida ? "Follow our step-by-step career roadmaps for Data Science, DevOps, Full Stack, and Cyber Security. Plan your tech career successfully with NexxTechs Noida." : "Follow our step-by-step career roadmaps for Data Science, DevOps, Full Stack, and Cyber Security. Plan your tech career successfully with NexxTechs Delhi."}
+          title={isNoida ? "Career Roadmaps for IT & Tech Careers in Noida | Demo Noida" : "Career Roadmaps for IT & Tech Careers | Demo"}
+          description={isNoida ? "Follow our step-by-step career roadmaps for Data Science, DevOps, Full Stack, and Cyber Security. Plan your tech career successfully with Demo Noida." : "Follow our step-by-step career roadmaps for Data Science, DevOps, Full Stack, and Cyber Security. Plan your tech career successfully with Demo Delhi."}
         />
         <Breadcrumbs items={[{ name: "Roadmaps", path: isNoida ? "/roadmap-noida" : "/roadmap" }]} />
         {selectedCourse ? renderDetailView() : renderListView()}
@@ -719,12 +723,33 @@ export default function RoadmapPage() {
           </DialogHeader>
 
           {submitted && !error ? (
-            <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-[#84CC16]" />
+            <div className="text-center py-8 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                <CheckCircle size={32} className="text-[#25D366]" />
               </div>
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Success!</h3>
-              <p className="text-gray-600 dark:text-gray-400">Redirecting to your roadmap...</p>
+              <h3 className="text-2xl font-bold text-gray-900 dark:text-white">WhatsApp Message Ready</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Review your roadmap discussion request for <span className="font-semibold text-gray-900 dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
+              </p>
+              <div className="flex flex-col gap-2.5 pt-1">
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full py-3.5 text-sm transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  Open WhatsApp
+                </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setSubmitted(false)}
+                  className="w-full rounded-full py-2.5 text-xs"
+                >
+                  Submit Another
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleEnquirySubmit} className="space-y-4 mt-4">

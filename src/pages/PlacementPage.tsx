@@ -8,8 +8,8 @@ export default function PlacementPage() {
   return (
     <PageTransition>
       <SEOHead
-        title="Placement Success – 95% Placement Rate | NexxTechs"
-        description="Discover NexxTechs placement success stories. Over 5000+ students placed at top MNCs with a 95% placement rate. Check our reviews and top salary packages."
+        title="Placement Success – 95% Placement Rate | Demo"
+        description="Discover Demo placement success stories. Over 5000+ students placed at top MNCs with a 95% placement rate. Check our reviews and top salary packages."
         canonical="/placement"
       />
       <Breadcrumbs items={[{ name: "Placements", path: "/placement" }]} />

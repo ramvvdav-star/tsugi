@@ -10,8 +10,8 @@ export default function CareerGuidancePage() {
   return (
     <PageTransition>
       <SEOHead
-        title="Free IT Career Guidance & Counseling | NexxTechs"
-        description="Get free IT career counseling from NexxTechs experts. Receive personalized guidance to choose the right tech course and accelerate your career in New Delhi."
+        title="Free IT Career Guidance & Counseling | Demo"
+        description="Get free IT career counseling from Demo experts. Receive personalized guidance to choose the right tech course and accelerate your career in New Delhi."
         canonical="/career-guidance"
       />
       <Breadcrumbs items={[{ name: "Career Guidance", path: "/career-guidance" }]} />
@@ -21,7 +21,7 @@ export default function CareerGuidancePage() {
         <section className="py-16 bg-transparent">
           <div className="max-w-6xl mx-auto px-6">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              Continue Exploring <span className="text-[#84CC16]">NexxTechs</span>
+              Continue Exploring <span className="text-[#84CC16]">Demo</span>
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
               <Link

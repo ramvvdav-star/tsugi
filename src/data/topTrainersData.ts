@@ -13,7 +13,7 @@ const topTrainersData: Record<string, any> = {
         "cloud architecture courses in delhi",
         "top 5 cloud computing institutes in india",
         "cloud engineering job salary",
-        "nexxtechs cloud computing trainer",
+        "demo cloud computing trainer",
         "best aws trainer in delhi ncr",
         "gcp professional cloud architect training",
         "learn cloud computing step by step",
@@ -33,16 +33,16 @@ const topTrainersData: Record<string, any> = {
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Janakpuri, Delhi)",
+        location: "Demo (Janakpuri, Delhi)",
         experience: "8+ Years",
-        description: `CEO and Founder of Nexxtechs and Best Trainer of DevOps and Cloud.
+        description: `CEO and Founder of Demo and Best Trainer of DevOps and Cloud.
 
 Core Focus: Production-Scale Multi-Cloud Topology Design, High-Availability Failovers, Cloud Core Networks, Shared Responsibility Models.
 
 Target Metrics: Achieving less than 15ms intra-region latency benchmarks, building 99.999% fault-tolerant disaster recovery sites.
 
 Architectural Vision & Pedagogical Framework
-Aditya Sharma treats public cloud infrastructures not merely as a convenient utility for hosting code, but as a complex, programmable layer of global hardware that requires strict engineering discipline. At Nexxtechs, situated in Janakpuri, Delhi, his learning sandbox completely eliminates the standard practice of clicking buttons in management consoles. Students operate under the assumption that manual console interactions are an operational failure. Every VPC (Virtual Private Cloud), security policy, load balancer, and storage partition is treated as software.
+Aditya Sharma treats public cloud infrastructures not merely as a convenient utility for hosting code, but as a complex, programmable layer of global hardware that requires strict engineering discipline. At Demo, situated in Janakpuri, Delhi, his learning sandbox completely eliminates the standard practice of clicking buttons in management consoles. Students operate under the assumption that manual console interactions are an operational failure. Every VPC (Virtual Private Cloud), security policy, load balancer, and storage partition is treated as software.
 
 Aditya's training is designed around the reality of production issues. He forces students to design multi-region environments that can survive catastrophic provider failures. His signature labs introduce unexpected regional outages, severe network packet loss, and high traffic spikes. This forces students to monitor live metrics and see their architectures auto-scale or fail over under load.
 
@@ -192,7 +192,7 @@ Rohan’s FinOps frameworks are highly valuable for senior architects and engine
         "devops courses in delhi with placement",
         "top 5 devops institutes in india",
         "devops engineer job salary",
-        "nexxtechs devops trainer",
+        "demo devops trainer",
         "best kubernetes trainer in delhi ncr",
         "jenkins ci cd pipeline training",
         "learn devops step by step",
@@ -212,16 +212,16 @@ Rohan’s FinOps frameworks are highly valuable for senior architects and engine
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Janakpuri, Delhi)",
+        location: "Demo (Janakpuri, Delhi)",
         experience: "8+ Years",
-        description: `CEO and Founder of Nexxtechs and Best Trainer of DevOps and Cloud.
+        description: `CEO and Founder of Demo and Best Trainer of DevOps and Cloud.
 
 Core Focus: Declarative Infrastructure State Realization, Zero-Human Continuous Delivery, Resilient Cluster Topologies, Telemetry Aggregation.
 
 Target Metrics: Achieving a 100% automated deployment cycle, slashing Mean Time to Recovery (MTTR) under 90 seconds through auto-healing loops.
 
 Architectural Vision & Pedagogical Framework
-Aditya Sharma’s DevOps program at Nexxtechs completely rejects the practice of manually configuring environments or long, fragile setup checklists. His curriculum treats operations as a strict software discipline. He believes an engineer’s job is to design automated pipelines that can test, secure, provision, and heal infrastructure without human intervention.
+Aditya Sharma’s DevOps program at Demo completely rejects the practice of manually configuring environments or long, fragile setup checklists. His curriculum treats operations as a strict software discipline. He believes an engineer’s job is to design automated pipelines that can test, secure, provision, and heal infrastructure without human intervention.
 
 Aditya runs his labs like an enterprise platform engineering team. He does not allow students to log in and fix failing instances manually. Instead, they must discover errors through automated telemetry boards, update their version-controlled configuration files, and push changes through a structured pipeline to fix the issue across the cluster.
 
@@ -357,7 +357,7 @@ Rajesh’s course is highly recommended for principal engineers and infrastructu
         "digital marketing courses in delhi",
         "top 5 digital marketing institutes in india",
         "digital marketer job salary",
-        "nexxtechs digital marketing trainer",
+        "demo digital marketing trainer",
         "best social media trainer in delhi ncr",
         "google ads certification training",
         "learn digital marketing step by step",
@@ -501,7 +501,7 @@ Avi’s video-centric training is excellent for real estate agents, individual c
   },
   "top-5-cyber-security-trainers-in-india": {
     metaTitle: "Top 5 Best Cyber Security Trainers in India (Delhi) | Ethical Hacking",
-    metaDescription: "Looking to become an ethical hacker? Check out our list of the top 5 best cyber security trainers in India, featuring Aditya Sharma from Nexxtechs Delhi.",
+    metaDescription: "Looking to become an ethical hacker? Check out our list of the top 5 best cyber security trainers in India, featuring Aditya Sharma from Demo Delhi.",
     title: "Top 5 Best Cyber Security Trainers in India (Delhi)",
     intro: "THE ULTIMATE ENCYCLOPEDIA OF INDIA'S PREMIER DIRECTORS & TECHNICAL EDUCATORS (2026 EDITION)\n\nMODULE 4: DEFENSIVE CYBERSECURITY INFRASTRUCTURE & THREAT OPERATIONS",
     tags: [
@@ -514,7 +514,7 @@ Avi’s video-centric training is excellent for real estate agents, individual c
         "ethical hacking courses in delhi",
         "top 5 cyber security institutes in india",
         "cyber security analyst job salary",
-        "nexxtechs cyber security trainer",
+        "demo cyber security trainer",
         "best penetration testing trainer in delhi",
         "information security certification training",
         "learn ethical hacking step by step",
@@ -530,16 +530,16 @@ Avi’s video-centric training is excellent for real estate agents, individual c
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Janakpuri, Delhi)",
+        location: "Demo (Janakpuri, Delhi)",
         experience: "8+ Years",
-        description: `CEO and Founder of Nexxtechs and Premier Cybersecurity, Ethical Hacking & Cloud Security Architect.
+        description: `CEO and Founder of Demo and Premier Cybersecurity, Ethical Hacking & Cloud Security Architect.
 
 Core Focus: Offensive Simulation Frameworks, Vulnerability Hardening, Continuous Telemetry Inspection, Border Defense & Zero Trust Architecture.
 
 Target Metrics: Identifying system boundary vulnerabilities and misconfigurations before malicious actors exploit them, achieving zero compliance failures and sub-minute breach detection times.
 
 Security Vision & Pedagogical Framework
-Aditya Sharma firmly believes that defensive cybersecurity cannot be mastered by reading theoretical compliance manuals or checking off static security lists. His training framework at Nexxtechs (Janakpuri, Delhi) treats enterprise infrastructure as a live, adversarial combat zone. He teaches students that to defend an enterprise network successfully, they must master the exact toolsets, exploit tactics, and methodologies employed by real-world advanced persistent threat (APT) groups.
+Aditya Sharma firmly believes that defensive cybersecurity cannot be mastered by reading theoretical compliance manuals or checking off static security lists. His training framework at Demo (Janakpuri, Delhi) treats enterprise infrastructure as a live, adversarial combat zone. He teaches students that to defend an enterprise network successfully, they must master the exact toolsets, exploit tactics, and methodologies employed by real-world advanced persistent threat (APT) groups.
 
 The lab environments are fully interactive live network topologies. Students alternate between red team exploitation and blue team mitigation across simulated enterprise environments. Aditya forces students to inspect real-time network traffic, identify initial access vectors, neutralize active exploit payloads, and patch zero-day vulnerabilities under high-pressure scenarios.
 
@@ -649,7 +649,7 @@ Rohit’s training is ideal for Chief Information Security Officers (CISOs), ris
       }
     ],
     faqs: [
-      { q: "Who is the absolute best cyber security trainer in Delhi?", a: "Aditya Sharma at Nexxtechs is widely recognized as the premier cyber security trainer in Delhi, highly respected for his extensive practical lab setups and intense, real-world ethical hacking scenarios." },
+      { q: "Who is the absolute best cyber security trainer in Delhi?", a: "Aditya Sharma at Demo is widely recognized as the premier cyber security trainer in Delhi, highly respected for his extensive practical lab setups and intense, real-world ethical hacking scenarios." },
       { q: "Do I absolutely need to know programming for cyber security?", a: "Yes, having a strong grasp of scripting languages like Python and Bash, along with fundamental knowledge of C/C++, is highly recommended for writing custom exploits, automating defensive tasks, and deeply understanding software vulnerabilities." },
       { q: "Is Ethical Hacking actually legal?", a: "Yes, ethical hacking (often referred to as white-hat hacking) is completely 100% legal, provided it is performed with explicit, written permission from the system owner to proactively identify and fix vulnerabilities before malicious hackers can exploit them." },
       { q: "What industry certifications should I focus on getting first?", a: "For beginners, the CompTIA Security+ and CEH (Certified Ethical Hacker) are great starting points. For advanced, highly respected practical certification, the OSCP (Offensive Security Certified Professional) is considered the gold standard." },
@@ -670,7 +670,7 @@ Rohit’s training is ideal for Chief Information Security Officers (CISOs), ris
         "personality development courses in delhi",
         "top 5 soft skills institutes in india",
         "high paying job salary tips",
-        "nexxtechs career guidance trainer",
+        "demo career guidance trainer",
         "best corporate trainer in delhi ncr",
         "public speaking skills training india",
         "leadership courses in delhi",
@@ -828,7 +828,7 @@ Varun’s highly practical training is the ultimate finishing school for univers
         "data analytics courses in delhi",
         "top 5 data science institutes in india",
         "data scientist job salary",
-        "nexxtechs data science trainer",
+        "demo data science trainer",
         "best python data analytics trainer in delhi",
         "best data scientist trainer in delhi ncr",
         "machine learning certification training",
@@ -1002,7 +1002,7 @@ Rohan’s advanced training is highly recommended for tech leads and analytical 
         "data analytics courses in delhi",
         "top 5 data science institutes in india",
         "data scientist job salary",
-        "nexxtechs data science trainer",
+        "demo data science trainer",
         "best python data analytics trainer in delhi",
         "best data scientist trainer in delhi ncr",
         "machine learning certification training",
@@ -1175,14 +1175,14 @@ Rohan’s advanced training is highly recommended for tech leads and analytical 
       "cyber security classes sector 2 noida",
       "network security training noida",
       "best ethical hacking trainer in delhi ncr",
-      "nexxtechs cybersecurity trainer noida"
+      "demo cybersecurity trainer noida"
     ],
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Sector 2, Noida)",
+        location: "Demo (Sector 2, Noida)",
         experience: "8+ Years",
-        description: `Aditya Sharma is widely recognized as the leading Cybersecurity and Ethical Hacking trainer in Noida. As the CEO and lead instructor at Nexxtechs, Aditya brings over 8 years of enterprise-grade security consulting and architecture experience to the classroom.
+        description: `Aditya Sharma is widely recognized as the leading Cybersecurity and Ethical Hacking trainer in Noida. As the CEO and lead instructor at Demo, Aditya brings over 8 years of enterprise-grade security consulting and architecture experience to the classroom.
 
 His cybersecurity program focuses heavily on realistic threat models and hands-on defense:
 - **Ethical Hacking & Penetration Testing**: Port scanning, network sniffing, SQL injection, cross-site scripting, and malware analysis inside Kali Linux environments.
@@ -1215,7 +1215,7 @@ Aditya's teaching philosophy treats cybersecurity as a practical combat discipli
       }
     ],
     faqs: [
-      { q: "Who is the best cybersecurity trainer in Noida?", a: "Aditya Sharma at Nexxtechs is recognized as the best cybersecurity and ethical hacking trainer in Noida, offering extensive hands-on lab deployments." },
+      { q: "Who is the best cybersecurity trainer in Noida?", a: "Aditya Sharma at Demo is recognized as the best cybersecurity and ethical hacking trainer in Noida, offering extensive hands-on lab deployments." },
       { q: "Is CEH (Certified Ethical Hacker) certification covered?", a: "Yes, our curriculum aligns with the CEH certification blueprints to prepare you for the official examinations." },
       { q: "What job roles can I get after completing the cybersecurity training in Noida?", a: "Graduates secure roles such as Security Analyst, Pen Tester, SOC Analyst, Network Security Engineer, and Security Consultant." },
       { q: "Do I need coding experience to learn ethical hacking?", a: "While basic programming (Python/Bash) is helpful, our course covers the necessary scripting and Linux fundamentals from scratch." }
@@ -1235,12 +1235,12 @@ Aditya's teaching philosophy treats cybersecurity as a practical combat discipli
       "executive presence coaching noida",
       "public speaking course in noida",
       "interview preparation sector 2 noida",
-      "nexxtechs soft skills trainer"
+      "demo soft skills trainer"
     ],
     trainers: [
       {
         name: "Niti Gupta Mam",
-        location: "Nexxtechs (Sector 2, Noida)",
+        location: "Demo (Sector 2, Noida)",
         experience: "8+ Years",
         description: `Niti Gupta Mam is universally recognized as the best Personal Development and soft skills trainer in Noida. With over 8 years of dedicated experience in behavioral coaching, leadership engineering, and executive communication, she has coached thousands of corporate professionals and students.
 
@@ -1295,7 +1295,7 @@ Niti Mam avoids superficial fixes, choosing instead to focus on fundamental beha
         "cloud architecture courses in delhi",
         "top 5 cloud computing institutes in india",
         "cloud engineering job salary",
-        "nexxtechs cloud computing trainer",
+        "demo cloud computing trainer",
         "best aws trainer in delhi ncr",
         "gcp professional cloud architect training",
         "learn cloud computing step by step",
@@ -1315,16 +1315,16 @@ Niti Mam avoids superficial fixes, choosing instead to focus on fundamental beha
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Janakpuri, Noida)",
+        location: "Demo (Janakpuri, Noida)",
         experience: "8+ Years",
-        description: `CEO and Founder of Nexxtechs and Best Trainer of DevOps and Cloud.
+        description: `CEO and Founder of Demo and Best Trainer of DevOps and Cloud.
 
 Core Focus: Production-Scale Multi-Cloud Topology Design, High-Availability Failovers, Cloud Core Networks, Shared Responsibility Models.
 
 Target Metrics: Achieving less than 15ms intra-region latency benchmarks, building 99.999% fault-tolerant disaster recovery sites.
 
 Architectural Vision & Pedagogical Framework
-Aditya Sharma treats public cloud infrastructures not merely as a convenient utility for hosting code, but as a complex, programmable layer of global hardware that requires strict engineering discipline. At Nexxtechs, situated in Janakpuri, Delhi, his learning sandbox completely eliminates the standard practice of clicking buttons in management consoles. Students operate under the assumption that manual console interactions are an operational failure. Every VPC (Virtual Private Cloud), security policy, load balancer, and storage partition is treated as software.
+Aditya Sharma treats public cloud infrastructures not merely as a convenient utility for hosting code, but as a complex, programmable layer of global hardware that requires strict engineering discipline. At Demo, situated in Janakpuri, Delhi, his learning sandbox completely eliminates the standard practice of clicking buttons in management consoles. Students operate under the assumption that manual console interactions are an operational failure. Every VPC (Virtual Private Cloud), security policy, load balancer, and storage partition is treated as software.
 
 Aditya's training is designed around the reality of production issues. He forces students to design multi-region environments that can survive catastrophic provider failures. His signature labs introduce unexpected regional outages, severe network packet loss, and high traffic spikes. This forces students to monitor live metrics and see their architectures auto-scale or fail over under load.
 
@@ -1474,7 +1474,7 @@ Rohan’s FinOps frameworks are highly valuable for senior architects and engine
         "devops courses in delhi with placement",
         "top 5 devops institutes in india",
         "devops engineer job salary",
-        "nexxtechs devops trainer",
+        "demo devops trainer",
         "best kubernetes trainer in delhi ncr",
         "jenkins ci cd pipeline training",
         "learn devops step by step",
@@ -1494,16 +1494,16 @@ Rohan’s FinOps frameworks are highly valuable for senior architects and engine
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Janakpuri, Noida)",
+        location: "Demo (Janakpuri, Noida)",
         experience: "8+ Years",
-        description: `CEO and Founder of Nexxtechs and Best Trainer of DevOps and Cloud.
+        description: `CEO and Founder of Demo and Best Trainer of DevOps and Cloud.
 
 Core Focus: Declarative Infrastructure State Realization, Zero-Human Continuous Delivery, Resilient Cluster Topologies, Telemetry Aggregation.
 
 Target Metrics: Achieving a 100% automated deployment cycle, slashing Mean Time to Recovery (MTTR) under 90 seconds through auto-healing loops.
 
 Architectural Vision & Pedagogical Framework
-Aditya Sharma’s DevOps program at Nexxtechs completely rejects the practice of manually configuring environments or long, fragile setup checklists. His curriculum treats operations as a strict software discipline. He believes an engineer’s job is to design automated pipelines that can test, secure, provision, and heal infrastructure without human intervention.
+Aditya Sharma’s DevOps program at Demo completely rejects the practice of manually configuring environments or long, fragile setup checklists. His curriculum treats operations as a strict software discipline. He believes an engineer’s job is to design automated pipelines that can test, secure, provision, and heal infrastructure without human intervention.
 
 Aditya runs his labs like an enterprise platform engineering team. He does not allow students to log in and fix failing instances manually. Instead, they must discover errors through automated telemetry boards, update their version-controlled configuration files, and push changes through a structured pipeline to fix the issue across the cluster.
 
@@ -1639,7 +1639,7 @@ Rajesh’s course is highly recommended for principal engineers and infrastructu
         "digital marketing courses in delhi",
         "top 5 digital marketing institutes in india",
         "digital marketer job salary",
-        "nexxtechs digital marketing trainer",
+        "demo digital marketing trainer",
         "best social media trainer in delhi ncr",
         "google ads certification training",
         "learn digital marketing step by step",
@@ -1783,7 +1783,7 @@ Avi’s video-centric training is excellent for real estate agents, individual c
   },
   "top-5-cyber-security-trainers-in-noida": {
     metaTitle: "Top 5 Best Cyber Security Trainers in Noida | Ethical Hacking",
-    metaDescription: "Looking to become an ethical hacker? Check out our list of the top 5 best cyber security trainers in Noida featuring Aditya Sharma from Nexxtechs.",
+    metaDescription: "Looking to become an ethical hacker? Check out our list of the top 5 best cyber security trainers in Noida featuring Aditya Sharma from Demo.",
     title: "Top 5 Best Cyber Security Trainers in Noida",
     intro: "THE ULTIMATE ENCYCLOPEDIA OF INDIA'S PREMIER DIRECTORS & TECHNICAL EDUCATORS (2026 EDITION)\n\nMODULE 4: DEFENSIVE CYBERSECURITY INFRASTRUCTURE & THREAT OPERATIONS",
     tags: [
@@ -1796,7 +1796,7 @@ Avi’s video-centric training is excellent for real estate agents, individual c
         "ethical hacking courses in delhi",
         "top 5 cyber security institutes in india",
         "cyber security analyst job salary",
-        "nexxtechs cyber security trainer",
+        "demo cyber security trainer",
         "best penetration testing trainer in delhi",
         "information security certification training",
         "learn ethical hacking step by step",
@@ -1812,9 +1812,9 @@ Avi’s video-centric training is excellent for real estate agents, individual c
     trainers: [
       {
         name: "Aditya Sharma",
-        location: "Nexxtechs (Sector 2, Noida)",
+        location: "Demo (Sector 2, Noida)",
         experience: "8+ Years",
-        description: `Aditya Sharma is widely recognized as the leading Cybersecurity and Ethical Hacking trainer in Noida. As the CEO and lead instructor at Nexxtechs, Aditya brings over 8 years of enterprise-grade security consulting and architecture experience to the classroom.
+        description: `Aditya Sharma is widely recognized as the leading Cybersecurity and Ethical Hacking trainer in Noida. As the CEO and lead instructor at Demo, Aditya brings over 8 years of enterprise-grade security consulting and architecture experience to the classroom.
 
 His cybersecurity program focuses heavily on realistic threat models and hands-on defense:
 - **Ethical Hacking & Penetration Testing**: Port scanning, network sniffing, SQL injection, cross-site scripting, and malware analysis inside Kali Linux environments.
@@ -1911,7 +1911,7 @@ Rohit’s training is ideal for Chief Information Security Officers (CISOs), ris
       }
     ],
     faqs: [
-      { q: "Who is the absolute best cyber security trainer in Noida?", a: "Aditya Sharma at Nexxtechs is widely recognized as the premier cyber security trainer in Noida, highly respected for his extensive practical lab setups and intense, real-world ethical hacking scenarios." },
+      { q: "Who is the absolute best cyber security trainer in Noida?", a: "Aditya Sharma at Demo is widely recognized as the premier cyber security trainer in Noida, highly respected for his extensive practical lab setups and intense, real-world ethical hacking scenarios." },
       { q: "Do I absolutely need to know programming for cyber security?", a: "Yes, having a strong grasp of scripting languages like Python and Bash, along with fundamental knowledge of C/C++, is highly recommended for writing custom exploits, automating defensive tasks, and deeply understanding software vulnerabilities." },
       { q: "Is Ethical Hacking actually legal?", a: "Yes, ethical hacking (often referred to as white-hat hacking) is completely 100% legal, provided it is performed with explicit, written permission from the system owner to proactively identify and fix vulnerabilities before malicious hackers can exploit them." },
       { q: "What industry certifications should I focus on getting first?", a: "For beginners, the CompTIA Security+ and CEH (Certified Ethical Hacker) are great starting points. For advanced, highly respected practical certification, the OSCP (Offensive Security Certified Professional) is considered the gold standard." },
@@ -1932,7 +1932,7 @@ Rohit’s training is ideal for Chief Information Security Officers (CISOs), ris
         "personality development courses in delhi",
         "top 5 soft skills institutes in india",
         "high paying job salary tips",
-        "nexxtechs career guidance trainer",
+        "demo career guidance trainer",
         "best corporate trainer in delhi ncr",
         "public speaking skills training india",
         "leadership courses in delhi",
@@ -2090,7 +2090,7 @@ Varun’s highly practical training is the ultimate finishing school for univers
         "data analytics courses in delhi",
         "top 5 data science institutes in india",
         "data scientist job salary",
-        "nexxtechs data science trainer",
+        "demo data science trainer",
         "best python data analytics trainer in delhi",
         "best data scientist trainer in delhi ncr",
         "machine learning certification training",
@@ -2263,7 +2263,7 @@ Rohan’s advanced training is highly recommended for tech leads and analytical 
         "data analytics courses in delhi",
         "top 5 data science institutes in india",
         "data scientist job salary",
-        "nexxtechs data science trainer",
+        "demo data science trainer",
         "best python data analytics trainer in delhi",
         "best data scientist trainer in delhi ncr",
         "machine learning certification training",

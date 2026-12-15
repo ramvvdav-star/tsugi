@@ -24,13 +24,13 @@ export default function CareerLaunchPage() {
       <SEOHead
         title={
           isNoida
-            ? "Career Launch – Find Your Best Tech Course in Noida | NexxTechs"
-            : "Career Launch – Find Your Best Tech Course | NexxTechs"
+            ? "Career Launch – Find Your Best Tech Course in Noida | Demo"
+            : "Career Launch – Find Your Best Tech Course | Demo"
         }
         description={
           isNoida
-            ? "Take our interactive 2-minute Career Launch quiz to discover your ideal IT career track, personalized curriculum, and 100% placement roadmap at NexxTechs Noida Sector 2."
-            : "Take our interactive 2-minute Career Launch quiz to discover your ideal IT career track, personalized curriculum, and 100% placement roadmap at NexxTechs."
+            ? "Take our interactive 2-minute Career Launch quiz to discover your ideal IT career track, personalized curriculum, and 100% placement roadmap at Demo Noida Sector 2."
+            : "Take our interactive 2-minute Career Launch quiz to discover your ideal IT career track, personalized curriculum, and 100% placement roadmap at Demo."
         }
         canonical={isNoida ? "/career-launch-noida" : "/career-launch"}
       />
@@ -85,7 +85,7 @@ export default function CareerLaunchPage() {
         <section className="py-16 bg-transparent">
           <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8 text-center">
-              Continue Exploring <span className="text-[#84CC16]">NexxTechs</span>
+              Continue Exploring <span className="text-[#84CC16]">Demo</span>
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
               <Link

@@ -23,138 +23,140 @@ import CourseProjects from "@/components/CourseProjects";
 import CourseFAQ from "@/components/CourseFAQ";
 import MathCaptcha, { useMathCaptcha } from "@/components/common/MathCaptcha";
 import PhoneInputWithCountry, { validatePhone } from "@/components/common/PhoneInputWithCountry";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 const COURSE_SEO: Record<string, { title: string; description: string }> = {
   // Delhi Branch Courses (Vikaspuri & Janakpuri, Delhi)
   "java-full-stack": {
-    title: "Java Full Stack Development Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Join the best Java Full Stack Development Course in Vikaspuri & Janakpuri, Delhi at Nexxtechs. Learn Java, Spring Boot, React & live projects in 6 months with 100% placement."
+    title: "Java Full Stack Development Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Join the best Java Full Stack Development Course in Vikaspuri & Janakpuri, Delhi at Demo. Learn Java, Spring Boot, React & live projects in 6 months with 100% placement."
   },
   "python-full-stack": {
-    title: "Python Full Stack Development Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Join the best Python Full Stack Web Development training institute in Vikaspuri & Janakpuri, Delhi at Nexxtechs. Master Python, Django, React, REST APIs & live projects."
+    title: "Python Full Stack Development Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Join the best Python Full Stack Web Development training institute in Vikaspuri & Janakpuri, Delhi at Demo. Master Python, Django, React, REST APIs & live projects."
   },
   "mern-stack": {
-    title: "MERN Stack Development Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn MongoDB, Express, React & Node.js with live projects at NexxTechs. Join the top-rated MERN Stack Development Course in Vikaspuri & Janakpuri, Delhi."
+    title: "MERN Stack Development Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn MongoDB, Express, React & Node.js with live projects at Demo. Join the top-rated MERN Stack Development Course in Vikaspuri & Janakpuri, Delhi."
   },
   "data-science": {
-    title: "Master Data Science & GenAI Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Master Data Science, Machine Learning & Generative AI with practical training at NexxTechs Vikaspuri & Janakpuri, Delhi. Learn with real-world enterprise projects."
+    title: "Master Data Science & GenAI Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Master Data Science, Machine Learning & Generative AI with practical training at Demo Vikaspuri & Janakpuri, Delhi. Learn with real-world enterprise projects."
   },
   "data-analytics": {
-    title: "Top Data Analytics Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Join NexxTechs Data Analytics Course in Vikaspuri & Janakpuri, Delhi and master Excel, SQL, Power BI, Tableau & Python analytics with 100% job placement support."
+    title: "Top Data Analytics Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Join Demo Data Analytics Course in Vikaspuri & Janakpuri, Delhi and master Excel, SQL, Power BI, Tableau & Python analytics with 100% job placement support."
   },
   "cloud-computing": {
-    title: "Cloud Computing Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn AWS, Azure & GCP with hands-on labs at NexxTechs. Build cloud computing and architecture skills with real-time projects in Vikaspuri & Janakpuri, Delhi."
+    title: "Cloud Computing Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn AWS, Azure & GCP with hands-on labs at Demo. Build cloud computing and architecture skills with real-time projects in Vikaspuri & Janakpuri, Delhi."
   },
   "cyber-security": {
-    title: "Best Cyber Security Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Master ethical hacking, network defense & cyber forensics with NexxTechs Cyber Security course in Vikaspuri & Janakpuri, Delhi. CEH-aligned practical training."
+    title: "Best Cyber Security Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Master ethical hacking, network defense & cyber forensics with Demo Cyber Security course in Vikaspuri & Janakpuri, Delhi. CEH-aligned practical training."
   },
   "gen-ai": {
-    title: "Generative AI Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn Generative AI, LLMs, Prompt Engineering, RAG & build AI applications from scratch with NexxTechs in Vikaspuri & Janakpuri, Delhi."
+    title: "Generative AI Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn Generative AI, LLMs, Prompt Engineering, RAG & build AI applications from scratch with Demo in Vikaspuri & Janakpuri, Delhi."
   },
   "devops": {
-    title: "DevOps Engineering Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn Docker, Kubernetes, Jenkins, Terraform & CI/CD tools with practical DevOps training at NexxTechs in Vikaspuri & Janakpuri, Delhi. Build industry-ready skills."
+    title: "DevOps Engineering Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn Docker, Kubernetes, Jenkins, Terraform & CI/CD tools with practical DevOps training at Demo in Vikaspuri & Janakpuri, Delhi. Build industry-ready skills."
   },
   "web-development": {
-    title: "Full Stack Web Development Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Become a Full Stack Web Developer with hands-on frontend & backend training at NexxTechs Vikaspuri & Janakpuri, Delhi. Master HTML, CSS, JavaScript, React & Node.js."
+    title: "Full Stack Web Development Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Become a Full Stack Web Developer with hands-on frontend & backend training at Demo Vikaspuri & Janakpuri, Delhi. Master HTML, CSS, JavaScript, React & Node.js."
   },
   "ui-ux-design": {
-    title: "Best UI/UX Design Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn UI/UX design, wireframing, prototyping & Figma tools at NexxTechs. Build creative portfolio designs with live projects in Vikaspuri & Janakpuri, Delhi."
+    title: "Best UI/UX Design Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn UI/UX design, wireframing, prototyping & Figma tools at Demo. Build creative portfolio designs with live projects in Vikaspuri & Janakpuri, Delhi."
   },
   "graphic-design": {
-    title: "Best Graphic Design Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Master Photoshop, Illustrator & CorelDRAW with NexxTechs Graphic Design training in Vikaspuri & Janakpuri, Delhi. Learn through live creative agency projects."
+    title: "Best Graphic Design Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Master Photoshop, Illustrator & CorelDRAW with Demo Graphic Design training in Vikaspuri & Janakpuri, Delhi. Learn through live creative agency projects."
   },
   "digital-marketing": {
-    title: "Digital Marketing Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn SEO, Google Ads, Meta Ads & social media performance marketing with practical training at NexxTechs Vikaspuri & Janakpuri, Delhi."
+    title: "Digital Marketing Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn SEO, Google Ads, Meta Ads & social media performance marketing with practical training at Demo Vikaspuri & Janakpuri, Delhi."
   },
   "sap-masterclass": {
-    title: "SAP Course in Vikaspuri & Janakpuri, Delhi (FICO, MM & S/4HANA) | NexxTechs",
-    description: "Join SAP training at NexxTechs and learn FICO, MM & S/4HANA modules with practical ERP sessions in Vikaspuri & Janakpuri, Delhi."
+    title: "SAP Course in Vikaspuri & Janakpuri, Delhi (FICO, MM & S/4HANA) | Demo",
+    description: "Join SAP training at Demo and learn FICO, MM & S/4HANA modules with practical ERP sessions in Vikaspuri & Janakpuri, Delhi."
   },
   "dsa": {
-    title: "DSA Course in Python & C++ in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Master Data Structures & Algorithms in Python and C++ for coding interviews, placements & FAANG preparation at NexxTechs Vikaspuri, Delhi."
+    title: "DSA Course in Python & C++ in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Master Data Structures & Algorithms in Python and C++ for coding interviews, placements & FAANG preparation at Demo Vikaspuri, Delhi."
   },
   "dsa-with-java": {
-    title: "Best DSA with Java Course in Vikaspuri & Janakpuri, Delhi | NexxTechs",
-    description: "Learn Data Structures & Algorithms with Java at NexxTechs. Prepare for top product tech interviews with extensive coding practice in Vikaspuri, Delhi."
+    title: "Best DSA with Java Course in Vikaspuri & Janakpuri, Delhi | Demo",
+    description: "Learn Data Structures & Algorithms with Java at Demo. Prepare for top product tech interviews with extensive coding practice in Vikaspuri, Delhi."
   },
 
   // Noida Sector 2 Branch Courses
   "java-full-stack-noida": {
-    title: "Java Full Stack Development Course in Noida Sector 2 | NexxTechs",
-    description: "Join the best Java Full Stack Development Course in Noida Sector 2 at Nexxtechs. Learn Java, Spring Boot, React & live projects with 100% placement."
+    title: "Java Full Stack Development Course in Noida Sector 2 | Demo",
+    description: "Join the best Java Full Stack Development Course in Noida Sector 2 at Demo. Learn Java, Spring Boot, React & live projects with 100% placement."
   },
   "python-full-stack-noida": {
-    title: "Python Full Stack Development Course in Noida Sector 2 | NexxTechs",
-    description: "Join the best Python Full Stack Web Development training institute in Noida Sector 2 at Nexxtechs. Master Python, Django, React, REST APIs & live projects."
+    title: "Python Full Stack Development Course in Noida Sector 2 | Demo",
+    description: "Join the best Python Full Stack Web Development training institute in Noida Sector 2 at Demo. Master Python, Django, React, REST APIs & live projects."
   },
   "mern-stack-noida": {
-    title: "MERN Stack Development Course in Noida Sector 2 | NexxTechs",
-    description: "Learn MongoDB, Express, React & Node.js with live projects at NexxTechs. Join the top MERN Stack Development Course in Noida Sector 2."
+    title: "MERN Stack Development Course in Noida Sector 2 | Demo",
+    description: "Learn MongoDB, Express, React & Node.js with live projects at Demo. Join the top MERN Stack Development Course in Noida Sector 2."
   },
   "data-science-noida": {
-    title: "Master Data Science & GenAI Course in Noida Sector 2 | NexxTechs",
-    description: "Master Data Science, Machine Learning & Generative AI with hands-on training at NexxTechs Noida Sector 2. Build real-world enterprise projects."
+    title: "Master Data Science & GenAI Course in Noida Sector 2 | Demo",
+    description: "Master Data Science, Machine Learning & Generative AI with hands-on training at Demo Noida Sector 2. Build real-world enterprise projects."
   },
   "data-analytics-noida": {
-    title: "Top Data Analytics Course in Noida Sector 2 | NexxTechs",
-    description: "Join NexxTechs Data Analytics Course in Noida Sector 2 and master Excel, SQL, Power BI, Tableau & Python analytics with placement support."
+    title: "Top Data Analytics Course in Noida Sector 2 | Demo",
+    description: "Join Demo Data Analytics Course in Noida Sector 2 and master Excel, SQL, Power BI, Tableau & Python analytics with placement support."
   },
   "cloud-computing-noida": {
-    title: "Cloud Computing Course in Noida Sector 2 | NexxTechs",
-    description: "Learn AWS, Azure & GCP with hands-on labs at NexxTechs. Build cloud computing skills with real-time projects in Noida Sector 2."
+    title: "Cloud Computing Course in Noida Sector 2 | Demo",
+    description: "Learn AWS, Azure & GCP with hands-on labs at Demo. Build cloud computing skills with real-time projects in Noida Sector 2."
   },
   "cyber-security-noida": {
-    title: "Best Cyber Security Course in Noida Sector 2 | NexxTechs",
-    description: "Master ethical hacking, network defense & cyber forensics with NexxTechs Cyber Security course in Noida Sector 2. CEH-aligned practical training."
+    title: "Best Cyber Security Course in Noida Sector 2 | Demo",
+    description: "Master ethical hacking, network defense & cyber forensics with Demo Cyber Security course in Noida Sector 2. CEH-aligned practical training."
   },
   "gen-ai-noida": {
-    title: "Generative AI Course in Noida Sector 2 | NexxTechs",
-    description: "Learn Generative AI, Large Language Models, Prompt Engineering & build AI applications from scratch with NexxTechs in Noida Sector 2."
+    title: "Generative AI Course in Noida Sector 2 | Demo",
+    description: "Learn Generative AI, Large Language Models, Prompt Engineering & build AI applications from scratch with Demo in Noida Sector 2."
   },
   "devops-noida": {
-    title: "DevOps Engineering Course in Noida Sector 2 | NexxTechs",
-    description: "Learn Docker, Kubernetes, Jenkins & CI/CD tools with practical DevOps training at NexxTechs in Noida Sector 2. Build industry-ready skills."
+    title: "DevOps Engineering Course in Noida Sector 2 | Demo",
+    description: "Learn Docker, Kubernetes, Jenkins & CI/CD tools with practical DevOps training at Demo in Noida Sector 2. Build industry-ready skills."
   },
   "web-development-noida": {
-    title: "Full Stack Web Development Course in Noida Sector 2 | NexxTechs",
-    description: "Become a Full Stack Web Developer with hands-on frontend & backend training at NexxTechs Noida Sector 2. Master HTML, CSS, JavaScript, React & Node.js."
+    title: "Full Stack Web Development Course in Noida Sector 2 | Demo",
+    description: "Become a Full Stack Web Developer with hands-on frontend & backend training at Demo Noida Sector 2. Master HTML, CSS, JavaScript, React & Node.js."
   },
   "ui-ux-design-noida": {
-    title: "Best UI/UX Design Course in Noida Sector 2 | NexxTechs",
-    description: "Learn UI/UX design, wireframing, prototyping & Figma tools at NexxTechs. Build creative design skills with practical projects in Noida Sector 2."
+    title: "Best UI/UX Design Course in Noida Sector 2 | Demo",
+    description: "Learn UI/UX design, wireframing, prototyping & Figma tools at Demo. Build creative design skills with practical projects in Noida Sector 2."
   },
   "graphic-design-noida": {
-    title: "Best Graphic Design Course in Noida Sector 2 | NexxTechs",
-    description: "Master Photoshop, Illustrator & CorelDRAW with NexxTechs Graphic Design training in Noida Sector 2. Learn through live creative agency projects."
+    title: "Best Graphic Design Course in Noida Sector 2 | Demo",
+    description: "Master Photoshop, Illustrator & CorelDRAW with Demo Graphic Design training in Noida Sector 2. Learn through live creative agency projects."
   },
   "digital-marketing-noida": {
-    title: "Digital Marketing Course in Noida Sector 2 | NexxTechs",
-    description: "Learn SEO, Google Ads, Meta Ads & social media performance marketing with practical training at NexxTechs Noida Sector 2."
+    title: "Digital Marketing Course in Noida Sector 2 | Demo",
+    description: "Learn SEO, Google Ads, Meta Ads & social media performance marketing with practical training at Demo Noida Sector 2."
   },
   "sap-masterclass-noida": {
-    title: "SAP Course in Noida Sector 2 (FICO, MM & S/4HANA) | NexxTechs",
-    description: "Join SAP training at NexxTechs and learn FICO, MM & S/4HANA modules with practical ERP sessions in Noida Sector 2."
+    title: "SAP Course in Noida Sector 2 (FICO, MM & S/4HANA) | Demo",
+    description: "Join SAP training at Demo and learn FICO, MM & S/4HANA modules with practical ERP sessions in Noida Sector 2."
   },
   "dsa-noida": {
-    title: "DSA Course in Python & C++ in Noida Sector 2 | NexxTechs",
-    description: "Master Data Structures & Algorithms in Python and C++ for coding interviews, placements & FAANG preparation at NexxTechs Noida Sector 2."
+    title: "DSA Course in Python & C++ in Noida Sector 2 | Demo",
+    description: "Master Data Structures & Algorithms in Python and C++ for coding interviews, placements & FAANG preparation at Demo Noida Sector 2."
   },
   "dsa-with-java-noida": {
-    title: "Best DSA with Java Course in Noida Sector 2 | NexxTechs",
-    description: "Learn Data Structures & Algorithms with Java at NexxTechs. Prepare for top technical interviews with coding practice in Noida Sector 2."
+    title: "Best DSA with Java Course in Noida Sector 2 | Demo",
+    description: "Learn Data Structures & Algorithms with Java at Demo. Prepare for top technical interviews with coding practice in Noida Sector 2."
   }
 };
 
@@ -203,10 +205,11 @@ export default function CourseDetail() {
   const [openModule, setOpenModule] = useState(0);
   const [brochureOpen, setBrochureOpen] = useState(false);
   const [demoPopupOpen, setDemoPopupOpen] = useState(false);
-  const [demoForm, setDemoForm] = useState({ name: "", phone: "", course_interested: safeSlug, branch: safeSlug.endsWith('-noida') ? "Nexxtechs Noida" : "Nexxtechs Delhi" });
+  const [demoForm, setDemoForm] = useState({ name: "", phone: "", course_interested: safeSlug, branch: safeSlug.endsWith('-noida') ? "Demo Noida" : "Demo Delhi" });
   const [demoCountryCode, setDemoCountryCode] = useState("+91");
   const [demoLoading, setDemoLoading] = useState(false);
   const [demoSubmitted, setDemoSubmitted] = useState(false);
+  const [demoWaUrl, setDemoWaUrl] = useState("");
   const [demoError, setDemoError] = useState("");
 
   const {
@@ -237,7 +240,7 @@ export default function CourseDetail() {
     
     setDemoPopupOpen(false);
     setDemoSubmitted(false);
-    setDemoForm({ name: "", phone: "", course_interested: (isNoida ? `${newStaticCourse?.title} in Noida` : newStaticCourse?.title) || "", branch: isNoida ? "Nexxtechs Noida" : "Nexxtechs Delhi" });
+    setDemoForm({ name: "", phone: "", course_interested: (isNoida ? `${newStaticCourse?.title} in Noida` : newStaticCourse?.title) || "", branch: isNoida ? "Demo Noida" : "Demo Delhi" });
     
     // Popup form after 15 seconds
     const timer = setTimeout(() => {
@@ -247,7 +250,7 @@ export default function CourseDetail() {
     return () => clearTimeout(timer);
   }, [slug, isNoida, baseSlug]);
 
-  const handleDemoSubmit = async (e: React.FormEvent) => {
+  const handleDemoSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!demoForm.name || !demoForm.phone) {
       setDemoError("Please fill all required fields");
@@ -272,22 +275,26 @@ export default function CourseDetail() {
 
     setDemoError("");
     setDemoLoading(true);
-    try {
-      await new Promise((r) => setTimeout(r, 300));
-      setDemoSubmitted(true);
-      refreshMathProblem();
-      setTimeout(() => setDemoPopupOpen(false), 3000);
-    } finally {
-      setDemoLoading(false);
-    }
+    const url = buildWhatsAppEnquiryUrl({
+      name: demoForm.name,
+      phone: phoneVal.fullPhone,
+      interestedIn: demoForm.course_interested || course?.title,
+      subject: `Free Demo Request - ${demoForm.branch}`,
+      extraFields: [{ label: "Preferred Branch", value: demoForm.branch }],
+    });
+    openWhatsAppUrl(url);
+    setDemoWaUrl(url);
+    setDemoSubmitted(true);
+    setDemoLoading(false);
+    refreshMathProblem();
   };
 
   if (!course) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center" data-testid="course-not-found">
         <SEOHead
-          title="Loading Course | NexxTechs IT Training"
-          description="Loading the course curriculum, projects, and details at NexxTechs IT Training Delhi."
+          title="Loading Course | Demo IT Training"
+          description="Loading the course curriculum, projects, and details at Demo IT Training Delhi."
         />
         <h2 className="text-2xl font-bold text-[#111827] dark:text-white mb-4">Course Not Found</h2>
         <Button onClick={() => navigate("/")} className="bg-[#84CC16] text-black rounded-full px-6">
@@ -301,8 +308,8 @@ export default function CourseDetail() {
     if (safeSlug.endsWith('-noida')) {
       const nBaseSlug = safeSlug.replace('-noida', '');
       const baseSeo = COURSE_SEO[nBaseSlug] || {
-        title: `${course.title} Course in Noida Sector 2 | NexxTechs`,
-        description: `Learn ${course.title} at NexxTechs Noida Sector 2. ${course.duration} course with 100% placement assistance, real-world projects & industry certification.`
+        title: `${course.title} Course in Noida Sector 2 | Demo`,
+        description: `Learn ${course.title} at Demo Noida Sector 2. ${course.duration} course with 100% placement assistance, real-world projects & industry certification.`
       };
       return {
         title: baseSeo.title.includes("in Noida Sector 2") 
@@ -312,8 +319,8 @@ export default function CourseDetail() {
       };
     }
     const standardSeo = COURSE_SEO[baseSlug] || {
-      title: `${course.title} Course in Vikaspuri & Janakpuri, Delhi | NexxTechs`,
-      description: `Learn ${course.title} at NexxTechs Vikaspuri & Janakpuri, Delhi. ${course.duration} course with 100% placement assistance, real-world projects & industry certification. Enroll today!`
+      title: `${course.title} Course in Vikaspuri & Janakpuri, Delhi | Demo`,
+      description: `Learn ${course.title} at Demo Vikaspuri & Janakpuri, Delhi. ${course.duration} course with 100% placement assistance, real-world projects & industry certification. Enroll today!`
     };
     return standardSeo;
   })();
@@ -334,17 +341,17 @@ export default function CourseDetail() {
           title={seoInfo.title}
           description={seoInfo.description}
           canonical={`/course/${safeSlug}`}
-          keywords={safeSlug.endsWith('-noida') ? "Nexxtechs Noida, IT training institute Noida, computer institute Noida, software training institute Noida, data science course Noida, data science institute Noida, data analytics course Noida, artificial intelligence course Noida, generative AI course Noida, machine learning course Noida, cloud computing course Noida, AWS course Noida, DevOps course Noida, cybersecurity course Noida, ethical hacking course Noida, Java full stack course Noida, web development course Noida, Python course Noida, digital marketing course Noida, UI UX design course Noida" : undefined}
+          keywords={safeSlug.endsWith('-noida') ? "Demo Noida, IT training institute Noida, computer institute Noida, software training institute Noida, data science course Noida, data science institute Noida, data analytics course Noida, artificial intelligence course Noida, generative AI course Noida, machine learning course Noida, cloud computing course Noida, AWS course Noida, DevOps course Noida, cybersecurity course Noida, ethical hacking course Noida, Java full stack course Noida, web development course Noida, Python course Noida, digital marketing course Noida, UI UX design course Noida" : undefined}
           jsonLd={{
             "@context": "https://schema.org",
             "@type": "Course",
             "name": isNoida ? (course.title.includes("in Noida") ? `${course.title} Training` : `${course.title} Training in Noida`) : `${course.title} Training in Delhi`,
             "description": course.overview || course.tagline,
-            "url": `https://www.nexxtechs.com/course/${slug}`,
+            "url": `https://www.demo.com/course/${slug}`,
             "provider": {
               "@type": "Organization",
-              "name": isNoida ? "NexxTechs Noida" : "NexxTechs",
-              "sameAs": "https://www.nexxtechs.com",
+              "name": isNoida ? "Demo Noida" : "Demo",
+              "sameAs": "https://www.demo.com",
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": isNoida ? "B-136 Upper, Ground floor, B Block, Sector 2" : "B-54 Krishna Park",
@@ -360,12 +367,12 @@ export default function CourseDetail() {
               "category": "Fee-based",
               "priceCurrency": "INR",
               "price": "0",
-              "url": `https://www.nexxtechs.com/course/${slug}`
+              "url": `https://www.demo.com/course/${slug}`
             },
             "hasCourseInstance": {
               "@type": "CourseInstance",
               "courseMode": "Blended",
-              "instructor": { "@type": "Organization", "name": isNoida ? "NexxTechs Noida" : "NexxTechs" }
+              "instructor": { "@type": "Organization", "name": isNoida ? "Demo Noida" : "Demo" }
             }
           }}
         />
@@ -439,7 +446,7 @@ export default function CourseDetail() {
               <div className="flex flex-col gap-6">
                 {course.image && (
                   <div className="relative w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl group bg-white">
-                    <ResponsiveImage src={course.image} alt={isNoida ? `${course.title} Course in Noida | NexxTechs IT Training Institute Sector 2 Noida` : `${course.title} Course in Delhi | NexxTechs IT Training Institute Vikaspuri`} width={600} height={400} className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700" />
+                    <ResponsiveImage src={course.image} alt={isNoida ? `${course.title} Course in Noida | Demo IT Training Institute Sector 2 Noida` : `${course.title} Course in Delhi | Demo IT Training Institute Vikaspuri`} width={600} height={400} className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-700" />
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-4">
@@ -606,6 +613,16 @@ export default function CourseDetail() {
                     <Phone size={16} className="mr-2" /> Enquire Now
                   </Button>
 
+                  <a
+                    href={buildWhatsAppDirectUrl(`Hello Demo! I would like to enquire about the ${course.title} course.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-xl py-3.5 text-sm transition-all mb-3 shadow-md shadow-[#25D366]/20"
+                  >
+                    <WhatsAppIcon className="w-4 h-4" />
+                    WhatsApp Enquiry
+                  </a>
+
                   <a href={isNoida ? "tel:+917987059430" : "tel:+919217179762"} className="block text-center text-sm text-[#4B5563] dark:text-gray-400 hover:text-[#84CC16] transition-colors">
                     Or call: {isNoida ? "+91 7987059430" : "+91 9217179762"}
                   </a>
@@ -650,14 +667,14 @@ export default function CourseDetail() {
               <div className="animate-marquee flex gap-6 py-4 whitespace-nowrap shrink-0 min-w-full pr-6">
                 {certImages.concat(certImages).map((img: string, i: number) => (
                   <div key={i} className="flex-none w-[220px] md:w-[280px] h-[160px] md:h-[200px] rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-md hover:border-[#84CC16]/50 dark:hover:border-[#84CC16]/50 transition-all duration-300 hover:scale-105 bg-[#F9FAFB] dark:bg-white/5 flex items-center justify-center p-3">
-                    <img src={img} alt={isNoida ? `${course.title} Certification from NexxTechs IT Training Institute Noida` : `${course.title} Certification from NexxTechs IT Training Institute Delhi`} width={280} height={200} className="max-w-full max-h-full object-contain rounded-lg mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
+                    <img src={img} alt={isNoida ? `${course.title} Certification from Demo IT Training Institute Noida` : `${course.title} Certification from Demo IT Training Institute Delhi`} width={280} height={200} className="max-w-full max-h-full object-contain rounded-lg mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
                   </div>
                 ))}
               </div>
               <div className="animate-marquee flex gap-6 py-4 whitespace-nowrap shrink-0 min-w-full pr-6" aria-hidden="true">
                 {certImages.concat(certImages).map((img: string, i: number) => (
                   <div key={`second-${i}`} className="flex-none w-[220px] md:w-[280px] h-[160px] md:h-[200px] rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-sm hover:shadow-md hover:border-[#84CC16]/50 dark:hover:border-[#84CC16]/50 transition-all duration-300 hover:scale-105 bg-[#F9FAFB] dark:bg-white/5 flex items-center justify-center p-3">
-                    <img src={img} alt={isNoida ? `${course.title} Certification from NexxTechs IT Training Institute Noida` : `${course.title} Certification from NexxTechs IT Training Institute Delhi`} width={280} height={200} className="max-w-full max-h-full object-contain rounded-lg mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
+                    <img src={img} alt={isNoida ? `${course.title} Certification from Demo IT Training Institute Noida` : `${course.title} Certification from Demo IT Training Institute Delhi`} width={280} height={200} className="max-w-full max-h-full object-contain rounded-lg mix-blend-multiply dark:mix-blend-normal" loading="lazy" />
                   </div>
                 ))}
               </div>
@@ -672,15 +689,15 @@ export default function CourseDetail() {
 
               const faqs = [
                 // 3 General FAQs
-                { q: `What is the fee for ${course.title} course at NexxTechs?`, a: isNoida ? `The fee for our ${course.title} course is competitive and includes study material, lab access, project work, and certification. Contact us at +91 7987059430 or visit our Sector 2 Noida campus for exact pricing and ongoing offers.` : `The fee for our ${course.title} course is competitive and includes study material, lab access, project work, and certification. Contact us at +91 9217179762 or visit our Vikaspuri Delhi campus for exact pricing and ongoing offers.` },
-                { q: `Is placement guaranteed after completing ${course.title}?`, a: `NexxTechs provides 100% placement assistance with a 95% placement rate. We have tie-ups with 500+ companies including MNCs in ${isNoida ? 'Noida, Delhi NCR,' : 'Delhi NCR'} and across India. Our dedicated placement cell helps with resume building, mock interviews, and interview scheduling.` },
+                { q: `What is the fee for ${course.title} course at Demo?`, a: isNoida ? `The fee for our ${course.title} course is competitive and includes study material, lab access, project work, and certification. Contact us at +91 7987059430 or visit our Sector 2 Noida campus for exact pricing and ongoing offers.` : `The fee for our ${course.title} course is competitive and includes study material, lab access, project work, and certification. Contact us at +91 9217179762 or visit our Vikaspuri Delhi campus for exact pricing and ongoing offers.` },
+                { q: `Is placement guaranteed after completing ${course.title}?`, a: `Demo provides 100% placement assistance with a 95% placement rate. We have tie-ups with 500+ companies including MNCs in ${isNoida ? 'Noida, Delhi NCR,' : 'Delhi NCR'} and across India. Our dedicated placement cell helps with resume building, mock interviews, and interview scheduling.` },
                 { q: `Do I get a certificate after completing ${course.title}?`, a: `Yes! You receive an industry-recognized certification upon course completion. Our certifications are valued by top employers across India and globally.` },
                 // 3 Technical FAQs
                 { q: `What topics are covered in the ${course.title} course syllabus?`, a: `Our ${course.title} course covers ${course.modules?.length || 6}+ comprehensive modules including ${topModules.join(', ')}${course.modules?.length > 3 ? ' and more' : ''}. Each module includes hands-on projects, real-world case studies, and assessments to ensure deep understanding.` },
                 { q: `What tools and technologies will I learn in ${course.title}?`, a: `You will get hands-on experience with trending industry tools like ${topTools}. Our curriculum is regularly updated to include the latest technologies that employers demand in 2026.` },
                 { q: `What are the key skills I will gain from the ${course.title} course?`, a: `After completing this ${course.duration} program, you will master: ${topHighlights}. The course is designed for ${course.level} level learners and includes live project work to build a strong professional portfolio.` },
                 // 4 Additional FAQs
-                { q: `What is the teaching methodology at NexxTechs?`, a: `We follow a 100% practical, project-based learning approach. You'll work on real-world industry scenarios, case studies, and live projects to gain hands-on experience that mirrors the actual IT industry.` },
+                { q: `What is the teaching methodology at Demo?`, a: `We follow a 100% practical, project-based learning approach. You'll work on real-world industry scenarios, case studies, and live projects to gain hands-on experience that mirrors the actual IT industry.` },
                 { q: `Can I attend a demo class before enrolling?`, a: `Absolutely! We offer free demo sessions for all our courses. This allows you to experience our teaching style, interact with our expert mentors, and understand the course depth before making a commitment.` },
                 { q: `Are there weekend batches for working professionals?`, a: `Yes, we offer flexible batch timings including weekend and late-evening sessions specifically designed for working professionals and college students to balance their schedule effectively.` },
                 { q: `What are the prerequisites for joining this course?`, a: `Our courses are designed to be beginner-friendly. While a basic understanding of computers is helpful, we teach everything from scratch. No prior coding or technical background is required for most of our programs.` },
@@ -728,12 +745,33 @@ export default function CourseDetail() {
           </DialogHeader>
 
           {demoSubmitted && !demoError ? (
-            <div className="text-center py-8">
-              <div className="w-16 h-16 rounded-full bg-[#F4FCE3] flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-[#84CC16]" />
+            <div className="text-center py-8 space-y-4">
+              <div className="w-16 h-16 rounded-full bg-[#25D366]/15 flex items-center justify-center mx-auto">
+                <CheckCircle size={32} className="text-[#25D366]" />
               </div>
-              <h3 className="text-2xl font-bold text-[#111827] dark:text-white mb-2">Awesome!</h3>
-              <p className="text-[#4B5563] dark:text-gray-400">We will connect with you shortly to schedule your demo.</p>
+              <h3 className="text-2xl font-bold text-[#111827] dark:text-white">WhatsApp Message Ready</h3>
+              <p className="text-sm text-[#4B5563] dark:text-gray-400">
+                Review your free demo request for <span className="font-semibold text-[#111827] dark:text-white">{WHATSAPP_DISPLAY}</span> and tap Send in WhatsApp.
+              </p>
+              <div className="flex flex-col gap-2.5 pt-1">
+                <a
+                  href={demoWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold rounded-full py-3.5 text-sm transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  Open WhatsApp
+                </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setDemoSubmitted(false)}
+                  className="w-full rounded-full py-2.5 text-xs"
+                >
+                  Submit Another
+                </Button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleDemoSubmit} className="space-y-4 mt-4">
@@ -765,8 +803,8 @@ export default function CourseDetail() {
                     <SelectValue placeholder="Select Branch" />
                   </SelectTrigger>
                   <SelectContent className="bg-white dark:bg-[#1a1d27] border-gray-200 dark:border-gray-700">
-                    <SelectItem value="Nexxtechs Delhi">Nexxtechs Delhi</SelectItem>
-                    <SelectItem value="Nexxtechs Noida">Nexxtechs Noida</SelectItem>
+                    <SelectItem value="Demo Delhi">Demo Delhi</SelectItem>
+                    <SelectItem value="Demo Noida">Demo Noida</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

@@ -26,7 +26,7 @@ export default function WhyChooseUs() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="text-center mb-16 md:mb-24">
           <span className="inline-block px-4 py-1.5 rounded-full bg-[#84CC16]/10 text-[#65A30D] dark:text-[#84CC16] text-xs font-bold tracking-[0.2em] uppercase mb-4 border border-[#84CC16]/20">
-            Why NEXXTECHS
+            Why DEMO
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl tracking-tight font-extrabold text-[#111827] dark:text-white mb-6">
             Why Choose <span className="text-[#84CC16]">Us</span>

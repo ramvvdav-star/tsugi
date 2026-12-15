@@ -4,9 +4,9 @@ import { Menu, X, ChevronDown, ChevronRight, Mail, Phone, MapPin } from "lucide-
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/context/ThemeContext";
 import PromoBanner from "./PromoBanner";
-
-const LOGO_URL = "/assets/logo_black.webp";
-const LOGO_DARK_URL = "/assets/logo_white_small.webp";
+import WhatsAppIcon from "./WhatsAppIcon";
+import BrandLogo from "./BrandLogo";
+import { WHATSAPP_DISPLAY, buildWhatsAppDirectUrl } from "@/lib/whatsapp";
 
 type MegaMenuItem = { title: string; type: string; link: string };
 type MegaMenuMap = Record<string, MegaMenuItem[]>;
@@ -35,15 +35,15 @@ const CONTACT_INFO = {
   noida: {
     phone: "+91 7987059430",
     phoneLink: "tel:+917987059430",
-    email: "info@nexxtechs.com",
-    emailLink: "mailto:info@nexxtechs.com",
+    email: "info@demo.com",
+    emailLink: "mailto:info@demo.com",
     address: "B-136 Upper, Ground floor, Sector 2, Noida",
   },
   default: {
     phone: "+91 9217179762",
     phoneLink: "tel:+919217179762",
-    email: "info@nexxtechs.com",
-    emailLink: "mailto:info@nexxtechs.com",
+    email: "info@demo.com",
+    emailLink: "mailto:info@demo.com",
     address: "B-54 Krishna Park, Vikaspuri",
   },
 };
@@ -215,15 +215,15 @@ export default function Header() {
         href: "#",
         isSimpleDropdown: true,
         options: [
-          { label: "Nexxtechs Noida", href: "/nexxtechs-noida" },
-          { label: "Nexxtechs Delhi", href: "/" },
+          { label: "Demo Noida", href: "/demo-noida" },
+          { label: "Demo Delhi", href: "/" },
         ],
       },
       { label: "Enquiry", href: "/service-enquiry" },
     ];
   } else if (isNoida) {
     activeNavLinks = [
-      { label: "Home", href: "/nexxtechs-noida" },
+      { label: "Home", href: "/demo-noida" },
       { label: "About Us", href: "/about-us?branch=noida" },
       { label: "Courses", href: "/courses-noida", isMegaMenu: true, megaMenuData: activeCoursesMegaMenuData },
       { label: "Services", href: "/services" },
@@ -285,6 +285,16 @@ export default function Header() {
               <Phone size={13} />
               <span>{contactInfo.phone}</span>
             </a>
+            <a
+              href={buildWhatsAppDirectUrl("Hello Demo! I would like to enquire about your courses and services.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5d] font-semibold transition-colors"
+              data-testid="header-whatsapp-link"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5" />
+              <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+            </a>
           </div>
           <div className="flex items-center gap-1.5 text-gray-500">
             <MapPin size={13} />
@@ -300,16 +310,8 @@ export default function Header() {
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 md:px-6 xl:px-8 flex items-center justify-between h-20 md:h-24">
-          <Link to={isNoida ? "/nexxtechs-noida" : "/"} aria-label="Home" className="flex items-center gap-2 shrink-0">
-            <img
-              src={dark ? LOGO_DARK_URL : LOGO_URL}
-              alt="NexxTechs - Best IT Training Institute"
-              className="h-12 md:h-16 lg:h-[4.5rem] object-contain transition-all duration-300"
-              width={240}
-              height={72}
-              fetchPriority="high"
-              loading="eager"
-            />
+          <Link to={isNoida ? "/demo-noida" : "/"} aria-label="Home" className="flex items-center gap-2 shrink-0 py-1">
+            <BrandLogo variant={dark ? "dark" : "light"} size="header" />
           </Link>
 
           <nav className="hidden lg:flex items-center h-full gap-2 xl:gap-6">
@@ -573,6 +575,17 @@ export default function Header() {
               </Button>
 
               <div className="flex flex-col gap-4 px-4 pt-2">
+                <a
+                  href={buildWhatsAppDirectUrl("Hello Demo! I would like to enquire about your courses and services.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 text-sm text-[#25D366] font-bold hover:text-[#1ebe5d] transition-colors"
+                  data-testid="mobile-header-whatsapp-link"
+                >
+                  <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                  <span>WhatsApp: {WHATSAPP_DISPLAY}</span>
+                </a>
                 <a
                   href={contactInfo.phoneLink}
                   className="flex items-center gap-3 text-sm text-gray-500 font-bold hover:text-[#84CC16] transition-colors"

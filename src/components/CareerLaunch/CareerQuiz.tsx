@@ -25,6 +25,8 @@ import {
   Lock,
 } from "lucide-react";
 import { DOMAINS, STATUSES, GOALS, STEPS, TITLES, getDomain } from "@/data/careerQuizData";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { WHATSAPP_DISPLAY, buildWhatsAppEnquiryUrl, openWhatsAppUrl } from "@/lib/whatsapp";
 
 export interface QuizPreset {
   domain: string;
@@ -93,10 +95,10 @@ export default function CareerQuiz({
   const [s, setS] = useState<QuizState>(EMPTY_STATE);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
   const quizRef = useRef<HTMLDivElement>(null);
 
   const branchPhone = isNoida ? "+91 7987059430" : "+91 9217179762";
-  const branchPhoneRaw = isNoida ? "917987059430" : "919217179762";
   const branchName = isNoida ? "Noida Sector 2 Center" : "Delhi Vikaspuri Center";
 
   useEffect(() => {
@@ -119,7 +121,7 @@ export default function CareerQuiz({
     (key === "goal" && !!s.goal) ||
     key === "lead";
 
-  const next = async () => {
+  const next = () => {
     if (!canNext) return;
 
     if (key === "lead") {
@@ -133,16 +135,18 @@ export default function CareerQuiz({
       setError("");
 
       const d = s.domain ? getDomain(s.domain) : undefined;
+      const statusName = STATUSES.find((st) => st.id === s.status)?.name || s.status || "";
+      const goalName = GOALS.find((g) => g.id === s.goal)?.name || s.goal || "";
       const payload = {
         name: s.lead.name.trim(),
-        phone: s.lead.phone.trim(),
+        phone: `+91 ${s.lead.phone.trim()}`,
         email: s.lead.email.trim(),
         domain: d?.name || s.domain,
         course_interested: s.course ? `${s.course} (${d?.name || ""})` : "Career Guidance",
-        status: s.status,
-        goal: s.goal,
-        branch: "Career Launch Portal",
-        message: `Career Launch Assessment: Background=${s.status}, Goal=${s.goal}, Preferred=${s.course}`,
+        status: statusName,
+        goal: goalName,
+        branch: branchName,
+        message: `Career Launch Assessment: Background=${statusName}, Goal=${goalName}, Preferred=${s.course}`,
         submittedAt: new Date().toISOString(),
       };
 
@@ -154,7 +158,21 @@ export default function CareerQuiz({
         // ignore storage restrictions
       }
 
-      await new Promise((resolve) => setTimeout(resolve, 300));
+      const generatedUrl = buildWhatsAppEnquiryUrl({
+        name: s.lead.name.trim(),
+        phone: `+91 ${s.lead.phone.trim()}`,
+        email: s.lead.email.trim(),
+        interestedIn: payload.course_interested,
+        subject: `Career Launch Assessment - ${branchName}`,
+        message: payload.message,
+        extraFields: [
+          { label: "Domain", value: d?.name || s.domain || "" },
+          { label: "Background", value: statusName },
+          { label: "Goal", value: goalName },
+        ],
+      });
+      openWhatsAppUrl(generatedUrl);
+      setWaUrl(generatedUrl);
       setIsSubmitting(false);
     }
 
@@ -559,25 +577,32 @@ export default function CareerQuiz({
               </div>
             )}
 
-            <div className="p-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/5 text-xs sm:text-sm text-gray-600 dark:text-gray-300">
-              Our lead career counselor at{" "}
-              <strong className="text-gray-900 dark:text-white font-bold">{branchName}</strong> will
-              reach out to you at{" "}
-              <strong className="text-gray-900 dark:text-white font-bold">{s.lead.phone}</strong>{" "}
-              with your personalized course curriculum and batch timings.
+            <div className="p-4 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-xs sm:text-sm text-gray-700 dark:text-gray-200">
+              Your personalized Career Launch summary is ready to send on WhatsApp ({" "}
+              <strong className="text-gray-900 dark:text-white font-bold">{WHATSAPP_DISPLAY}</strong>
+              {" "} ). Review your pre-filled message and tap Send in WhatsApp to connect with our{" "}
+              <strong className="text-gray-900 dark:text-white font-bold">{branchName}</strong>{" "}
+              counselors.
             </div>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
               <a
-                href={`https://wa.me/${branchPhoneRaw}?text=${encodeURIComponent(
-                  `Hi ${branchName} Team, I just completed the Career Launch assessment for ${activeCourseObj.name} (${currentDomain.name}). I would like to get the detailed course syllabus and fee details.`
-                )}`}
+                href={
+                  waUrl ||
+                  buildWhatsAppEnquiryUrl({
+                    name: s.lead.name,
+                    phone: s.lead.phone ? `+91 ${s.lead.phone}` : "",
+                    email: s.lead.email,
+                    interestedIn: `${activeCourseObj.name} (${currentDomain.name})`,
+                    subject: `Career Launch Assessment - ${branchName}`,
+                  })
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white font-bold text-sm hover:bg-[#1EBE5D] transition-all hover:-translate-y-0.5 shadow-lg shadow-[#25D366]/20"
               >
-                <MessageSquare size={16} />
-                <span>Chat on WhatsApp</span>
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Send on WhatsApp</span>
               </a>
               <a
                 href={`tel:${branchPhone}`}
